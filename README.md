@@ -76,6 +76,7 @@ here — the one change a v3 should make.
 | Research report | [report/Paper_to_Matrix_Report.pdf](report/Paper_to_Matrix_Report.pdf) (LaTeX source beside it) |
 | Poster (A2) | [poster/Paper_to_Matrix_Poster.pdf](poster/Paper_to_Matrix_Poster.pdf) |
 | Four-minute talk | [poster/Four_Minute_Presentation.pdf](poster/Four_Minute_Presentation.pdf) |
+| Recorded demo run (30 s video) | [poster/demo_recording.mp4](poster/demo_recording.mp4) |
 | Live demo for the poster session | [poster/live_demo.py](poster/live_demo.py): `python3 poster/live_demo.py` (Apple Silicon), or `--replay` for the recorded responses on any machine |
 | Skill folders (SKILL.md, scripts, examples) | [experiment/skill/](experiment/skill/) |
 | Eval suite and all model outputs | [experiment/](experiment/) |
