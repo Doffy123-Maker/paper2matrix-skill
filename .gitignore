@@ -1,0 +1,19 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+proposal-scaffold/data/raw/*
+!proposal-scaffold/data/raw/.gitkeep
+
+*.aux
+*.log
+*.out
+
+# writeup/ holds only what is published; anything else dropped there stays local
+writeup/*
+!writeup/Paper_to_Matrix_Poster.pdf
+!writeup/Four_Minute_Presentation.pdf
+!writeup/海报讲解_中文.pdf
+!writeup/live_demo.py

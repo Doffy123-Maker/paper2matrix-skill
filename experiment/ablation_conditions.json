@@ -1,0 +1,36 @@
+{
+  "declared": "post-hoc ablations, added 2026-12-04 after the pre-registered held-out run",
+  "conditions": {
+    "bare_format": "7ee1bc0065465940616dabded928833d8d39ef8327acbcbc0998f313dad3e3a6",
+    "v2_workflow_only": "589b64ab6b7ba2f76c2ca5faa89947ad87ab5aec97b42edb98d0625222125cbe"
+  },
+  "instructions": {
+    "bare_format": "Output raw JSON only, with no Markdown fences, no copied line text and no commentary. Put only line identifiers in the evidence array. Example: {\"value\":\"83.0\",\"lines\":[\"L042\"]}",
+    "v2_workflow_only": "skill/v2 SKILL.md with step 4 and the worked example removed; see ablations/v2_workflow_only/SKILL.md"
+  },
+  "reuses": {
+    "manifest_sha256": "4b553dac00bf00a276ca6070c28372a2b163eebba2ed4cc4ae354de93a175033",
+    "test_input_sha256": "274d2199b67fb017632811e7f36409532b212ca79eecaa531266b1eb29e0e50a",
+    "model_revision": "4f83f8f146fdf28b512a06562b671d7af4fab457"
+  },
+  "pre_registered_conditions_unchanged": true,
+  "derived_inputs": {
+    "extension": {
+      "input_sha256": "f1d62199c89752b8d0fb30332e60fd4032503e5fd5eeb3ab115e57d5e2e537c2",
+      "built_by": "build_extension.py",
+      "note": "6 papers recovered from fetch failures, 22 probes, frozen separately from dev/test"
+    },
+    "oracle": {
+      "input_sha256": "3e903b40683fbfac3ab537814dba6be341489e2fea72f74112a9c4f89c1aea01",
+      "built_by": "build_oracle.py",
+      "note": "the same 30 held-out probes with the page chosen by an oracle that may see the reference value; 22 copied verbatim, 8 repaired, 0 unrecoverable",
+      "conditions_run": [
+        "bare",
+        "bare_format",
+        "v1",
+        "v2"
+      ],
+      "v2_workflow_only_omitted": "2 valid and 0 exact on the frozen split, so there is no extraction accuracy for an oracle page to improve"
+    }
+  }
+}

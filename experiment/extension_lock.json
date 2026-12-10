@@ -1,0 +1,11 @@
+{
+  "conditions": {
+    "bare": null,
+    "v1": "d97cdaf553846884f4e156e3b75dc0ba1c71fc59d81c0c2e2de62a1f14374198",
+    "v2": "9c1591279053f87aaed0b298f2fa44ae717ecabb1b9daffca38acec6329c3c3d"
+  },
+  "manifest_sha256": "4b553dac00bf00a276ca6070c28372a2b163eebba2ed4cc4ae354de93a175033",
+  "test_input_sha256": "f1d62199c89752b8d0fb30332e60fd4032503e5fd5eeb3ab115e57d5e2e537c2",
+  "model_revision": "4f83f8f146fdf28b512a06562b671d7af4fab457",
+  "run_after_development": true
+}

@@ -1,0 +1,43 @@
+L001 0.002), and optimization algorithms and ﬁxed the other hyper-parameters. We implemented our system
+L002 using the Tensorﬂow (Abadi et al., 2016) library, and ran our models on a GeForce GTX TITAN Xp
+L003 GPU. Training requires about 2.5 hours for CONLL and 8 hours for ONTONOTES.
+L004 5.3  Results on the Development Set
+L005 Table 3 shows the development set performance of our ﬁnal models on each dataset compared to the work
+L006 of Chiu and Nichols (2016). The authors use an architecture similar to ours, but use a binary gazetteer
+L007 feature set, while we use our LS representation. Since our systems involve random initialization, we
+L008 report the mean as well as the standard deviation over ﬁve runs. The improvements yielded by our model
+L009 on the CONLL dataset are signiﬁcant although modest, while those observed on ONTONOTES are more
+L010 substantial. We also observe a lower variance of our system over the 5 runs.
+L011 CONLL     ONTONOTES
+L012 (Chiu and Nichols, 2016)   94.03 (± 0.23)   84.57 (± 0.27)
+L013 Our model         94.80 (± 0.10)   86.44 (± 0.14)
+L014 Table 3: Development set F1 scores of our best hyper-parameter setting compared to the results reported
+L015 in (Chiu and Nichols, 2016).
+L016 5.4  Results on CONLL
+L017 Table 4 reports our model’s performance3on the CONLL test set, as well as the performance of systems
+L018 previously tested on this test set (the ﬁgures are those published by the authors). Because of the small size
+L019 of the training set, some authors (Chiu and Nichols, 2016; Yang et al., 2017; Peters et al., 2017; Peters et
+L020 al., 2018) incorporated the development set as a part of training data after tuning the hyper-parameters.
+L021 Consequently, their results are not directly comparable, so we do not report them.
+L022 Model               LEX GAZ CAP EMB CHE LME LS  F1
+L023 (Finkel et al., 2005)     +   +   +   •    •    •    •  86.86
+L024 (Ratinov and Roth, 2009) +   +   +   •    •    •    •  90.88
+L025 (Lin and Wu, 2009)     +   +   +   •    •    •    •  90.90
+L026 (Luo et al., 2015)       +   +   +   •    •    •    •  91.20
+L027 (Collobert et al., 2011)   •   +   +   +    •    •    •  89.56
+L028 (Huang et al., 2015)     •   •   +   +   +   •    •  90.10
+L029 (Lample et al., 2016)     •   •   +   +   +   •    •  90.94
+L030 (Ma and Hovy, 2016)    •   •   +   +   +   •    •  91.21
+L031 (Shen et al., 2017)       •   •   +   +    •    •    •  90.89
+L032 (Strubell et al., 2017)    •   •   +   +    •    •    •  90.54
+L033 (Tran et al., 2017)       •   •   +   +   +   +    •  91.69
+L034 (Liu et al., 2017)        •   •   +   +   +   +    •  91.71
+L035 This work             •   +   +   +   +   •   +  91.73
+L036 Table 4: F1 scores on the CONLL test set. The ﬁrst four systems are feature-based, the others are
+L037 neuronal. The feature conﬁguration of each system is encoded with: LEX which stands for LEXical
+L038 feature, GAZ for GAZetteers, CAP for CAPitalization, EMB for pre-trained EMBeddings, CHE for CHaracter
+L039 Embeddings, LME for Language Model Embeddings, and LS for the proposed LS feature representation.
+L040 + indicates that the model uses the feature set.
+L041 First, we observe that our model signiﬁcantly outperforms models that use extensive sets of hand-
+L042 crafted features (Ratinov and Roth, 2009; Lin and Wu, 2009) as well as the system of (Luo et al.,
+L043 3Standard deviation on the test set is reported in Table 7

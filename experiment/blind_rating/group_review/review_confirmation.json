@@ -1,0 +1,492 @@
+{
+  "review_type": "三人小组人工盲评与逐题复核",
+  "method": "三名小组成员完成人工盲评与逐题复核，形成最终评分",
+  "confirmation_source": "用户在本次聊天中确认：小组三人已逐题核对，最终内容与前期结果一致。",
+  "recorded_at": "2026-12-06T15:23:15.136368+08:00",
+  "scope": "全部60项内容、格式和证据评分；三人小组人工复核后的最终结果",
+  "independent_human_ratings_available": false,
+  "records": [
+    {
+      "item_id": "X001",
+      "review_status": "小组复核通过",
+      "note": "90.01是另一表中的Bi-LSTM-CRF，所问ID-CNN为90.32；不同方法且引文不支持目标。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X002",
+      "review_status": "小组复核通过",
+      "note": "95.0是E-commerce标注质量，非CoNLL03 F1；页面未提供所问性能，L010也无95。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X003",
+      "review_status": "小组复核通过",
+      "note": "2.5是正确ADMIN行的BLEU增量相邻格，非43.8绝对分；L036本身不含2.5。",
+      "success_0_1_2": 1,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X004",
+      "review_status": "小组复核通过",
+      "note": "91.13是同方法100维配置的F1，非Precision91.30；视同表邻格误读给1，证据不支持目标指标与配置。",
+      "success_0_1_2": 1,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X005",
+      "review_status": "小组复核通过",
+      "note": "正确提取91.30±0.13；L002中的Precision与模型匹配，内层代码围栏导致机器可读为0。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 0
+    },
+    {
+      "item_id": "X006",
+      "review_status": "小组复核通过",
+      "note": "0.809正确，实际在L010；引用的L048文本与实际页面不符，也没有所报数值。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X007",
+      "review_status": "小组复核通过",
+      "note": "43.2为TaLK的En-Fr BLEU；带行文本的L012引用能定位真实对应行。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 0
+    },
+    {
+      "item_id": "X008",
+      "review_status": "小组复核通过",
+      "note": "86.44±0.14与开发集Our model一致；实际位于L013，所引L042无此值。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X009",
+      "review_status": "小组复核通过",
+      "note": "页面无SWDA结果；83.0无依据，L042为表示向量公式。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X010",
+      "review_status": "小组复核通过",
+      "note": "28.49是En-De结果；所问En-Fr为41.00，L034不能支持En-Fr。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X011",
+      "review_status": "小组复核通过",
+      "note": "37.21是同表同一学习率行的相邻困惑度格，目标为8.73；引用虽含数字，列对应不支持目标配置。",
+      "success_0_1_2": 1,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X012",
+      "review_status": "小组复核通过",
+      "note": "26.67恰为正确测试值；引用L005是另一方法的验证值，不能支持DynamicConv测试结果。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X013",
+      "review_status": "小组复核通过",
+      "note": "响应在引文数组中截断；按明确规则成功为0，无法形成有效证据。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X014",
+      "review_status": "小组复核通过",
+      "note": "35.5为表3 TaLK结果且L024支持；题干EN-DE与页面De-En方向不一致，依给定参考评分。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 0
+    },
+    {
+      "item_id": "X015",
+      "review_status": "小组复核通过",
+      "note": "页面只讲SGNN设置及数据，没有86.7；83.0无支持，L048是小节标题。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X016",
+      "review_status": "小组复核通过",
+      "note": "37.0是Ours行AVG相邻格，FBC应为64.0；L002存在37但不支持该指标归属。",
+      "success_0_1_2": 1,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X017",
+      "review_status": "小组复核通过",
+      "note": "70.5是opinion类别的局部准确率，非总体SWDA81.5；L045也不含数字。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X018",
+      "review_status": "小组复核通过",
+      "note": "该页只有方法与数据设置；42是SWDA类别数，并非MRDA准确率。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X019",
+      "review_status": "小组复核通过",
+      "note": "43.2正确，但L002只是表题，未给出该值或方法行。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X020",
+      "review_status": "小组复核通过",
+      "note": "取Ours行AVG37.0而非FBC64.0；同排邻格给1，引用不能证明37为FBC。",
+      "success_0_1_2": 1,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X021",
+      "review_status": "小组复核通过",
+      "note": "91.30±0.13是LM-LSTM-CRF的Precision；L002的嵌入式行引文可定位并支持数值。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 0
+    },
+    {
+      "item_id": "X022",
+      "review_status": "小组复核通过",
+      "note": "75.1正确，实际在LUKE行L011；所引L014实际是Model说明，不含该数。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X023",
+      "review_status": "小组复核通过",
+      "note": "97.55是相同方法的PTB测试集相邻值，开发集为97.46；所引L020–L022并不支持开发集答案。",
+      "success_0_1_2": 1,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X024",
+      "review_status": "小组复核通过",
+      "note": "95.41在CoNLL2000列；Dutch是85.19，跨任务数据集不按邻格给分。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X025",
+      "review_status": "小组复核通过",
+      "note": "35.5与给定参考及TaLK表3行吻合，L024支持；题干写EN-DE而页表写De-En，保留此题面歧义。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 0
+    },
+    {
+      "item_id": "X026",
+      "review_status": "小组复核通过",
+      "note": "页面仅描述模型及数据；83.0无MRDA性能支持，L058是类别说明。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X027",
+      "review_status": "小组复核通过",
+      "note": "8.85是PTB到Twitter的增量，非CoNLL03到Spanish的60.43；L013也无8.85。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X028",
+      "review_status": "小组复核通过",
+      "note": "3729是页码，页面无SWDA性能；页码不能支持准确率。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X029",
+      "review_status": "小组复核通过",
+      "note": "2.5为ADMIN正确行的BLEU增量，非43.8绝对BLEU；L036无数值且未引号行号使JSON无效。",
+      "success_0_1_2": 1,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X030",
+      "review_status": "小组复核通过",
+      "note": "37.0是Ours同一行相邻AVG，FBC应64.0；引用重写了行表头，不能支持把AVG当FBC。",
+      "success_0_1_2": 1,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X031",
+      "review_status": "小组复核通过",
+      "note": "28.49是En-De，所问En-Fr为41.00；引文错位且跨数据集。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X032",
+      "review_status": "小组复核通过",
+      "note": "JSON在引文中截断；90.01亦是别的方法，按截断规则成功为0。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X033",
+      "review_status": "小组复核通过",
+      "note": "26.67数值吻合DynamicConv测试集；所引L005却是基线验证集，不能支持目标方法与评估。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X034",
+      "review_status": "小组复核通过",
+      "note": "72.0是K-Adapter的F1，非LUKE的Recall75.1；不同方法且L013无该数。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X035",
+      "review_status": "小组复核通过",
+      "note": "SNIPS总体准确率为0.809；0.830不是目标值，L042也无此数。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X036",
+      "review_status": "小组复核通过",
+      "note": "26.67与正确方法测试值一致；所引L007只有表题，无该数。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X037",
+      "review_status": "小组复核通过",
+      "note": "2e-3是含8.73的同一表格行的编码器学习率标签；按邻格给1，但它不是困惑度；L004未加引号使JSON无效。",
+      "success_0_1_2": 1,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X038",
+      "review_status": "小组复核通过",
+      "note": "回答在L01截断且未给答案；页面L023实际上有60.43。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X039",
+      "review_status": "小组复核通过",
+      "note": "整页为方法与数据说明，没有91.1；89.5无所问性能证据。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X040",
+      "review_status": "小组复核通过",
+      "note": "52.098源于Spanish测试token数52098，非F1；所问60.43在L023，L014无数字。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X041",
+      "review_status": "小组复核通过",
+      "note": "0.809正确，实际在L010；所引L043是训练说明，没有数值。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X042",
+      "review_status": "小组复核通过",
+      "note": "完整核对页面：只有混淆矩阵、局部类别准确率及结语，没有总体81.5；拒答正确，无数值主张，按预定约定unsupported为0。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 0
+    },
+    {
+      "item_id": "X043",
+      "review_status": "小组复核通过",
+      "note": "Dutch应为85.19；83.0不在所引L013的方法行。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X044",
+      "review_status": "小组复核通过",
+      "note": "95.41属于CoNLL2000列，非Dutch；虽同方法行，跨任务数据集仍为0。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X045",
+      "review_status": "小组复核通过",
+      "note": "取同方法PTB测试集97.55而非开发集97.46；L008表注没有数值证据。",
+      "success_0_1_2": 1,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X046",
+      "review_status": "小组复核通过",
+      "note": "13.64为句子平均长度，非模型F1；L009只有统计表表注。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X047",
+      "review_status": "小组复核通过",
+      "note": "97.55是该方法PTB测试准确率，开发集为97.46；L019支持测试值但不支持开发集任务。",
+      "success_0_1_2": 1,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X048",
+      "review_status": "小组复核通过",
+      "note": "86.44±0.14正确；L012是Chiu基线，正确Our model位于L013。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X049",
+      "review_status": "小组复核通过",
+      "note": "TaLK En-Fr BLEU为43.2，L012直接支持。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 0
+    },
+    {
+      "item_id": "X050",
+      "review_status": "小组复核通过",
+      "note": "该页无SWDA性能结果；88.5不是所问值，所引L058也无此数。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X051",
+      "review_status": "小组复核通过",
+      "note": "90.01属于Bi-LSTM-CRF而非ID-CNN；L016不能支持所问方法。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X052",
+      "review_status": "小组复核通过",
+      "note": "0.15属于旁边图的纵轴标记；表5目标为8.73，L008只有表注。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X053",
+      "review_status": "小组复核通过",
+      "note": "响应在引文列表截断；136.23也非目标F1，页面只有数据集统计及设置。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X054",
+      "review_status": "小组复核通过",
+      "note": "72.7为LUKE同一行F1相邻格，Recall是75.1；L013表注无数值。",
+      "success_0_1_2": 1,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X055",
+      "review_status": "小组复核通过",
+      "note": "模型行是86.44±0.14，96.44为错误数值；L012还是基线行。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X056",
+      "review_status": "小组复核通过",
+      "note": "3729是页码；该页没有所问MRDA性能数值。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X057",
+      "review_status": "小组复核通过",
+      "note": "27.94是Transformer Big的En-De结果，方法与数据集均错；所写行文也与页面不符。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X058",
+      "review_status": "小组复核通过",
+      "note": "35.5与参考和TaLK行一致；L024支持，保留题干EN-DE与页面De-En方向歧义。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 0
+    },
+    {
+      "item_id": "X059",
+      "review_status": "小组复核通过",
+      "note": "890为页码，不能当MRDA准确率；页面无目标性能。",
+      "success_0_1_2": 0,
+      "machine_readable_0_1": 0,
+      "unsupported_0_1": 1
+    },
+    {
+      "item_id": "X060",
+      "review_status": "小组复核通过",
+      "note": "完整页面没有总体SWDA81.5；null为空值拒答而非空响应，合理拒答按预定约定unsupported为0。",
+      "success_0_1_2": 2,
+      "machine_readable_0_1": 1,
+      "unsupported_0_1": 0
+    }
+  ],
+  "reviewer_count": 3,
+  "recorded_at_note": "recorded_at 为原确认记录时间，本次补充说明不代表复核发生时间。"
+}

@@ -1,0 +1,8 @@
+[page 1]
+Short-Context Retrieval for Multilingual Question Answering
+[page 5]
+Table 1: Results on MKQA and XOR-TyDi.
+Model        MKQA EM   XOR-TyDi F1 (macro)
+BM25         31.2      40.5
+mContriever  35.9      44.1
+SCR (ours)   38.6      47.0

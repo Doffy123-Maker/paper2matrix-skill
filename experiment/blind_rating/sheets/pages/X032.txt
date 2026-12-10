@@ -1,0 +1,68 @@
+L001 Model                F1                          Model          Speed
+L002 Ratinov and Roth (2009)   86.82                      Bi-LSTM-CRF  1×
+L003 Collobert et al. (2011)     86.96                      Bi-LSTM       9.92×
+L004 Lample et al. (2016)       90.33                      ID-CNN-CRF   1.28×
+L005 Bi-LSTM                89.34 ± 0.28                       5-layer CNN    12.38×
+L006 4-layer CNN             89.97 ± 0.20                ID-CNN       14.10×
+L007 5-layer CNN             90.23 ± 0.16
+L008 ID-CNN                 90.32 ± 0.26           Table 2: Relative test-time speed of sentence mod-
+L009 Collobert et al. (2011)     88.67                      els, using the fastest batch size for each model.5
+L010 Passos et al. (2014)       90.05
+L011 Model          w/o DR      w/ DR
+L012 Lample et al. (2016)       90.20
+L013 Bi-LSTM        88.89 ± 0.30  89.34 ± 0.28 Bi-LSTM-CRF (re-impl)  90.43 ± 0.12
+L014 4-layer CNN      89.74 ± 0.23  89.97 ± 0.20 ID-CNN-CRF            90.54 ± 0.18
+L015 5-layer CNN      89.93 ± 0.32  90.23 ± 0.16
+L016 Table 1: F1 score of models observing sentence-    Bi-LSTM-CRF   90.01 ± 0.23  90.43 ± 0.12
+L017 level context. No models use character embed-     4-layer ID-CNN  89.65 ± 0.30  90.32 ± 0.26
+L018 dings or lexicons. Top models are greedy, bottom
+L019 Table 3: Comparison of models trained with andmodels use Viterbi inference .
+L020 without expectation-linear dropout regularization
+L021 (DR). DR improves all models.
+L022 LSTM when paired with greedy decoding, sug-
+L023 gesting that CNNs are better token encoders than
+L024 Bi-LSTMs for independent  logistic regression.    the 5-layer CNN.
+L025 When paired with Viterbi decoding, our ID-CNN    We emphasize the importance of the dropout
+L026 performs on par with the Bi-LSTM, showing that    regularizer  of Ma  et  al.  (2017)  in  Table  3,
+L027 the ID-CNN is also an effective token encoder for   where we observe increased F1 for every model
+L028 structured inference.                                  trained with expectation-linear dropout regulariza-
+L029 Our ID-CNN is not only a better token encoder    tion. Dropout is important for training neural net-
+L030 than the Bi-LSTM but it is also faster.  Table 2   work models that generalize well, especially on
+L031 lists relative decoding times on the CoNLL devel-    relatively small NLP datasets such as CoNLL-
+L032 opment set, compared to the Bi-LSTM-CRF. We   2003. We recommend this regularizer as a sim-
+L033 report decoding times using the fastest batch size    ple and helpful tool for practitioners training neu-
+L034 for each method.3                                         ral networks for NLP.
+L035 The ID-CNN model decodes nearly 50% faster                                                      6.3.2  Document-level prediction
+L036 than the Bi-LSTM. With Viterbi decoding, the gap
+L037 In Table 4 we show that adding document-level
+L038 closes somewhat but the ID-CNN-CRF still comes
+L039 context improves every model on CoNLL-2003.
+L040 out ahead, about 30% faster than the Bi-LSTM-
+L041 Incorporating document-level context further im-
+L042 CRF. The most vast speed improvements come
+L043 proves our greedy ID-CNN model, attaining 90.65
+L044 when comparing the greedy ID-CNN to the Bi-
+L045 average F1. We believe this model sees greater
+L046 LSTM-CRF – our ID-CNN is more than 14 times
+L047 improvement with the addition of document-level
+L048 faster than the Bi-LSTM-CRF at test time, with
+L049 context than the Bi-LSTM-CRF due to the ID-
+L050 comparable accuracy.  The 5-layer CNN, which
+L051 CNN learning a feature function better suited for
+L052 observes the same effective input width as the ID-
+L053 representing broad context, in contrast with the Bi-
+L054 CNN but with more parameters, performs at about
+L055 LSTM which, though better than a simple RNN at
+L056 the same speed as the ID-CNN in our experiments.
+L057 encoding long memories of sequences, may reach
+L058 With a better implementation of dilated convolu-
+L059 its limit when provided with sequences more than
+L060 tions than currently included in TensorFlow, we
+L061 1,000 tokens long such as entire documents.
+L062 would expect the ID-CNN to be notably faster than
+L063 We also note that our combination of training
+L064 3For each model, we tried batch sizes b = 2i with i =    objective (Eqn.  11) and tied parameters (Eqn.
+L065 0...11. At scale, speed should increase with batch size, as we
+L066 could compose each batch of as many sentences of the same       5Our ID-CNN could see up to 18× speed-up with a less
+L067 length as would ﬁt in GPU memory, requiring no padding and    naive implementation than is included in TensorFlow as of
+L068 giving CNNs and ID-CNNs even more of a speed advantage.     this writing.

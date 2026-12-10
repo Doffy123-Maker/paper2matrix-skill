@@ -1,0 +1,52 @@
+L001 WMT’14 English-French (FR)       WMT’14 English-German (DE)
+L002 Model          #param  T↓  M↑  BLEU↑  ∆  #param  T↓  M↑  BLEU↑  ∆
+L003 6L-6L Default      67M    42.2   60.5    41.3       -    61M    54.4   46.6    27.6       -
+L004 6L-6L ADMIN     67M    41.8   60.7    41.5    0.2   61M    54.1   46.7    27.7    0.1
+L005 60L-12L Default    262M              diverge          256M              diverge
+L006 60L-12L ADMIN   262M    40.3   62.4    43.8    2.5   256M    51.8   48.3    30.1    2.5
+L007 Table 1: Test results on WMT’14 benchmarks, in terms of TER (T↓), METEOR (M↑), and BLEU. ∆shows
+L008 difference in BLEU score against baseline 6L-6L Default. Best results are boldfaced. 60L-12L ADMIN outper-
+L009 forms 6L-6L in all metrics with statistical signiﬁcance (p < 0.05). Following convention, BLEU is computed by
+L010 multi-bleu.perl via the standardized tokenization of the publicly-accessible dataset.
+L011 BLEU via multi-bleu.perl  FR  DE
+L012 60L-12L ADMIN                 43.8   30.1
+L013 (Wu et al., 2019b)                43.3   29.9
+L014 (Wang et al., 2019)                       -    29.6
+L015 (Wu et al., 2019a)                 43.2   29.7
+L016 (Ott et al., 2018)                  43.2   29.3
+L017 (Vaswani et al., 2017)             41.8   28.4
+L018 (So et al., 2019)                  41.3   29.8
+L019 (Gehring et al., 2017)             40.5   25.2
+L020 BLEU via sacreBLEU.py     FR  DE
+L021 60L-12L ADMIN                 41.8   29.5
+L022 (Ott et al., 2018)                  41.4   28.6
+L023 (a) Train set perplexity: Default vs ADMIN
+L024 (So et al., 2019)                    n/a   29.2
+L025 Table 2: State-of-the-Art on WMT’14 EN-FR/EN-DE
+L026 layers and 12 decoder layers.9 For each architec-
+L027 ture, we train with either default initialization (Glo-
+L028 rot and Bengio, 2010) or ADMIN initialization.
+L029 The results in terms of BLEU (Papineni et al.,
+L030 2002), TER (Snover et al., 2006), and METEOR
+L031 (Lavie and Agarwal, 2007) are reported in Table 1.
+L032 Similar to previous work (Bapna et al., 2018), we
+L033 observe that deep 60L-12L Default diverges during
+L034 training. But the same deep model with ADMIN
+L035 successfully trains and impressively achieves 2.5           (b) Dev set perplexity: different ADMIN models
+L036 BLEU improvement over the baseline 6L-6L De-
+L037 Figure 2: Learning curve
+L038 fault in both datasets. The improvements are also
+L039 seen in terms of other metrics: in EN-FR, 60L-12L
+L040 ADMIN outperforms the 6L-6L models in TER                                                          train standard (post-LN) Transformers that are
+L041 (40.3 vs 42.2) and in METEOR (62.4 vs 60.5). All                                                very deep.10   These models achieve  state-of-
+L042 results are statistically signiﬁcant (p < 0.05) with                                                         the-art  results in both datasets.  The top  re-
+L043 a 1000-sample bootstrap test (Clark et al., 2011).                                                          sults  in  the  literature  are compared  in  Ta-
+L044 These results indicate that  it  is feasible to    ble 2.11 We list BLEU scores computed with
+L045 multi-bleu.perl on  the  tokenization  of
+L046 9We use “(N)L-(M)L" to denote that a model has N en-
+L047 the downloaded data (commonly done in previ-coder layers and M decoder layers. N & M are chosen based
+L048 on GPU (16G) memory constraint. For reproducibility and
+L049 simplicity, we focused on models that ﬁt easily on a single       10Note: the pre-LN version does train successively on 60L-
+L050 GPU system. Taking FR as an example, it takes 2.5 days to   12L and achieves 29.3 BLEU in DE & 43.2 in FR. It is better
+L051 train 60L-12L using one DGX-2 (16 V100’s), 2 days to train    than 6L-6L but worse than 60L-12L ADMIN.
+L052 a 6L-6L using 4 V100’s.                                      11The table does not include systems that use extra data.

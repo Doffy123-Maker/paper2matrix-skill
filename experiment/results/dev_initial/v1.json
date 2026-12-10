@@ -1,0 +1,209 @@
+{
+  "summary": {
+    "n": 8,
+    "valid": 2,
+    "answered": 2,
+    "exact": 1,
+    "accuracy": 0.125,
+    "precision": 0.5,
+    "f1": 0.2,
+    "evidence_backed_answers": 0,
+    "evidence_backed_exact": 0,
+    "gold_literal_in_excerpt": 6,
+    "seconds": 45.83067608298734,
+    "input_tokens": 16281,
+    "output_tokens": 435,
+    "skill_delta_tokens": 1584,
+    "skill_sha256": "d97cdaf553846884f4e156e3b75dc0ba1c71fc59d81c0c2e2de62a1f14374198"
+  },
+  "records": [
+    {
+      "paper_id": "1909.02188",
+      "url": "https://arxiv.org/pdf/1909.02188.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Intent Detection and Slot Filling",
+        "Train-Dataset": "SNIPS",
+        "Test-Dataset": "SNIPS",
+        "Metric": "Accuracy"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "98",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"86.5*\",\n  \"lines\": [\n    \"L008 Our model                                94.2*       98.0*         86.9*        95.9*       96.9*         86.5*\"\n  ]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1913,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2020.findings-emnlp.378",
+      "url": "https://aclanthology.org/2020.findings-emnlp.378.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "Ontonotes v5 - English",
+        "Test-Dataset": "Ontonotes v5 - English",
+        "Metric": "F1"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "90.32",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "```json\n{\n  \"value\": \"90.32\",\n  \"lines\": [\"L016\"]\n}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2359,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "D19-1367",
+      "url": "https://aclanthology.org/D19-1367.pdf",
+      "page": 3,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Language Modeling",
+        "Train-Dataset": "Penn Treebank (PTB)",
+        "Test-Dataset": "Penn Treebank (PTB) Dev",
+        "Metric": "Perplexity"
+      },
+      "valid": true,
+      "prediction": "56.0",
+      "gold": "58",
+      "correct": false,
+      "line_ids": [
+        "L010"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"56.0\",\n  \"lines\": [\"L010\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1936,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1711.05568",
+      "url": "https://arxiv.org/pdf/1711.05568.pdf",
+      "page": 6,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "ICSI Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Test-Dataset": "ICSI Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "91.7",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"55.46%\",\n  \"lines\": [\"L017 utterances. We first strip the exclamations and commas, and then we convert the characters into lower-case. Notice that for SwDA, we only get the training and testing datasets. In order to smooth the training step and tune the parameters, we depart the original training dataset into two parts, one for training and the other small part used to be the validation set. We list the detailed statistics of the two datasets in table 4.\"]\n}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1942,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1909.02188",
+      "url": "https://arxiv.org/pdf/1909.02188.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Intent Detection and Slot Filling",
+        "Train-Dataset": "ATIS",
+        "Test-Dataset": "ATIS",
+        "Metric": "F1"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "95.9",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"86.5*\",\n  \"lines\": [\n    \"L008\"\n  ]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1914,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2020.findings-emnlp.378",
+      "url": "https://aclanthology.org/2020.findings-emnlp.378.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "Weibo - Chinese",
+        "Test-Dataset": "Weibo - Chinese",
+        "Metric": "F1"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "69.78",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "```json\n{\n  \"value\": \"90.32\",\n  \"lines\": [\"L016\"]\n}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2353,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "D19-1367",
+      "url": "https://aclanthology.org/D19-1367.pdf",
+      "page": 3,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Language Modeling",
+        "Train-Dataset": "Penn Treebank (PTB)",
+        "Test-Dataset": "Penn Treebank (PTB)",
+        "Metric": "Perplexity"
+      },
+      "valid": true,
+      "prediction": "56.0",
+      "gold": "56",
+      "correct": true,
+      "line_ids": [
+        "L010"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"56.0\",\n  \"lines\": [\"L010\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1934,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1711.05568",
+      "url": "https://arxiv.org/pdf/1711.05568.pdf",
+      "page": 6,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Test-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "81.3",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"55.46%\",\n  \"lines\": [\"L017\", \"L018\", \"L019\", \"L020\", \"L021\", \"L022\", \"L023\", \"L024\", \"L025\", \"L026\", \"L027\", \"L028\", \"L029\", \"L030\", \"L031\", \"L032\", \"L033\", \"L",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1938,
+      "skill_delta_prompt_tokens": 198
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "conditions": {
+    "bare": {
+      "n": 30,
+      "valid": 0,
+      "answered": 0,
+      "exact": 0,
+      "accuracy": 0.0,
+      "precision": 0,
+      "f1": 0.0,
+      "evidence_backed_answers": 0,
+      "evidence_backed_exact": 0,
+      "gold_literal_in_excerpt": 22,
+      "seconds": 236.49458908394445,
+      "input_tokens": 53346,
+      "output_tokens": 1789,
+      "skill_delta_tokens": 0,
+      "skill_sha256": null,
+      "diagnostic_numeric_exact": 5,
+      "failures": {
+        "invalid_output": 30
+      },
+      "by_locator": {
+        "caption": {
+          "n": 17,
+          "exact": 0
+        },
+        "retrieval": {
+          "n": 13,
+          "exact": 0
+        }
+      }
+    },
+    "v1": {
+      "n": 30,
+      "valid": 7,
+      "answered": 6,
+      "exact": 3,
+      "accuracy": 0.1,
+      "precision": 0.5,
+      "f1": 0.16666666666666666,
+      "evidence_backed_answers": 2,
+      "evidence_backed_exact": 1,
+      "gold_literal_in_excerpt": 22,
+      "seconds": 324.1136993339751,
+      "input_tokens": 59286,
+      "output_tokens": 1354,
+      "skill_delta_tokens": 5940,
+      "skill_sha256": "d97cdaf553846884f4e156e3b75dc0ba1c71fc59d81c0c2e2de62a1f14374198",
+      "diagnostic_numeric_exact": 4,
+      "failures": {
+        "invalid_output": 23,
+        "exact_grounded": 1,
+        "exact_ungrounded": 2,
+        "wrong_grounded": 1,
+        "wrong_ungrounded": 2,
+        "abstention": 1
+      },
+      "by_locator": {
+        "caption": {
+          "n": 17,
+          "exact": 2
+        },
+        "retrieval": {
+          "n": 13,
+          "exact": 1
+        }
+      }
+    },
+    "v2": {
+      "n": 30,
+      "valid": 21,
+      "answered": 21,
+      "exact": 5,
+      "accuracy": 0.16666666666666666,
+      "precision": 0.23809523809523808,
+      "f1": 0.19607843137254902,
+      "evidence_backed_answers": 5,
+      "evidence_backed_exact": 3,
+      "gold_literal_in_excerpt": 22,
+      "seconds": 246.88993733294774,
+      "input_tokens": 62706,
+      "output_tokens": 819,
+      "skill_delta_tokens": 9360,
+      "skill_sha256": "9c1591279053f87aaed0b298f2fa44ae717ecabb1b9daffca38acec6329c3c3d",
+      "diagnostic_numeric_exact": 5,
+      "failures": {
+        "wrong_ungrounded": 14,
+        "exact_grounded": 3,
+        "invalid_output": 9,
+        "exact_ungrounded": 2,
+        "wrong_grounded": 2
+      },
+      "by_locator": {
+        "caption": {
+          "n": 17,
+          "exact": 4
+        },
+        "retrieval": {
+          "n": 13,
+          "exact": 1
+        }
+      }
+    }
+  },
+  "paired": {
+    "v1_minus_bare": {
+      "papers": 22,
+      "mean_difference": 0.1,
+      "CI95": [
+        0.0,
+        0.25
+      ],
+      "fixed": 3,
+      "regressed": 0
+    },
+    "v2_minus_bare": {
+      "papers": 22,
+      "mean_difference": 0.16666666666666666,
+      "CI95": [
+        0.03333333333333333,
+        0.3333333333333333
+      ],
+      "fixed": 5,
+      "regressed": 0
+    },
+    "v2_minus_v1": {
+      "papers": 22,
+      "mean_difference": 0.06666666666666667,
+      "CI95": [
+        -0.0625,
+        0.20689655172413793
+      ],
+      "fixed": 3,
+      "regressed": 1
+    }
+  }
+}

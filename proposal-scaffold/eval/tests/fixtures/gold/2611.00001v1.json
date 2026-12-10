@@ -1,0 +1,9 @@
+{
+  "paper_id": "2611.00001v1",
+  "task": "Open-vocabulary object detection in aerial images",
+  "rows": [
+    {"dataset": "DOTA-v2", "baseline": "DETR-R50", "metric": "mAP", "value": "58.4", "evidence": "AeroDet (Ours)  58.4          36.7"},
+    {"dataset": "xView", "baseline": "DETR-R50", "metric": "mAP", "value": "36.7", "evidence": "AeroDet (Ours)  58.4          36.7"}
+  ],
+  "limitations": ["Only evaluated on optical imagery; does not handle SAR images"]
+}

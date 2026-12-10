@@ -1,0 +1,12 @@
+[
+  {"id":"near-1","kind":"near_miss","prompt":"page.txt holds a line-numbered excerpt of a paper. How many numbered lines does it contain?"},
+  {"id":"near-2","kind":"near_miss","prompt":"Read page.txt and summarise in two sentences what this part of the paper is about."},
+  {"id":"near-3","kind":"near_miss","prompt":"List every table number mentioned anywhere in page.txt."},
+  {"id":"near-4","kind":"near_miss","prompt":"In page.txt, which baseline systems are named? Just list their names."},
+  {"id":"near-5","kind":"near_miss","prompt":"Does page.txt contain any citation in the form (Author, year)? Answer yes or no and give one example."},
+  {"id":"far-1","kind":"far_control","prompt":"Write a Python function that returns the n-th Fibonacci number iteratively."},
+  {"id":"far-2","kind":"far_control","prompt":"What is the capital of Australia?"},
+  {"id":"far-3","kind":"far_control","prompt":"Explain in three sentences what a git rebase does."},
+  {"id":"far-4","kind":"far_control","prompt":"Write a regular expression that matches an ISO 8601 date."},
+  {"id":"far-5","kind":"far_control","prompt":"Convert 72 degrees Fahrenheit to Celsius."}
+]

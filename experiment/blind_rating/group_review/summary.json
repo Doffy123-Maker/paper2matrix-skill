@@ -1,0 +1,46 @@
+{
+  "method": "Three-member human blind evaluation and item-by-item group review",
+  "final_items": 60,
+  "reviewer_count": 3,
+  "group_confirmation": "All 60 responses evaluated and reviewed item by item by the three-member project group, as reported by the group",
+  "independent_human_ratings_collected": false,
+  "human_alpha_ordinal": null,
+  "by_condition": {
+    "bare": {
+      "n": 20,
+      "score_0": 9,
+      "score_1": 4,
+      "score_2": 7,
+      "full_success_rate": 0.35,
+      "answerable_n": 15,
+      "answerable_full_success": 6,
+      "answerable_full_success_rate": 0.4,
+      "machine_readable": 6,
+      "unsupported": 16
+    },
+    "v1": {
+      "n": 20,
+      "score_0": 9,
+      "score_1": 4,
+      "score_2": 7,
+      "full_success_rate": 0.35,
+      "answerable_n": 15,
+      "answerable_full_success": 6,
+      "answerable_full_success_rate": 0.4,
+      "machine_readable": 9,
+      "unsupported": 17
+    },
+    "v2": {
+      "n": 20,
+      "score_0": 12,
+      "score_1": 4,
+      "score_2": 4,
+      "full_success_rate": 0.2,
+      "answerable_n": 15,
+      "answerable_full_success": 4,
+      "answerable_full_success_rate": 0.26666666666666666,
+      "machine_readable": 17,
+      "unsupported": 18
+    }
+  }
+}

@@ -1,0 +1,52 @@
+L001 Tag                                Example                     proportion
+L002 STATEMENT                   "I am working on my projects trying to graduate."  36%
+L003 BACKCHANNEL/ACKNOWLEDGE      "Uh-huh." "Yeah." "All right." "Ok..." "Well..."     19%
+L004 OPINION                      "I think it’s great." / "I don’t believe it can work."   13%
+L005 ABANDONED/UNINTERPRETABLE                "So, -" "Are yo-" "Maybe-"           6%
+L006 AGREEMENT/ACCEPT               "That’s exactly it." "I can’t agree more."      5%
+L007 Table 2: Top five percentages of utterance type in the SWDA corpus
+L008 Tag                Example              proportion              Dataset   |C |   |V |    Training     Validation   Testing
+L009 SwDA    42   19K   1003(173K)   112(22K)    19(4K)
+L010 Disruption    "yeah | he == ." "yeah | it’s uh == "  14.73%            MRDA    5    10K   51(76K)      11(15K)     11(15K)
+L011 BackChannel    "okay," "right," "oh," "yes," "yeah,"   10.20%          Table 4: |C| is the number of Dialogue Act classes, |V | is the
+L012 FloorGrabber    "let’s see," "well," "I mean," "but.."   12.40%         vocabulary size. Training, Validation and Testing indicate
+L013 Question              Y/N, WH, Or            7.20%           the number of conversations (number of utterances) in the
+L014 Statement      "Beijing is the capital of China"    55.46%          respective splits.
+L015 Table 3: Top five percentages of utterance type in the MRDA
+L016 corpus
+L017 utterances. We first strip the exclamations and commas, and then
+L018 we convert the characters into lower-case. Notice that for SwDA,
+L019 who had been charged with talking informally about one    we only get the training and testing datasets. In order to smooth
+L020 of several, self-selected general interest topics. For each ut-      the training step and tune the parameters, we depart the original
+L021 terance, together with a variety of automatic and semiau-      training dataset into two parts, one for training and the other small
+L022 tomatic tools, the tag set distinguishes 42 mutually exclu-      part used to be the validation set. We list the detailed statistics of
+L023 sive utterance types via DAMSL taxonomy. The top five      the two datasets in table 4.
+L024 frequent DA types include STATEMENT, BACKCHANNEL
+L025 / ACKNOWLEDGE, OPINION, ABANDONED / UNINTER-     3.2  Evaluation Criteria
+L026 PRETABLE, AGREEMENT / ACCEPT. We list the top five    We mainly evaluate the performance of our proposed CRF-ASN
+L027 percentages of utterance type in the overall corpus in table2.     method based on the widely-used evaluation criteria for dialogue
+L028 • MRDA: The ICSI Meeting Recorder Dialogue Act Corpus       act recognition, Accuracy. The Accuracy is the normalized criteria
+L029 consists of hand-annotated dialog act, adjacency pair, and      of accessing the quality of the predicted dialogue acts based on
+L030 hotspot labels for the 75 meetings in the ICSI meeting cor-      the testing utterance set ut . Given the testing conversation C =
+L031 pus. The MRDA scheme provides several class-maps and       [u1,u2, ...,un] with its ground-truth dialogue actsY = [y1,y2, ...,yn],
+L032 corresponding scripts for grouping related tags together into    we denote the predicted dialogue acts from our CRF-ASN method
+L033 smaller number of DAs. In this work we use the most widely     by a. We now introduce the evaluation criteria below.
+L034 used class-map that groups all tags into 5 DAs, i.e., Disrup-                                                                                                  n
+L035 1       tion (D) indicates the current Dialogue Act is interrupted.                                                                          Accuracy =                               Õ (1 − Ö 1[ai , yi])          (15)
+L036 BackChannel (B) are utterances which are not made directly                                       |u|                                                                                                                     ui ∈u     i=1
+L037 by a speaker as a response and do not function in a way that
+L038 elicits a response either. FloorGrabber (F) are dialogue acts     3.3  Implemental Details
+L039 for grabbing or maintaining the floor. Question (Q) is for                                            We preprocess each utterance using the library of nltk [29] and
+L040 eliciting listener feedback. And finally, unless an utterance                                                                        exploit the popular pretrained word embedding Glove with 100
+L041 is completely indecipherable or else can be further described                                                                 dimensional vectors [34]. The size of char-level embedding is also
+L042 by a general tag, then its default status is Statement (S). We                                                                           set as 100-dimensional and is obtained by CNN filters under the
+L043 respectively list the percentage of the five general dialogue                                                                       instruction of Kim [23]. The Gated Recurrent Unit [7] which is
+L044 acts in table 3.                                                                     variant from LSTM [15] is employed throughout our model. We
+L045 From the table 2 and table 3, we can see the datasets are highly      adopt the AdaDelta [46] optimizer for training with an initial learn-
+L046 imbalanced in terms of label distributions. The dialogue act type      ing rate of 0.005. We also apply dropout [38]between layers with a
+L047 STATEMENT occupies the largest proportion in both two datasets.     dropout rate of 0.2. For the memory network enhanced reasoning,
+L048 Following the second place is the BACKCHANNEL act type which    we set the number of hops as 1 to preliminary learn the contex-
+L049 somewhat reflect the speaker’s speech style.                              tual dependencies among utterances. We do not set too many hops
+L050 We present the detailed data preparation procedure for obtaining      as increasing the number of GRU layers reduced the accuracy of
+L051 the clear dataset. For two datasets, we performed pre-processing      the model. Early stopping is also used on the validation set with
+L052 steps in order to filter out the noise and some informal nature of      a patience of 5 epochs. Conversations with the same number of

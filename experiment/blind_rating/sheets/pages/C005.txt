@@ -1,0 +1,59 @@
+L001 SYNTACTIC INFORMATION
+L002 GM                            ON5E   WN16   WN17   ON4C    RE    WE
+L003 POS.     CON.      DEP.
+L004 √     √
+L005 89.68     54.68     49.81     79.92     96.19     68.94 √      √     √
+L006 90.09     54.92     50.28     80.31     96.51     69.31
+L007 √           √
+L008 89.76     54.61     49.89     80.29     96.23     69.01 √      √           √
+L009 90.08     54.78     50.16     80.64     96.47     69.47
+L010 √     √
+L011 89.78     54.56     49.96     80.41     96.31     68.76 √            √     √
+L012 90.11     54.96     50.36     80.87     96.51     69.24
+L013 √     √     √
+L014 89.86     54.79     50.21     80.65     96.43     69.37 √      √     √     √
+L015 90.32     55.14     50.68     81.18     96.62     69.78
+L016 Table 4: F1 scores of our models with and without applying the gate mechanism (“GM”) when different syntactic
+L017 information are combined by syntactic attention.
+L018 ENGLISH                                     CHINESE
+L019 MODEL              ON5E  WN16  WN17  MODEL              ON4C   RE   WE
+L020 CHIU AND NICHOLS (2016)   86.12        -            -    ZHANG AND YANG (2018)   73.88        -     58.79
+L021 †LUO ET AL. (2018)         88.79    51.26    48.63   YAN ET AL. (2019)          72.43    95.00   58.17
+L022 †DANG ET AL. (2018)        88.91    51.84    48.12   GUI ET AL. (2019B)         74.89    95.37   60.21
+L023 AKBIK ET AL. (2018)        89.30        -            -    ZHU AND WANG (2019)     73.64    94.94   59.31
+L024 JIE AND LU (2019)          89.88        -            -     GUI ET AL. (2019A)         74.45    95.11   59.92
+L025 YAN ET AL. (2019)          89.78    54.06    48.98   LIU ET AL. (2019C)         74.43    95.21   59.84
+L026 ∗DEVLIN ET AL. (2019)      89.16    54.36    49.52   SUI ET AL. (2019)          74.79        -     63.09
+L027 ZHOU ET AL. (2019)                 -      53.43    42.83   DING ET AL. (2019)         76.00        -     59.50
+L028 AKBIK ET AL. (2019)               -            -      49.59  ∗MENG ET AL. (2019)       80.62    96.54   67.60
+L029 DAI ET AL. (2019)           89.83        -            -    XU ET AL. (2019A)                 -            -     68.93
+L030 LIU ET AL. (2019B)          89.94        -            -    MA ET AL. (2020)          75.54    95.59   61.24
+L031 ∗LUO ET AL.                90.30        -            -    ∗HU AND WEI (2020)       80.20    95.80   64.00
+L032 OURS                      90.32    55.14    50.68   OURS                     81.18    96.62   69.78
+L033 Table 5: Comparison of F1 scores of our best performing model (i.e. the full model with attentive ensemble of all
+L034 syntactic information) with that reported in previous studies on all English and Chinese benchmark datasets. “*”
+L035 indicates the studies using BERT as the text encoder; “†” means the results are our runs of their models.
+L036 the most effective syntactic information for WE    ent syntactic information may provide conﬂict cues
+L037 dataset, which can be attributed to the natural of    to NE tags and thus result in inferior performance.
+L038 the dataset that most sentences in social media are   Second, on the contrary, SA is able to improve
+L039 not formally written, so that their parsing results  NER with integrating multiple types of syntactic
+L040 could be inaccurate and mislead the NER process.    information, where consistent improvements are
+L041 observed among all datasets when more types of
+L042 4.2  Effect of Syntax Attention                     syntactic information are incorporated. As a result,
+L043 the best results are achieved by the model using allTo examine the effectiveness of syntax attention
+L044 types of syntactic information. This observation(SA), we compare it with another strategy through
+L045 suggests that the syntax attention is able to weightdirect concatenation (DC) of the KVMN output
+L046 different syntactic information and distinguish im-to model ouptut. The results are reported in Ta-
+L047 portant ones from others, thus alleviate possibleble 3 with applying all combinations of different
+L048 conﬂicts of them when labeling entities.syntactic information by DC and SA.
+L049 There are several observations.  First, interest-
+L050 4.3  Effect of the Gate Mechanism
+L051 ingly, compared to the results in Table 2, direct
+L052 concatenation of different syntactic information  We experiment our model under its best setting
+L053 hurts NER performance in most cases. For exam-    (i.e., SA over all combinations of syntactic infor-
+L054 ple, on the RE dataset, the ensemble of all types of   mation with KVMN) with and without the gate
+L055 syntactic information through DC obtains the worst   mechanism to investigate its effectiveness of ac-
+L056 results compared to all other results with integrat-    tively controlling the information ﬂow from the
+L057 ing less information under the same setting. The    context encoder and SA. The results are presented
+L058 reason behind this phenomenon could be that differ-    in Table 4, where the ones without using the gate
+L059 4237

@@ -1,0 +1,310 @@
+{
+  "revision": "bfe4720e8e235238a81d3cc1305eeb7ecc0969aa",
+  "annotations_sha256": "14a30fe6e95d11ab67f39a6d6d0d47220072ec41343e5c594117e104cd87bd88",
+  "seed": "csc5051-paper-to-matrix-20261129",
+  "unit": "benchmark-result query",
+  "split_unit": "paper",
+  "eligible_papers": 26,
+  "omitted": [
+    {
+      "id": "1911.10390",
+      "reason": "URLError, URLError"
+    },
+    {
+      "id": "2001.04063",
+      "reason": "URLError, URLError"
+    },
+    {
+      "id": "1905.03197",
+      "reason": "URLError, URLError"
+    },
+    {
+      "id": "1912.08777",
+      "reason": "no unique annotated proposed result"
+    },
+    {
+      "id": "1906.05012",
+      "reason": "URLError, URLError"
+    },
+    {
+      "id": "2203.16804",
+      "reason": "URLError, URLError"
+    },
+    {
+      "id": "1910.13461",
+      "reason": "URLError, URLError"
+    },
+    {
+      "id": "1808.08745",
+      "reason": "no unique annotated proposed result"
+    },
+    {
+      "id": "1511.08308",
+      "reason": "no unique annotated proposed result"
+    },
+    {
+      "id": "128538",
+      "reason": "HTTP 403"
+    },
+    {
+      "id": "C18-1139",
+      "reason": "no unique annotated proposed result"
+    },
+    {
+      "id": "1911.09483",
+      "reason": "no unique annotated proposed result"
+    },
+    {
+      "id": "wang19f",
+      "reason": "no unique annotated proposed result"
+    },
+    {
+      "id": "1812.10235",
+      "reason": "no unique annotated proposed result"
+    },
+    {
+      "id": "2020.emnlp-main.152",
+      "reason": "no unique annotated proposed result"
+    },
+    {
+      "id": "1907.00390",
+      "reason": "no unique annotated proposed result"
+    },
+    {
+      "id": "K19-1036",
+      "reason": "no unique annotated proposed result"
+    }
+  ],
+  "dev": [
+    {
+      "paper": "1909.02188",
+      "probe_id": "1909.02188:1",
+      "pdf_sha256": "17b487ae5ea12e07d05a5eca47c47c970c160ac13faa5f001fa7bd60775aa403",
+      "locator": "caption"
+    },
+    {
+      "paper": "2020.findings-emnlp.378",
+      "probe_id": "2020.findings-emnlp.378:1",
+      "pdf_sha256": "b7c35d524a719c71e26edbdaed0006345b92443e52bbfffbd94b55f3f128ed5c",
+      "locator": "caption"
+    },
+    {
+      "paper": "D19-1367",
+      "probe_id": "D19-1367:1",
+      "pdf_sha256": "7a28e3849ff748e14b137b58db018b210e1a394fce43ccb89b4ac80d344ef84a",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "1711.05568",
+      "probe_id": "1711.05568:1",
+      "pdf_sha256": "69fb92aae7fc26a66afdf1d1375f901cb847ec48a6c02e5cab0e4326c5a14291",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "1909.02188",
+      "probe_id": "1909.02188:2",
+      "pdf_sha256": "17b487ae5ea12e07d05a5eca47c47c970c160ac13faa5f001fa7bd60775aa403",
+      "locator": "caption"
+    },
+    {
+      "paper": "2020.findings-emnlp.378",
+      "probe_id": "2020.findings-emnlp.378:2",
+      "pdf_sha256": "b7c35d524a719c71e26edbdaed0006345b92443e52bbfffbd94b55f3f128ed5c",
+      "locator": "caption"
+    },
+    {
+      "paper": "D19-1367",
+      "probe_id": "D19-1367:2",
+      "pdf_sha256": "7a28e3849ff748e14b137b58db018b210e1a394fce43ccb89b4ac80d344ef84a",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "1711.05568",
+      "probe_id": "1711.05568:2",
+      "pdf_sha256": "69fb92aae7fc26a66afdf1d1375f901cb847ec48a6c02e5cab0e4326c5a14291",
+      "locator": "retrieval"
+    }
+  ],
+  "test": [
+    {
+      "paper": "1908.08345",
+      "probe_id": "1908.08345:1",
+      "pdf_sha256": "cef5722e5a45b256e5fa3a702729d0a0159fd8b29dac80a9dc792a3c8351316b",
+      "locator": "caption"
+    },
+    {
+      "paper": "2002.03184",
+      "probe_id": "2002.03184:1",
+      "pdf_sha256": "1e5ab2e0cde964967892144938094e4b8c77fa865024fb0f9bf5e95768451173",
+      "locator": "caption"
+    },
+    {
+      "paper": "1905.12598",
+      "probe_id": "1905.12598:1",
+      "pdf_sha256": "b488e7dba1d82c3a7ad4d11ba2e8c0aa0726e03662d5da5069a3dcdfb91796ea",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "1603.01354",
+      "probe_id": "1603.01354:1",
+      "pdf_sha256": "a4d2b646da95eb5ad8e776689b67b149ba7749776f93c1360ad9b8e690fa3a92",
+      "locator": "caption"
+    },
+    {
+      "paper": "1809.08370",
+      "probe_id": "1809.08370:1",
+      "pdf_sha256": "261c60ac1b767dd843eef6460a86753b95dce575e9c7b06b0dde924f396fa843",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "2105.03654",
+      "probe_id": "2105.03654:1",
+      "pdf_sha256": "a9d265b4e5b7507b84376435f1938ac72d6fb6d3c20af7e093a76cd6d3ba85be",
+      "locator": "caption"
+    },
+    {
+      "paper": "N19-1373",
+      "probe_id": "N19-1373:1",
+      "pdf_sha256": "b9731fe9802a1c95ed81c0a083786bc197b3c1db9826196e72f5b92945dff5f9",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "2020.emnlp-main.523",
+      "probe_id": "2020.emnlp-main.523:1",
+      "pdf_sha256": "92297e57243b3ad904e7bd9a2eb54042bda86ba5f5dbadfbaf06b8c6150a5f80",
+      "locator": "caption"
+    },
+    {
+      "paper": "D18-1105",
+      "probe_id": "D18-1105:1",
+      "pdf_sha256": "1b6939672207ae33854d97cac6154582bbd6142b8e4fac6b27410ab176913d22",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "1703.06345",
+      "probe_id": "1703.06345:1",
+      "pdf_sha256": "99ac4d1e2a53611ae36b96329a9ac5ecae67b8cac1fe0e24f34be1413701250e",
+      "locator": "caption"
+    },
+    {
+      "paper": "1812.09471",
+      "probe_id": "1812.09471:1",
+      "pdf_sha256": "ed5cc78692716df1ace25004c19ea5117570ca97c0ffe32b7e0c1b17b14f48de",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "1806.03489",
+      "probe_id": "1806.03489:1",
+      "pdf_sha256": "51e6bd61550e34e5baa3cd33beeda58fd3df84f7980777391b1599b265e65816",
+      "locator": "caption"
+    },
+    {
+      "paper": "2008.07772",
+      "probe_id": "2008.07772:1",
+      "pdf_sha256": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "locator": "caption"
+    },
+    {
+      "paper": "1709.04109",
+      "probe_id": "1709.04109:1",
+      "pdf_sha256": "0dd602452bd8b7a15717b9114f9386b5571e3e0679b8395b1654d2768e1a97f1",
+      "locator": "caption"
+    },
+    {
+      "paper": "1903.07785",
+      "probe_id": "1903.07785:1",
+      "pdf_sha256": "263f451f5fd5050a7926fc2b0f55b836c5604b33e80526c79c2a142a5ad41a6b",
+      "locator": "caption"
+    },
+    {
+      "paper": "1804.09849",
+      "probe_id": "1804.09849:1",
+      "pdf_sha256": "e92d434ec70a6ec5ca6fa0737a2a1e66ccde0b9560bf2e0c58ec2e048aceacea",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "D18-1279",
+      "probe_id": "D18-1279:1",
+      "pdf_sha256": "ca0ecfc4f2937a9cb6da85b968a7770f657521708affee067a8a90a92c0115b8",
+      "locator": "caption"
+    },
+    {
+      "paper": "1811.09242",
+      "probe_id": "1811.09242:1",
+      "pdf_sha256": "48f60be72fc8f7fc18091a8cd44541e6bdb12d5f09d09843235a0715354441fd",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "1702.02098",
+      "probe_id": "1702.02098:1",
+      "pdf_sha256": "01b84a722f255960068f0953acb948d2834227e719c6ea1d52d6c90a461bbf5f",
+      "locator": "caption"
+    },
+    {
+      "paper": "1811.05021",
+      "probe_id": "1811.05021:1",
+      "pdf_sha256": "8dcf46f6cf1d1a4b917f97c049f26253ba474ce8c7ddbb7f936bda0d547ebd8b",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "D18-1523",
+      "probe_id": "D18-1523:1",
+      "pdf_sha256": "e908cc72b242163bc29889350ac904568cbfeddc1f3832a71f6d619d6a790733",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "1901.10430",
+      "probe_id": "1901.10430:1",
+      "pdf_sha256": "9d3da8563d94f4054a38069c00be6947a209fcf9c4e2ac3cb20b31424233ac42",
+      "locator": "caption"
+    },
+    {
+      "paper": "2002.03184",
+      "probe_id": "2002.03184:2",
+      "pdf_sha256": "1e5ab2e0cde964967892144938094e4b8c77fa865024fb0f9bf5e95768451173",
+      "locator": "caption"
+    },
+    {
+      "paper": "1905.12598",
+      "probe_id": "1905.12598:2",
+      "pdf_sha256": "b488e7dba1d82c3a7ad4d11ba2e8c0aa0726e03662d5da5069a3dcdfb91796ea",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "1603.01354",
+      "probe_id": "1603.01354:2",
+      "pdf_sha256": "a4d2b646da95eb5ad8e776689b67b149ba7749776f93c1360ad9b8e690fa3a92",
+      "locator": "caption"
+    },
+    {
+      "paper": "N19-1373",
+      "probe_id": "N19-1373:2",
+      "pdf_sha256": "b9731fe9802a1c95ed81c0a083786bc197b3c1db9826196e72f5b92945dff5f9",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "2020.emnlp-main.523",
+      "probe_id": "2020.emnlp-main.523:2",
+      "pdf_sha256": "92297e57243b3ad904e7bd9a2eb54042bda86ba5f5dbadfbaf06b8c6150a5f80",
+      "locator": "caption"
+    },
+    {
+      "paper": "D18-1105",
+      "probe_id": "D18-1105:2",
+      "pdf_sha256": "1b6939672207ae33854d97cac6154582bbd6142b8e4fac6b27410ab176913d22",
+      "locator": "retrieval"
+    },
+    {
+      "paper": "1703.06345",
+      "probe_id": "1703.06345:2",
+      "pdf_sha256": "99ac4d1e2a53611ae36b96329a9ac5ecae67b8cac1fe0e24f34be1413701250e",
+      "locator": "caption"
+    },
+    {
+      "paper": "1812.09471",
+      "probe_id": "1812.09471:2",
+      "pdf_sha256": "ed5cc78692716df1ace25004c19ea5117570ca97c0ffe32b7e0c1b17b14f48de",
+      "locator": "retrieval"
+    }
+  ]
+}

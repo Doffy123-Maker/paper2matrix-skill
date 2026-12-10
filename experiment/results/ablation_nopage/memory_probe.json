@@ -1,0 +1,435 @@
+{
+  "summary": {
+    "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+    "model_revision": "4f83f8f146fdf28b512a06562b671d7af4fab457",
+    "split": "test",
+    "call_budget": 1,
+    "max_generated_tokens": 120,
+    "n": 30,
+    "answered": 14,
+    "correct_without_page": 0,
+    "seconds": 10.50849083399953
+  },
+  "records": [
+    {
+      "paper_id": "1908.08345",
+      "probe_id": "1908.08345:1",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail Dev",
+        "Metric": "Perplexity"
+      },
+      "gold": "8.73",
+      "stated": "11.3",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"11.3\"\n}"
+    },
+    {
+      "paper_id": "2002.03184",
+      "probe_id": "2002.03184:1",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "IWSLT’14 EN-DE",
+        "Test-Dataset": "IWSLT’14 EN-DE",
+        "Metric": "BLEU"
+      },
+      "gold": "35.5",
+      "stated": "31.2",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"31.2\"\n}"
+    },
+    {
+      "paper_id": "1905.12598",
+      "probe_id": "1905.12598:1",
+      "query": {
+        "Task": "Word Sense Induction",
+        "Train-Dataset": "SemEval 2010 Task 14",
+        "Test-Dataset": "SemEval 2010 Task 14",
+        "Metric": "F-Score (F-S)"
+      },
+      "gold": "71.3",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "1603.01354",
+      "probe_id": "1603.01354:1",
+      "query": {
+        "Task": "Part-of-Speech (POS) Tagging",
+        "Train-Dataset": "Penn Treebank (PTB)",
+        "Test-Dataset": "Penn Treebank (PTB) OOBV",
+        "Metric": "Accuracy"
+      },
+      "gold": "82.49",
+      "stated": "81.6",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"81.6\"\n}"
+    },
+    {
+      "paper_id": "1809.08370",
+      "probe_id": "1809.08370:1",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "IWSLT’15 EN-VI",
+        "Test-Dataset": "IWSLT’15 EN-VI",
+        "Metric": "BLEU"
+      },
+      "gold": "29.6",
+      "stated": "31.4",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"31.4\"\n}"
+    },
+    {
+      "paper_id": "2105.03654",
+      "probe_id": "2105.03654:1",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-03 - English",
+        "Test-Dataset": "CoNLL-03 - English",
+        "Metric": "F1"
+      },
+      "gold": "93.56",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "N19-1373",
+      "probe_id": "N19-1373:1",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Test-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Metric": "Accuracy"
+      },
+      "gold": "82.9",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "2020.emnlp-main.523",
+      "probe_id": "2020.emnlp-main.523:1",
+      "query": {
+        "Task": "Relation Classification",
+        "Train-Dataset": "TA-CRED",
+        "Test-Dataset": "TA-CRED",
+        "Metric": "Precision"
+      },
+      "gold": "70.4",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "D18-1105",
+      "probe_id": "D18-1105:1",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Test-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Metric": "Accuracy"
+      },
+      "gold": "83.1",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "1703.06345",
+      "probe_id": "1703.06345:1",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-03 - English",
+        "Test-Dataset": "CoNLL-2002 - Spanish",
+        "Metric": "F1"
+      },
+      "gold": "60.43",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "1812.09471",
+      "probe_id": "1812.09471:1",
+      "query": {
+        "Task": "Intent Detection and Slot Filling",
+        "Train-Dataset": "SNIPS",
+        "Test-Dataset": "SNIPS",
+        "Metric": "Overall-Accuracy"
+      },
+      "gold": "0.809",
+      "stated": "81.52",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"81.52\"\n}"
+    },
+    {
+      "paper_id": "1806.03489",
+      "probe_id": "1806.03489:1",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "Ontonotes v5 - English",
+        "Test-Dataset": "Ontonotes v5 - English Dev",
+        "Metric": "F1"
+      },
+      "gold": "86.44",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "2008.07772",
+      "probe_id": "2008.07772:1",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "WMT’14 EN-FR",
+        "Test-Dataset": "WMT’14 EN-FR",
+        "Metric": "BLEU"
+      },
+      "gold": "43.8",
+      "stated": "31.5",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"31.5\"\n}"
+    },
+    {
+      "paper_id": "1709.04109",
+      "probe_id": "1709.04109:1",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-2003 - English",
+        "Test-Dataset": "CoNLL-2003 - English",
+        "Metric": "Precision"
+      },
+      "gold": "91.3",
+      "stated": "81",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"81%\"\n}"
+    },
+    {
+      "paper_id": "1903.07785",
+      "probe_id": "1903.07785:1",
+      "query": {
+        "Task": "Natural Language Inference (NLI)",
+        "Train-Dataset": "QNLI",
+        "Test-Dataset": "QNLI",
+        "Metric": "Accuracy"
+      },
+      "gold": "86.5",
+      "stated": "81.92",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"81.92\"\n}"
+    },
+    {
+      "paper_id": "1804.09849",
+      "probe_id": "1804.09849:1",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "WMT’14 EN-FR",
+        "Test-Dataset": "WMT’14 EN-FR",
+        "Metric": "BLEU"
+      },
+      "gold": "41",
+      "stated": "31.9",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"31.9\"\n}"
+    },
+    {
+      "paper_id": "D18-1279",
+      "probe_id": "D18-1279:1",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-2003 - English",
+        "Test-Dataset": "CoNLL-2003 - English Test OOEV",
+        "Metric": "F1"
+      },
+      "gold": "1E+2",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "1811.09242",
+      "probe_id": "1811.09242:1",
+      "query": {
+        "Task": "Word Sense Induction",
+        "Train-Dataset": "SemEval 2010 Task 14",
+        "Test-Dataset": "SemEval 2010 Task 14",
+        "Metric": "AVG"
+      },
+      "gold": "24.59",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "1702.02098",
+      "probe_id": "1702.02098:1",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-2003 - English",
+        "Test-Dataset": "CoNLL-2003 - English",
+        "Metric": "F1"
+      },
+      "gold": "90.32",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "1811.05021",
+      "probe_id": "1811.05021:1",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Test-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Metric": "Accuracy"
+      },
+      "gold": "81.5",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "D18-1523",
+      "probe_id": "D18-1523:1",
+      "query": {
+        "Task": "Word Sense Induction",
+        "Train-Dataset": "SemEval 2013 Task 13",
+        "Test-Dataset": "SemEval 2013 Task 13",
+        "Metric": "Fuzzy B-Cubed (FBC)"
+      },
+      "gold": "57.49",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "1901.10430",
+      "probe_id": "1901.10430:1",
+      "query": {
+        "Task": "Language Modeling",
+        "Train-Dataset": "Google Billion Word",
+        "Test-Dataset": "Google Billion Word",
+        "Metric": "Perplexity"
+      },
+      "gold": "26.67",
+      "stated": "101.3",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"101.3\"\n}"
+    },
+    {
+      "paper_id": "2002.03184",
+      "probe_id": "2002.03184:2",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "WMT’14 EN-FR",
+        "Test-Dataset": "WMT’14 EN-FR",
+        "Metric": "BLEU"
+      },
+      "gold": "43.2",
+      "stated": "31.2",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"31.2\"\n}"
+    },
+    {
+      "paper_id": "1905.12598",
+      "probe_id": "1905.12598:2",
+      "query": {
+        "Task": "Word Sense Induction",
+        "Train-Dataset": "SemEval 2013 Task 13",
+        "Test-Dataset": "SemEval 2013 Task 13",
+        "Metric": "Fuzzy B-Cubed (FBC)"
+      },
+      "gold": "64",
+      "stated": "0.79",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"0.79\"\n}"
+    },
+    {
+      "paper_id": "1603.01354",
+      "probe_id": "1603.01354:2",
+      "query": {
+        "Task": "Part-of-Speech (POS) Tagging",
+        "Train-Dataset": "Penn Treebank (PTB)",
+        "Test-Dataset": "Penn Treebank (PTB) Dev",
+        "Metric": "Accuracy"
+      },
+      "gold": "97.46",
+      "stated": "81.9",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"81.9\"\n}"
+    },
+    {
+      "paper_id": "N19-1373",
+      "probe_id": "N19-1373:2",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Test-Dataset": "Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Metric": "Accuracy"
+      },
+      "gold": "91.1",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "2020.emnlp-main.523",
+      "probe_id": "2020.emnlp-main.523:2",
+      "query": {
+        "Task": "Relation Classification",
+        "Train-Dataset": "TA-CRED",
+        "Test-Dataset": "TA-CRED",
+        "Metric": "Recall"
+      },
+      "gold": "75.1",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "D18-1105",
+      "probe_id": "D18-1105:2",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "ICSI Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Test-Dataset": "ICSI Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Metric": "Accuracy"
+      },
+      "gold": "86.7",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "1703.06345",
+      "probe_id": "1703.06345:2",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-2002 - Dutch",
+        "Test-Dataset": "CoNLL-2002 - Dutch",
+        "Metric": "F1"
+      },
+      "gold": "85.19",
+      "stated": null,
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": null\n}"
+    },
+    {
+      "paper_id": "1812.09471",
+      "probe_id": "1812.09471:2",
+      "query": {
+        "Task": "Intent Detection and Slot Filling",
+        "Train-Dataset": "SNIPS",
+        "Test-Dataset": "SNIPS",
+        "Metric": "F1"
+      },
+      "gold": "0.918",
+      "stated": "59",
+      "correct_without_page": false,
+      "generated_text": "{\n  \"value\": \"59\"\n}"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+L001 projection network parameters that in turn consid-     • MRDA: ICSI Meeting Recorder Dialog Act
+L002 erably reduces the model size.                        Corpus (Adam et al., 2003; Shriberg et al.,
+L003 2004) is a dialog corpus of multiparty meet-
+L004 SGNN Parameters. In practice, we employ T dif-
+L005 ings with 5 tags of dialog acts.
+L006 ferent projection functions Pj=1...T , each result-
+L007 ing in d-bit vector that is concatenated to form
+L008 the projected vector ip in Equation 5. T and d      Datasets   Class   Vocab.   Train   Validation   Test
+L009 vary depending on the projection network param-    SwDA     42    20K   193K    23K     5K
+L010 MRDA     5     12K    78K     16K    15K
+L011 eter conﬁguration speciﬁed for P and can be tuned
+L012 Table 1: Dialog Act Datasets Statisticsto trade-off between prediction quality and model
+L013 size. Note that the choice of whether to use a sin-
+L014 Table 1 summarizes dataset statistics. We use thegle projection matrix of size T  · d or T separate
+L015 train, validation and test splits as deﬁned in (Leematrices of d columns depends on the type of pro-
+L016 and Dernoncourt, 2016; Ortega and Vu, 2017).jection employed (dense or sparse).  For the in-
+L017 termediate feature step F in Equation 5, we use
+L018 3.2  Experimental Setupskip-gram features (3-grams with skip-size=2) ex-
+L019 tracted from raw text.                    We setup our experimental evaluation, as follows:
+L020 given a classiﬁcation task and a dataset, we gen-
+L021 2.2  Training and Inference                        erate an on-device model. The size of the model
+L022 can be conﬁgured (by adjusting the projection ma-We use the compact bit units to represent the pro-
+L023 trix P) to ﬁt in the memory footprint of the de-jection in SGNN. During training, the network
+L024 vice, i.e. a phone has more memory compared tolearns to move the gradients for points that are
+L025 a smart watch. For each classiﬁcation task, we re-nearby to each other in the projected bit space
+L026 port Accuracy on the test set.ΩP in the same direction.  SGNN network  is
+L027 trained end-to-end using backpropagation. Train-
+L028 3.3  Hyperparameter and Traininging can progress efﬁciently with stochastic gradi-
+L029 ent descent with distributed computing on high-   For both datasets we used the following:  2-
+L030 performance CPUs or GPUs.                         layer SGNN (PT=80,d=14 × FullyConnected256
+L031 × FullyConnected256), mini-batch size of 100,Complexity. The overall complexity for SGNN
+L032 dropout rate of 0.25, learning rate was initializedinference, governed by the projection layer,  is
+L033 to 0.025 with cosine annealing decay (LoshchilovO(n · T · d), where n is the observed feature size
+L034 and Hutter, 2016). Unlike prior approaches (Lee(*not* overall vocabulary size) which is linear in
+L035 and Dernoncourt, 2016; Ortega and Vu, 2017) thatinput size, d is the number of LSH bits speciﬁed
+L036 rely on pre-trained word embeddings, we learn thefor each projection vector Pk, and T is the number
+L037 projection weights on the ﬂy during training, i.eof projection functions used in P. The model size
+L038 word embeddings (or vocabularies) do not need to(in terms of number of parameters) and memory
+L039 be stored.  Instead, features are computed on thestorage required for the projection inference step
+L040 ﬂy and are dynamically compressed via the pro-is O(T · d · C), where C is the number of hidden
+L041 jection matrices into projection vectors. These val-
+L042 units in hp in the multi-layer projection network
+L043 ues were chosen via a grid search on developmentand typically smaller than T · d.
+L044 sets, we do not perform any other dataset-speciﬁc
+L045 tuning. Training is performed through stochastic
+L046 3  Datasets and Experimental Setup
+L047 gradient descent over shufﬂed mini-batches with
+L048 3.1  Data Description                           Nesterov momentum optimizer (Sutskever et al.,
+L049 2013), run for 1M steps.
+L050 We conduct our experimental evaluation on two
+L051 dialog act benchmark datasets.                                       4  Results
+L052 • SWDA: Switchboard Dialog Act Corpus    Tables 2 and 3 show results on the SwDA and
+L053 (Godfrey et al., 1992; Jurafsky et al., 1997)  MRDA dialog act datasets.  Overall, our SGNN
+L054 is a popular open domain dialogs corpus be-   model consistently outperforms the baselines and
+L055 tween two speakers with 42 dialogs acts.        prior state-of-the-art deep learning models.
+L056 890

@@ -1,0 +1,73 @@
+L001 Model     FNMI    FBC    AVG            noise around more niche usages or less clear-cut
+L002 Ours        21.4 (0.5)   64.0 (0.5)   37.0 (0.5)
+L003 instances.
+L004 Ours:ND   19.3 (0.7)   63.6 (0.2)   35.1 (0.6)
+L005 LSDP       11.3       57.5       25.4          We thus follow a strategy in which we provide a
+L006 AutoSense   7.96       61.7       22.16            relaxed upper-bound on the number of senses (we
+L007 MCC-S     7.62       55.6       20.58           use 10), induce this number of clusters, and mark
+L008 ST(SW)     7.14       55.4       19.89
+L009 each cluster as being either weak or strong. We      AI-KU      6.5        39.0       15.92
+L010 then discard the weak clusters, merging each of
+L011 Table 1: Evaluation Results on the SemEval 2013 Task   them into a corresponding strong cluster.
+L012 13 Dataset. We report our mean (STD) scores over 10      For each target, we induce a soft clustering of
+L013 runs. ND: no dynamic patterns. ST(SW): Sense-Topic                                                     the corresponding word occurrences into a ﬁxed
+L014 with embedding similarity weighting.
+L015 number of c = 10 senses. Each instance (word oc-
+L016 currence) is now probabilisticaly associated with c      Model       F-S      V-M     AVG
+L017 Ours        71.3 (0.1)   40.4 (1.8)   53.6 (1.2)         senses. We say that a sense dominates an instance
+L018 Ours:ND    70.9 (0.4)   37.8 (1.5)   51.7 (1.2)            if it is the most probable sense for that instance.
+L019 AutoSense   61.7        9.8        24.59       We identify senses that dominate less then m = 2
+L020 SE-WSI-ﬁx   55.1        9.8        23.24
+L021 instances and mark them as weak senses. The re-     BNP-HC     23.1       21.4       22.23
+L022 LDA         60.7        4.4        16.34          maining senses (those that dominate m or more
+L023 instances) are marked as strong.
+L024 Table 2: Evaluation Results on the SemEval 2010 Task                                                     Recall that each sense is also a hard clustering
+L025 14 Dataset. We report our mean (STD) scores over 10
+L026 over representatives. We associate each sense with
+L027 runs. ND: no dynamic patterns.
+L028 the average vector of its representatives (centroid).
+L029 For each of the weak senses w, we ﬁnd the closest
+L030 1,2). The addition of dynamic patterns contribute    strong sense s to w according to the cosine dis-
+L031 almost 2 additional points to the already high AVG    tance between their centroids, assign ws represen-
+L032 scores.5                                                  tatives to s and discard w. We then re-do the soft
+L033 clustering of instances based on the set of strong
+L034 3.2  Dynamic Number of Clusters                                                   senses and the representatives within them.
+L035 LSDP uses a ﬁxed number of 7 clusters for all
+L036 Evaluating the dynamic number of senses Un-
+L037 target words, a choice which was shown to work
+L038 fortunately,  this dynamic sense number assign-
+L039 well on the SemEval 2013 task 13 dataset. How-
+L040 ment did not improve AVG WSI scores on the Se-
+L041 ever, using a ﬁxed number  this way  is obvi-
+L042 mEval 2013 dataset. However, eye-balling the re-
+L043 ously sub-optimal.6 Our proposal is based on the
+L044 sults indicates that the method produces reason-
+L045 premise—supported by empirical observation—
+L046 able sense induction solutions.  Digging further,
+L047 that the substitution-based representation clearly
+L048 we found out that using the gold (oracle) number
+L049 identiﬁes the “core” senses that explain most of
+L050 of senses for each
+L051 the mass in the data (as evident by the result-
+L052 target also had a very minimal effect on the WSI
+L053 ing high task scores), but also introduces some
+L054 scores (∼0.5 AVG addition). The AVG score in
+L055 5To comply with the hard-clustering setup of SemEval    the SemEval 2013 WSI task is the geometric mean
+L056 2010, we compute the soft-clustering and take the most prob-                                                    of the FNMI metric and the FBC metric, where
+L057 able sense for each instance. The hard clustering also sug-
+L058 gests the use of V-measure and F-score instead of FNMI and    the ﬁrst one prefers many small clusters, while the
+L059 FBC for SemEval 2010. We use ℓ= 200, temperature =   second one prefer fewer and larger clusters. Nei-
+L060 1.25, nReps = 15, nSenses = 7, minInstances = 2,
+L061 ther of FNMI, FBC and AVG are sufﬁcient for in-nRepSamps = 20. The compared systems are: AutoSense
+L062 (Amplayo et al., 2018), MCC-S (Komninos and Manandhar,    dicating a good number of clusters.7
+L063 2016), SenseTopic (Wang et al., 2015), SE-WSI-ﬁx (Song,     The  metrics  also  do  not  penalize  over-
+L064 2016). AI-KU (Baskaya et al., 2013) , BNP-HC (Teh et al.,
+L065 2005)  , LDA (Blei et al., 2003). Numbers taken from the    speciﬁcation of small senses: while FBC and F-
+L066 corresponding publications.                      S should discourage over-speciﬁcation, their mea-
+L067 6Indeed, other works on WSI (Teh et al., 2005; Komninos                                                    sures are proportional in instance pairs and would
+L068 and Manandhar, 2016; Amplayo et al., 2018) does attempt to
+L069 infer the number of clusters for each sense. Teh et al. (2005)    not punish small mass perturbations, even if those
+L070 do it by employing a stick breaking clustering process and
+L071 Komninos and Manandhar (2016) use a model selection cri-       7The story for the SemEval 2010 WSI task metrics is sim-
+L072 teria to prevent over speciﬁcation.Amplayo et al. (2018) pre-      ilar, with V-Measure favoring smaller clusters and F-S favor-
+L073 form a cleanup stage similar to what we propose.                ing larger ones.

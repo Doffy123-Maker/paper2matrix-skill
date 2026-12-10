@@ -1,0 +1,188 @@
+{
+  "conditions": {
+    "bare": {
+      "n": 30,
+      "valid": 0,
+      "answered": 0,
+      "exact": 0,
+      "accuracy": 0.0,
+      "precision": 0,
+      "f1": 0.0,
+      "evidence_backed_answers": 0,
+      "evidence_backed_exact": 0,
+      "gold_literal_in_excerpt": 30,
+      "seconds": 48.98779770899819,
+      "input_tokens": 53365,
+      "output_tokens": 1839,
+      "skill_delta_tokens": 0,
+      "skill_sha256": null,
+      "diagnostic_numeric_exact": 8,
+      "failures": {
+        "invalid_output": 30
+      },
+      "by_locator": {
+        "caption": {
+          "n": 16,
+          "exact": 0
+        },
+        "oracle": {
+          "n": 8,
+          "exact": 0
+        },
+        "retrieval": {
+          "n": 6,
+          "exact": 0
+        }
+      }
+    },
+    "bare_format": {
+      "n": 30,
+      "valid": 24,
+      "answered": 24,
+      "exact": 8,
+      "accuracy": 0.26666666666666666,
+      "precision": 0.3333333333333333,
+      "f1": 0.2962962962962963,
+      "evidence_backed_answers": 6,
+      "evidence_backed_exact": 4,
+      "gold_literal_in_excerpt": 30,
+      "seconds": 46.23955433300034,
+      "input_tokens": 54685,
+      "output_tokens": 804,
+      "skill_delta_tokens": 1320,
+      "skill_sha256": "7ee1bc0065465940616dabded928833d8d39ef8327acbcbc0998f313dad3e3a6",
+      "diagnostic_numeric_exact": 8,
+      "failures": {
+        "wrong_grounded": 2,
+        "exact_grounded": 4,
+        "wrong_ungrounded": 14,
+        "invalid_output": 6,
+        "exact_ungrounded": 4
+      },
+      "by_locator": {
+        "caption": {
+          "n": 16,
+          "exact": 4
+        },
+        "oracle": {
+          "n": 8,
+          "exact": 4
+        },
+        "retrieval": {
+          "n": 6,
+          "exact": 0
+        }
+      }
+    },
+    "v1": {
+      "n": 30,
+      "valid": 8,
+      "answered": 8,
+      "exact": 4,
+      "accuracy": 0.13333333333333333,
+      "precision": 0.5,
+      "f1": 0.21052631578947367,
+      "evidence_backed_answers": 2,
+      "evidence_backed_exact": 1,
+      "gold_literal_in_excerpt": 30,
+      "seconds": 56.78388550099953,
+      "input_tokens": 59305,
+      "output_tokens": 1407,
+      "skill_delta_tokens": 5940,
+      "skill_sha256": "d97cdaf553846884f4e156e3b75dc0ba1c71fc59d81c0c2e2de62a1f14374198",
+      "diagnostic_numeric_exact": 7,
+      "failures": {
+        "invalid_output": 22,
+        "exact_grounded": 1,
+        "wrong_ungrounded": 3,
+        "exact_ungrounded": 3,
+        "wrong_grounded": 1
+      },
+      "by_locator": {
+        "caption": {
+          "n": 16,
+          "exact": 2
+        },
+        "oracle": {
+          "n": 8,
+          "exact": 1
+        },
+        "retrieval": {
+          "n": 6,
+          "exact": 1
+        }
+      }
+    },
+    "v2": {
+      "n": 30,
+      "valid": 22,
+      "answered": 22,
+      "exact": 8,
+      "accuracy": 0.26666666666666666,
+      "precision": 0.36363636363636365,
+      "f1": 0.3076923076923077,
+      "evidence_backed_answers": 9,
+      "evidence_backed_exact": 5,
+      "gold_literal_in_excerpt": 30,
+      "seconds": 61.28718579100132,
+      "input_tokens": 62725,
+      "output_tokens": 823,
+      "skill_delta_tokens": 9360,
+      "skill_sha256": "9c1591279053f87aaed0b298f2fa44ae717ecabb1b9daffca38acec6329c3c3d",
+      "diagnostic_numeric_exact": 8,
+      "failures": {
+        "wrong_ungrounded": 10,
+        "exact_grounded": 5,
+        "invalid_output": 8,
+        "exact_ungrounded": 3,
+        "wrong_grounded": 4
+      },
+      "by_locator": {
+        "caption": {
+          "n": 16,
+          "exact": 4
+        },
+        "oracle": {
+          "n": 8,
+          "exact": 3
+        },
+        "retrieval": {
+          "n": 6,
+          "exact": 1
+        }
+      }
+    }
+  },
+  "paired": {
+    "bare_format_minus_bare": {
+      "papers": 22,
+      "mean_difference": 0.26666666666666666,
+      "CI95": [
+        0.10344827586206896,
+        0.4482758620689655
+      ],
+      "fixed": 8,
+      "regressed": 0
+    },
+    "v1_minus_bare": {
+      "papers": 22,
+      "mean_difference": 0.13333333333333333,
+      "CI95": [
+        0.0,
+        0.2857142857142857
+      ],
+      "fixed": 4,
+      "regressed": 0
+    },
+    "v2_minus_bare": {
+      "papers": 22,
+      "mean_difference": 0.26666666666666666,
+      "CI95": [
+        0.10714285714285714,
+        0.4375
+      ],
+      "fixed": 8,
+      "regressed": 0
+    }
+  }
+}

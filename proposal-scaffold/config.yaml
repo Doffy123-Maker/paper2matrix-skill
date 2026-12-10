@@ -1,0 +1,49 @@
+model:
+  id: claude-haiku-5-5
+  reasoning_effort: medium   # sent as output_config.effort; Haiku 5.5's default is also medium, set explicitly anyway
+  thinking: adaptive         # Haiku 5.5 runs adaptive thinking by default; budget_tokens is rejected
+  pinned_on: 2026-11-20
+
+harness:
+  prompt_file: harness/prompts/agent_v1.md   # one frozen prompt for every condition; only the skills block differs
+  skill_dirs:                                # bare has no entry, so its skills block is "(none)"
+    skill_v1: skill/v1
+    skill_v2: skill/v2
+  max_turns: 8               # model calls per paper, same cap in every condition; see harness/README.md
+  script_timeout_s: 60
+  tool_output_max_chars: 20000
+  max_retries: 2
+
+pricing:                     # claude-haiku-5-5, Anthropic API, USD per million tokens; verify on the official pricing page before reporting
+  source: "Anthropic API model table, as cached 2026-11-03 in the claude-api reference"
+  input_usd_per_mtok: 0.10
+  output_usd_per_mtok: 0.50
+  long_prompt_threshold_tokens: 100000   # a request whose prompt exceeds this is billed at the long rates below
+  long_input_usd_per_mtok: 0.50
+  long_output_usd_per_mtok: 2.50
+  cache_write_multiplier: 1.25           # 5-minute TTL; unused while prompt caching is off
+  cache_read_multiplier: 0.10
+
+budget:
+  max_output_tokens: 16000   # per model call; thinking tokens count toward this cap, so leave room beyond the JSON itself
+  api_spend_cap_usd: 30      # the per-paper call cap is harness.max_turns
+
+data:
+  n_papers: 40
+  n_dev: 10
+  n_heldout: 30
+  categories: [cs.CL, cs.CV]
+  year: 2026
+  min_pages: 8          # main-text pages: from page 1 up to the page where the References heading starts
+  max_pages: 12
+  max_total_pages: 30   # whole PDF incl. references and appendix; bounds the tokens sent per paper
+  split_seed: 20261120
+
+run:
+  seeds: [0, 1]
+  conditions: [bare, skill_v1, skill_v2]
+
+eval:
+  alpha_gate: 0.667   # inter-annotator agreement on gold; Krippendorff's lower bound for tentative conclusions
+  row_f1_gate: 0.8    # pairwise F1 between annotators on which rows they extracted; both gates must pass
+  fields: [task, dataset, baseline, metric_value, limitation]

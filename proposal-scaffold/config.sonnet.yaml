@@ -1,0 +1,20 @@
+# Second model: same study, Claude Sonnet 5.5. Only the keys that differ from config.yaml are listed;
+# everything else (prompt, tools, data, budget per call, eval) is inherited so the two can't drift apart.
+base: config.yaml
+
+model:
+  id: claude-sonnet-5-5
+  reasoning_effort: medium   # Sonnet 5.5 defaults to high, so medium must be sent explicitly
+
+pricing:                     # claude-sonnet-5-5, Anthropic API, USD per million tokens; verify on the official pricing page before reporting
+  source: "Anthropic API model table, as cached 2026-11-03 in the claude-api reference"
+  input_usd_per_mtok: 2.00
+  output_usd_per_mtok: 10.00
+  long_prompt_threshold_tokens: 1000000   # no separate long-prompt tier is listed for this model
+  long_input_usd_per_mtok: 2.00
+  long_output_usd_per_mtok: 10.00
+  cache_write_multiplier: 1.25
+  cache_read_multiplier: 0.05             # $0.10 per MTok
+
+run:
+  conditions: [bare, skill_v2]   # final skill vs. no skill; v1 → v2 is studied on the main model only

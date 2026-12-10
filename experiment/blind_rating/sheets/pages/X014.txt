@@ -1,0 +1,58 @@
+L001 Time-aware Large Kernel Convolutions
+L002 Table 2. Machine translation accuracy in terms of BLEU for WMT En-De and WMT En-Fr on newstest2014.
+L003 Model                  Param (En-De) WMT En-De WMT En-Fr
+L004 Gehring et al. (2017)        216M               25.2          40.5
+L005 Vaswani et al. (2017)        213M               28.4          41.0
+L006 Ahmed et al. (2017)         213M               28.9          41.4
+L007 Chen et al. (2018)          379M               28.5          41.0
+L008 Shaw et al. (2018)                     -                 29.2          41.5
+L009 Ott et al. (2018)            210M               29.3          43.2
+L010 Wu et al. (2019)            213M               29.7          43.2
+L011 Kitaev et al. (2020)         213M               29.1           –
+L012 TaLK Convolution (Ours)     209M               29.6          43.2
+L013 et al. (2017), we applied compound splitting for WMT En-
+L014 Table 3. Machine translation accuracy in terms of BLEU on
+L015 De. We trained ﬁve random initializations of each model
+L016 IWSLT De-En.
+L017 conﬁguration and report test accuracy of the seed which re-
+L018 sulted in the highest validation BLEU score. For all datasets,
+L019 Model                  Param  IWSLT De-En
+L020 we used beam search with beam width 5. Similar to Wu et al.
+L021 Deng et al. (2018)                -               33.1       (2019), we tuned a length penalty as well as the number of
+L022 Vaswani et al. (2017)     47M             34.4       checkpoints to average on the validation set.
+L023 Wu et al. (2019)         43M             35.2
+L024 TaLK Convolution (Ours)  42M             35.5       Abstractive Summarization  For the abstractive summa-
+L025 rization task, we decided to experiment with the CNN-
+L026 DailyMail (Hermann et al., 2015; Nallapati et al., 2016)
+L027 dataset. The dataset is composed by approximately 280Keling.  These three tasks are considered touchstone and
+L028 news articles with associated multi-sentence summaries. Wechallenging in the NLP ﬁeld.
+L029 followed the same pre-processing steps as described by Wu
+L030 et al. (2019). The BPE vocabulary consists of 30K subword
+L031 Machine Translation  On the machine translation task,
+L032 tokens. We report results using the F1-Rouge (Rouge-1,
+L033 we report results on three mainstream benchmark datasets:
+L034 Rouge-2 and Rouge-L) metric (Lin, 2004). For generating
+L035 WMT English to German (En-De), WMT English to French
+L036 the summaries, similar to Wu et al. (2019) we tuned the
+L037 (En-Fr) and IWSLT German to English (De-En).
+L038 maximum output length, disallowing repeating the same
+L039 For all datasets, we replicated the pre-processing steps men-    trigram, and we apply a stepwise length penalty.
+L040 tioned in Wu et al. (2019). Speciﬁcally, for the WMT En-De
+L041 we used the WMT’16 training data that consists of 4.5M   Language Modeling  We experimented on the WikiText-
+L042 sentence pairs. We validated on newstest2013 and tested   103 (Merity et al., 2017) benchmark dataset. The training
+L043 on newstest2014. We employed byte-pair encoding (BPE)    data contains approximately 100M tokens. A vocabulary of
+L044 (Sennrich et al., 2016) to the sentences, with a 32K joint    about 260K tokens was used, by discarding all tokens with a
+L045 source and target vocabulary. For the WMT En-Fr, we used    frequency below 3 as described in Merity et al. (2017). We
+L046 36M training sentence pairs from WMT’14. We validated    followed Baevski & Auli (2019) and applied adaptive input
+L047 on newstest2012+2013 and tested on newstest2014 evalua-    representations. We replicated their setup and partition the
+L048 tion datasets. Using BPE, we generated a joint vocabulary    training data into blocks of 512 contiguous tokens while
+L049 between the source and the target languages of size 40K to-    ignoring document boundaries.
+L050 kens. The IWSLT De-En consists of 160K training sentence
+L051 pairs. We lower cased all sentences and used a 10K joint     4.2. Experiment Details
+L052 BPE vocabulary.
+L053 Hyper-Parameters  For the machine translation models,
+L054 For all datasets, we measured case-sensitive tokenized                                            we followed the same hyper-parameter setup as described in
+L055 BLEU scores using multi-bleu1. Similarly to Vaswani                                    Wu et al. (2019). Speciﬁcally, we follow for WMT En-De
+L056 and WMT En-Fr datasets the model hidden size d was set  1https://github.com/moses-smt/
+L057 mosesdecoder/blob/master/scripts/generic/        to 1024, the feed-forward hidden size dff was set to 4096
+L058 multi%2Dbleu.perl                                 and the number of layers for the encoder and the decoder

@@ -1,0 +1,552 @@
+{
+  "seed": 5051,
+  "probes": 20,
+  "raters": [
+    "A",
+    "B",
+    "C"
+  ],
+  "note": "Raters must not open this file.",
+  "items": {
+    "X001": {
+      "condition": "v1",
+      "paper": "1702.02098",
+      "table": "1",
+      "gold": "90.32",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X002": {
+      "condition": "v2",
+      "paper": "2105.03654",
+      "table": "1",
+      "gold": "93.56",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X003": {
+      "condition": "v2",
+      "paper": "2008.07772",
+      "table": "1",
+      "gold": "43.8",
+      "scorer_valid": true,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X004": {
+      "condition": "v2",
+      "paper": "1709.04109",
+      "table": "9",
+      "gold": "91.3",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X005": {
+      "condition": "bare",
+      "paper": "1709.04109",
+      "table": "9",
+      "gold": "91.3",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X006": {
+      "condition": "bare",
+      "paper": "1812.09471",
+      "table": null,
+      "gold": "0.809",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X007": {
+      "condition": "bare",
+      "paper": "2002.03184",
+      "table": "2",
+      "gold": "43.2",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X008": {
+      "condition": "v2",
+      "paper": "1806.03489",
+      "table": "3",
+      "gold": "86.44",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X009": {
+      "condition": "v2",
+      "paper": "N19-1373",
+      "table": null,
+      "gold": "82.9",
+      "scorer_valid": true,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X010": {
+      "condition": "v2",
+      "paper": "1804.09849",
+      "table": null,
+      "gold": "41",
+      "scorer_valid": true,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X011": {
+      "condition": "v1",
+      "paper": "1908.08345",
+      "table": "5",
+      "gold": "8.73",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X012": {
+      "condition": "bare",
+      "paper": "1901.10430",
+      "table": "4",
+      "gold": "26.67",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X013": {
+      "condition": "v1",
+      "paper": "2008.07772",
+      "table": "1",
+      "gold": "43.8",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X014": {
+      "condition": "v1",
+      "paper": "2002.03184",
+      "table": "3",
+      "gold": "35.5",
+      "scorer_valid": true,
+      "scorer_exact": true,
+      "gold_in_excerpt": true
+    },
+    "X015": {
+      "condition": "v2",
+      "paper": "D18-1105",
+      "table": null,
+      "gold": "86.7",
+      "scorer_valid": true,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X016": {
+      "condition": "v2",
+      "paper": "1905.12598",
+      "table": null,
+      "gold": "64",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X017": {
+      "condition": "v2",
+      "paper": "1811.05021",
+      "table": null,
+      "gold": "81.5",
+      "scorer_valid": true,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X018": {
+      "condition": "bare",
+      "paper": "D18-1105",
+      "table": null,
+      "gold": "86.7",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X019": {
+      "condition": "v1",
+      "paper": "2002.03184",
+      "table": "2",
+      "gold": "43.2",
+      "scorer_valid": true,
+      "scorer_exact": true,
+      "gold_in_excerpt": true
+    },
+    "X020": {
+      "condition": "bare",
+      "paper": "1905.12598",
+      "table": null,
+      "gold": "64",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X021": {
+      "condition": "v1",
+      "paper": "1709.04109",
+      "table": "9",
+      "gold": "91.3",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X022": {
+      "condition": "bare",
+      "paper": "2020.emnlp-main.523",
+      "table": "2",
+      "gold": "75.1",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X023": {
+      "condition": "bare",
+      "paper": "1603.01354",
+      "table": "3",
+      "gold": "97.46",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X024": {
+      "condition": "bare",
+      "paper": "1703.06345",
+      "table": "3",
+      "gold": "85.19",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X025": {
+      "condition": "v2",
+      "paper": "2002.03184",
+      "table": "3",
+      "gold": "35.5",
+      "scorer_valid": true,
+      "scorer_exact": true,
+      "gold_in_excerpt": true
+    },
+    "X026": {
+      "condition": "v2",
+      "paper": "N19-1373",
+      "table": null,
+      "gold": "91.1",
+      "scorer_valid": true,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X027": {
+      "condition": "bare",
+      "paper": "1703.06345",
+      "table": "2",
+      "gold": "60.43",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X028": {
+      "condition": "bare",
+      "paper": "N19-1373",
+      "table": null,
+      "gold": "82.9",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X029": {
+      "condition": "bare",
+      "paper": "2008.07772",
+      "table": "1",
+      "gold": "43.8",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X030": {
+      "condition": "v1",
+      "paper": "1905.12598",
+      "table": null,
+      "gold": "64",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X031": {
+      "condition": "bare",
+      "paper": "1804.09849",
+      "table": null,
+      "gold": "41",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X032": {
+      "condition": "bare",
+      "paper": "1702.02098",
+      "table": "1",
+      "gold": "90.32",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X033": {
+      "condition": "v2",
+      "paper": "1901.10430",
+      "table": "4",
+      "gold": "26.67",
+      "scorer_valid": true,
+      "scorer_exact": true,
+      "gold_in_excerpt": true
+    },
+    "X034": {
+      "condition": "v2",
+      "paper": "2020.emnlp-main.523",
+      "table": "2",
+      "gold": "75.1",
+      "scorer_valid": true,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X035": {
+      "condition": "v2",
+      "paper": "1812.09471",
+      "table": null,
+      "gold": "0.809",
+      "scorer_valid": true,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X036": {
+      "condition": "v1",
+      "paper": "1901.10430",
+      "table": "4",
+      "gold": "26.67",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X037": {
+      "condition": "bare",
+      "paper": "1908.08345",
+      "table": "5",
+      "gold": "8.73",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X038": {
+      "condition": "v2",
+      "paper": "1703.06345",
+      "table": "2",
+      "gold": "60.43",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X039": {
+      "condition": "v1",
+      "paper": "N19-1373",
+      "table": null,
+      "gold": "91.1",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X040": {
+      "condition": "v1",
+      "paper": "1703.06345",
+      "table": "2",
+      "gold": "60.43",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X041": {
+      "condition": "v1",
+      "paper": "1812.09471",
+      "table": null,
+      "gold": "0.809",
+      "scorer_valid": true,
+      "scorer_exact": true,
+      "gold_in_excerpt": true
+    },
+    "X042": {
+      "condition": "bare",
+      "paper": "1811.05021",
+      "table": null,
+      "gold": "81.5",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X043": {
+      "condition": "v2",
+      "paper": "1703.06345",
+      "table": "3",
+      "gold": "85.19",
+      "scorer_valid": true,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X044": {
+      "condition": "v1",
+      "paper": "1703.06345",
+      "table": "3",
+      "gold": "85.19",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X045": {
+      "condition": "v1",
+      "paper": "1603.01354",
+      "table": "3",
+      "gold": "97.46",
+      "scorer_valid": true,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X046": {
+      "condition": "v1",
+      "paper": "2105.03654",
+      "table": "1",
+      "gold": "93.56",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X047": {
+      "condition": "v2",
+      "paper": "1603.01354",
+      "table": "3",
+      "gold": "97.46",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X048": {
+      "condition": "v1",
+      "paper": "1806.03489",
+      "table": "3",
+      "gold": "86.44",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X049": {
+      "condition": "v2",
+      "paper": "2002.03184",
+      "table": "2",
+      "gold": "43.2",
+      "scorer_valid": true,
+      "scorer_exact": true,
+      "gold_in_excerpt": true
+    },
+    "X050": {
+      "condition": "v1",
+      "paper": "N19-1373",
+      "table": null,
+      "gold": "82.9",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X051": {
+      "condition": "v2",
+      "paper": "1702.02098",
+      "table": "1",
+      "gold": "90.32",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X052": {
+      "condition": "v2",
+      "paper": "1908.08345",
+      "table": "5",
+      "gold": "8.73",
+      "scorer_valid": true,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X053": {
+      "condition": "bare",
+      "paper": "2105.03654",
+      "table": "1",
+      "gold": "93.56",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X054": {
+      "condition": "v1",
+      "paper": "2020.emnlp-main.523",
+      "table": "2",
+      "gold": "75.1",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X055": {
+      "condition": "bare",
+      "paper": "1806.03489",
+      "table": "3",
+      "gold": "86.44",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X056": {
+      "condition": "bare",
+      "paper": "N19-1373",
+      "table": null,
+      "gold": "91.1",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X057": {
+      "condition": "v1",
+      "paper": "1804.09849",
+      "table": null,
+      "gold": "41",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X058": {
+      "condition": "bare",
+      "paper": "2002.03184",
+      "table": "3",
+      "gold": "35.5",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": true
+    },
+    "X059": {
+      "condition": "v1",
+      "paper": "D18-1105",
+      "table": null,
+      "gold": "86.7",
+      "scorer_valid": false,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    },
+    "X060": {
+      "condition": "v1",
+      "paper": "1811.05021",
+      "table": null,
+      "gold": "81.5",
+      "scorer_valid": true,
+      "scorer_exact": false,
+      "gold_in_excerpt": false
+    }
+  }
+}

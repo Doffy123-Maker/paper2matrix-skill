@@ -1,0 +1,61 @@
+L001 The word representation layer is followed by a   Equation 5 can then be treated as a 2-layer MLP
+L002 bidirectional GRU (Bi-GRU) layer. Concatenating    with bias, with da hidden units, Ws1, Ws2 and Ws3
+L003 the forward and backward outputs of the Bi-GRU    as weight parameters. The scores Si are mapped
+L004 generates the utterance embedding that serves as    into a probability matrix Ai by means of a softmax
+L005 input to the utterance-level context-aware self-    function:
+L006 attention mechanism which learns the ﬁnal utter-               Ai = softmax(Si)            (6)
+L007 ance representation.
+L008 which is then used to obtain a 2-d representation
+L009 3.2  Context-aware Self-attention           Mi of the input utterance, using the GRU hidden
+L010 states Hi according to the attention weights pro-Self-attentive representations encode a variable-
+L011 vided by Ai as follows:length sequence into a ﬁxed size, using an at-
+L012 tention mechanism that considers different posi-
+L013 Mi = AiHi                 (7)tions within the sequence. Inspired by Tran et al.
+L014 (2017), we use the previous hidden state from the
+L015 This 2-d representation  is then projected to a
+L016 conversation-level RNN (Section 3.3), which pro-
+L017 1-d embedding (denoted as hi), using a fully-
+L018 vides the context of the conversation so far, and
+L019 connected layer. The conversation-level GRU then
+L020 combine it with the hidden states of all the con-
+L021 operates over this 1-d utterance embedding, and
+L022 stituent words in an utterance, into a self-attentive
+L023 hence, we can represent gi as:
+L024 encoder (Lin et al., 2017), which computes a 2D
+L025 representation of each input utterance. We fol-               −→  −−−→   −−→                                                                          gi = GRU(hi, gi−1)            (8)
+L026 low the notation originally presented in Lin et al.
+L027 (2017) to explain our modiﬁcation of their self-               ←−  −−−→   −−→                                                                          gi = GRU(hi, gi+1)            (9)
+L028 attentive sentence representation below.
+L029 ←−  An utterance ui, which  is a sequence of n                  gi = concat(−→gi , gi )          (10)
+L030 words {w1i , w2i , ...wni }, is mapped into an embed-                                                    gi then provides the conversation-level context
+L031 ding layer, resulting in a d-dimensional word em-
+L032 used to learn the attention scores and 2-d repre-
+L033 bedding for every word.   It is then fed into a
+L034 sentation (Mi+1) for the next utterance in the con-
+L035 bidirectional-GRU layer, whose hidden state out-
+L036 versation (hi+1).
+L037 puts are concatenated at every time step.
+L038 −→         −−→                  3.3  Conversation-level RNN             −−−→
+L039 hji = GRU(wji , hj−1i   )           (1)                                          The utterance representation hi from the previous
+L040 ←−         ←−−             ←−−−                            step is passed on to the conversation-level RNN,            hji = GRU(wji , hj+1i   )           (2)
+L041 which is another bidirectional GRU layer used to                       −→ ←−
+L042 hji = concat( hji, hji)            (3)   encode utterances across a conversation. The hid-
+L043 −→    ←−                                             den states gi and gi (Figure 1) are then concate-
+L044 Hi = {h1i , h2i , ...hni }            (4)                                                  nated to get the ﬁnal representation gi of each ut-
+L045 Hi represents the n GRU outputs of size 2u (u    terance, which is further propagated to a linear
+L046 is the number of hidden units in a unidirectional    chain CRF layer.  The CRF layer considers the
+L047 GRU).                                                correlations between labels in context and jointly
+L048 The contextual self-attention scores are then   decodes the optimal sequence of utterance labels
+L049 computed as follows:                                  for a given conversation, instead of decoding each
+L050 label independently.
+L051 Si = Ws2tanh(Ws1HTi + Ws3−−→gi−1 + b)   (5)
+L052 4  Data
+L053 Here, Ws1  is a weight matrix with a shape of
+L054 da × 2u, Ws2 is a matrix of parameters of shape  We evaluate the classiﬁcation accuracy of our
+L055 r × da, where r and da are hyperparameters we   model on the two standard datasets used for DA
+L056 can set arbitrarily, and Ws3 is a parameter ma-    classiﬁcation: the Switchboard Dialogue Act Cor-
+L057 trix of shape da ×k for the conversational context,   pus (SwDA) (Jurafsky et al., 1997) consisting of
+L058 where k is another hyperparameter that is the size   43 classes, and the 5-class version of the ICSI
+L059 of a hidden state in the conversation-level RNN   Meeting Recorder Dialogue Act Corpus (MRDA)
+L060 −−→(size of gi−1), and b is a vector representing bias.    introduced in (Ang et al., 2005). For both datasets,
+L061 3729

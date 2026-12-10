@@ -1,0 +1,217 @@
+{
+  "summary": {
+    "n": 8,
+    "valid": 6,
+    "answered": 6,
+    "exact": 2,
+    "accuracy": 0.25,
+    "precision": 0.3333333333333333,
+    "f1": 0.2857142857142857,
+    "evidence_backed_answers": 0,
+    "evidence_backed_exact": 0,
+    "gold_literal_in_excerpt": 6,
+    "seconds": 45.38798254192807,
+    "input_tokens": 17193,
+    "output_tokens": 188,
+    "skill_delta_tokens": 2496,
+    "skill_sha256": "9c1591279053f87aaed0b298f2fa44ae717ecabb1b9daffca38acec6329c3c3d"
+  },
+  "records": [
+    {
+      "paper_id": "1909.02188",
+      "url": "https://arxiv.org/pdf/1909.02188.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Intent Detection and Slot Filling",
+        "Train-Dataset": "SNIPS",
+        "Test-Dataset": "SNIPS",
+        "Metric": "Accuracy"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "98",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"86.5*\",\n  \"lines\": [\"L012\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2027,
+      "skill_delta_prompt_tokens": 312
+    },
+    {
+      "paper_id": "2020.findings-emnlp.378",
+      "url": "https://aclanthology.org/2020.findings-emnlp.378.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "Ontonotes v5 - English",
+        "Test-Dataset": "Ontonotes v5 - English",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "83.0",
+      "gold": "90.32",
+      "correct": false,
+      "line_ids": [
+        "L016"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"83.0\",\n  \"lines\": [\"L016\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2473,
+      "skill_delta_prompt_tokens": 312
+    },
+    {
+      "paper_id": "D19-1367",
+      "url": "https://aclanthology.org/D19-1367.pdf",
+      "page": 3,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Language Modeling",
+        "Train-Dataset": "Penn Treebank (PTB)",
+        "Test-Dataset": "Penn Treebank (PTB) Dev",
+        "Metric": "Perplexity"
+      },
+      "valid": true,
+      "prediction": "56.0",
+      "gold": "58",
+      "correct": false,
+      "line_ids": [
+        "L010"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"56.0\",\n  \"lines\": [\"L010\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2050,
+      "skill_delta_prompt_tokens": 312
+    },
+    {
+      "paper_id": "1711.05568",
+      "url": "https://arxiv.org/pdf/1711.05568.pdf",
+      "page": 6,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "ICSI Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Test-Dataset": "ICSI Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "83.0",
+      "gold": "91.7",
+      "correct": false,
+      "line_ids": [
+        "L005"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"83.0\",\n  \"lines\": [\"L005\"]\n}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 2056,
+      "skill_delta_prompt_tokens": 312
+    },
+    {
+      "paper_id": "1909.02188",
+      "url": "https://arxiv.org/pdf/1909.02188.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Intent Detection and Slot Filling",
+        "Train-Dataset": "ATIS",
+        "Test-Dataset": "ATIS",
+        "Metric": "F1"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "95.9",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"86.5*\",\n  \"lines\": [\"L012\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2028,
+      "skill_delta_prompt_tokens": 312
+    },
+    {
+      "paper_id": "2020.findings-emnlp.378",
+      "url": "https://aclanthology.org/2020.findings-emnlp.378.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "Weibo - Chinese",
+        "Test-Dataset": "Weibo - Chinese",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "69.78",
+      "gold": "69.78",
+      "correct": true,
+      "line_ids": [
+        "L016"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"69.78\",\n  \"lines\": [\"L016\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2467,
+      "skill_delta_prompt_tokens": 312
+    },
+    {
+      "paper_id": "D19-1367",
+      "url": "https://aclanthology.org/D19-1367.pdf",
+      "page": 3,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Language Modeling",
+        "Train-Dataset": "Penn Treebank (PTB)",
+        "Test-Dataset": "Penn Treebank (PTB)",
+        "Metric": "Perplexity"
+      },
+      "valid": true,
+      "prediction": "56.0",
+      "gold": "56",
+      "correct": true,
+      "line_ids": [
+        "L010"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"56.0\",\n  \"lines\": [\"L010\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2048,
+      "skill_delta_prompt_tokens": 312
+    },
+    {
+      "paper_id": "1711.05568",
+      "url": "https://arxiv.org/pdf/1711.05568.pdf",
+      "page": 6,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Test-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "55.46%",
+      "gold": "81.3",
+      "correct": false,
+      "line_ids": [
+        "L018"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"55.46%\",\n  \"lines\": [\"L018\"]\n}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 2052,
+      "skill_delta_prompt_tokens": 312
+    }
+  ]
+}

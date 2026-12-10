@@ -1,0 +1,56 @@
+L001 Model         State Size   F1score±std   Recall±std   Precision±std                     State Size  Model                 F1score±std   Recall±std   Precision±std
+L002 300        91.71±0.10   92.14±0.12   91.30±0.13                     LM-LSTM-CRF       91.71±0.10   92.14±0.12   91.30±0.13
+L003 LM-LSTM-CRF   200        91.63±0.23   92.07±0.22   91.19±0.30                    300    LM-LSTM-CRF NL   91.43±0.09   91.85±0.18   91.01±0.19
+L004 100        91.13±0.32   91.60±0.37   90.67±0.32                     LM-LSTM-CRF NH   91.16±0.22   91.67±0.28   90.66±0.23
+L005 300        90.76±0.08   90.82±0.08   90.69±0.08                     LM-LSTM-CRF       91.63±0.23   92.07±0.22   91.19±0.30
+L006 LSTM-CRF     200        90.41±0.07   90.63±0.07   90.20±0.07                    200    LM-LSTM-CRF NL   91.44±0.10   91.95±0.16   90.94±0.16
+L007 100        90.74±0.22   91.08±0.50   90.42±0.17                     LM-LSTM-CRF NH   91.34±0.28   91.79±0.18   90.89±0.30
+L008 300        91.22±0.19   91.70±0.16   90.74±0.27                     LM-LSTM-CRF       91.13±0.32   91.60±0.37   90.67±0.32
+L009 LSTM-CNN-CRF   200        91.37±0.17   91.08±0.53   90.58±0.11                    100    LM-LSTM-CRF NL   91.17±0.11   91.72±0.14   90.61±0.21
+L010 100        91.18±0.10   91.56±0.16   90.81±0.15                     LM-LSTM-CRF NH   91.01±0.19   91.50±0.21   90.53±0.30
+L011 Table 9: Effect of hidden state size of LSTM                  Table 10: Effect of language model and highway
+L012 cient training. It veriﬁes that our LM-LSTM-CRF model       of handcrafted features, there are attempts to build end-to-
+L013 can effectively leverage the language model to extract task-      end systems for sequence labeling tasks, such as BiLSTM-
+L014 speciﬁc knowledge to empower sequence labeling.         CNN (Chiu and Nichols 2016), LSTM-CRF (Lample et
+L015 al. 2016), and the current state-of-the-art method in NER
+L016 Analysis                                               and POS tagging tasks, LSTM-CNN-CRF (Ma and Hovy
+L017 To analyze the performance of LM-LSTM-CRF, we con-      2016). These models all incorporate character-level struc-
+L018 duct additional experiments on the CoNLL03 NER dataset.        ture, and report meaningful improvement over pure word-
+L019 level model. Also, CRF layer has also been demonstrated to
+L020 Hidden State Size  To explore the effect of model size,      be effective in capturing the dependency among labels. Our
+L021 we train our model with different hidden state sizes. For     model is based on the success of LSTM-CRF model and is
+L022 comparison, we also apply the same hidden state sizes to       further modiﬁed to better capture the char-level information
+L023 LSTM-CRF and LSTM-CNN-CRF. From Table 9, one can       in a language model manner.
+L024 easily observe that the F1 score of LM-LSTM-CRF keeps      Leveraging Additional Information. Integrating word-
+L025 increasing when the hidden state size grows, while LSTM-       level and character-level knowledge has been proved to be
+L026 CNN-CRF has a peak at state size 200 and LSTM-CRF has a       helpful to sequence labeling tasks. For example, word em-
+L027 drop at state size 200. This phenomenon further veriﬁed our      beddings (Mikolov et al. 2013; Pennington, Socher, and
+L028 intuition of employing the language model to extract knowl-     Manning 2014) can be utilized by co-training or pre-training
+L029 edge and prevent overﬁtting.                                        strategies (Liu et al. 2017; Lample et al. 2016). However,
+L030 none of these models utilizes the character-level knowledge.Highway Layers & Co-training  To elucidate the effect
+L031 Although directly adopting character-level pre-trained lan-of language model7 and highway units, we compare LM-
+L032 guage models could be helpful (Peters et al. 2017). Such pre-LSTM-CRF with its two variants, LM-LSTM-CRF NL
+L033 trained knowledge is not task-speciﬁc and requires a largerand LM-LSTM-CRF NH. The ﬁrst keeps highway units,
+L034 neural network, external corpus, and longer training. Our
+L035 but optimizes JCRF  alone; the second jointly optimizes
+L036 model leverages both word-level and character-level knowl-
+L037 JCRF and JLM, but without highway units. As shown
+L038 edge through a co-training strategy, which leads to a concise,in Table 10, LM-LSTM-CRF NH yields worse perfor-
+L039 effective, and efﬁcient neural network. Besides, unlike othermance than LM-LSTM-CRF NL. This observation ac-
+L040 multi-task learning methods, our model has no reliance oncords with previous comparison between TagLM (index 10)
+L041 any extra annotation (Peters et al. 2017) or any knowledgeand TagLM (index 11) on the CoNLL03 NER dataset. We
+L042 base (Shang et al. 2017). Instead, it extracts knowledge fromconjecture that it is because the NER task and the language
+L043 the self-contained order information.model is not strongly related to each other. In summary, our
+L044 proposed co-training strategy is effective and introducing the
+L045 Conclusionhighway layers is necessary.
+L046 In this paper, we proposed a sequence labeling framework,
+L047 Related Work                  LM-LSTM-CRF, which effectively leverages the language
+L048 model to extract character-level knowledge from the self-
+L049 There exist two threads of related work regarding the top-                                                              contained order information. Highway layers are incorpo-
+L050 ics in this paper, which are sequence labeling and how to                                                                   rated to overcome the discordance issue of the naive co-
+L051 improve it with additional information.                                                                     training Beneﬁted from the effectively captured such task-
+L052 Sequence Labeling. As one of the fundamental tasks in                                                             speciﬁc knowledge, we can build a much more concise
+L053 NLP, linguistic sequence labeling, including POS tagging,                                                          model, thus yielding much better efﬁciency without loss of
+L054 chunking, and NER, has been studied for years. Handcrafted                                                                   effectiveness (achieved the state-of-the-art on three bench-
+L055 features were widely used in traditional methods like CRFs,                                                    mark datasets) . In the future, we plan to further extract and
+L056 HMMs

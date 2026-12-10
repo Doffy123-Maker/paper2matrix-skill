@@ -1,0 +1,10 @@
+[page 1]
+AeroDet: Open-Vocabulary Object Detection in Aerial Images
+[page 6]
+Table 2: Main results. Best in bold.
+Method          DOTA-v2 mAP   xView mAP
+RetinaNet       52.1          30.4
+DETR-R50        55.8          33.0
+AeroDet (Ours)  58.4          36.7
+[page 9]
+Limitations. Our method is only evaluated on optical imagery and does not handle SAR images.

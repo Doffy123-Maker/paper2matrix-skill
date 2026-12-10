@@ -1,0 +1,58 @@
+L001 SNIPS                          ATIS
+L002 Model
+L003 Slot (F1)   Intent (Acc)   Overall (Acc)   Slot (F1)   Intent (Acc)   Overall (Acc)
+L004 Joint Seq (Hakkani-T¨ur et al., 2016)          87.3        96.9          73.2         94.3        92.6          80.7
+L005 Attention BiRNN (Liu and Lane, 2016)       87.8        96.7          74.1         94.2        91.1          78.9
+L006 Slot-Gated Full Atten (Goo et al., 2018)      88.8        97.0          75.5         94.8        93.6          82.2
+L007 Slot-Gated Intent Atten (Goo et al., 2018)     88.3        96.8          74.6         95.2        94.1          82.6
+L008 Self-Attentive Model (Li et al., 2018)         90.0        97.5          81.0         95.1        96.8          82.2
+L009 Bi-Model (Wang et al., 2018)                93.5        97.2          83.8         95.5        96.4          85.7
+L010 CAPSULE-NLU (Zhang et al., 2019)         91.8        97.3          80.9         95.2        95.0          83.4
+L011 SF-ID Network (E et al., 2019)              90.5        97.0          78.4         95.6        96.6          86.0
+L012 Our model                                94.2*       98.0*         86.9*        95.9*       96.9*         86.5*
+L013 Oracle (Intent)                             96.1             -                  -           96.0             -                  -
+L014 Table 2: Slot ﬁlling and intent detection results on two datasets. The numbers with * indicate that the improvement
+L015 of our model over all baselines is statistically signiﬁcant with p < 0.05 under t-test.
+L016 we attribute this to the fact that our framework di-      1) We conduct experiments to incorporate in-
+L017 rectly take the explicit intent information into con-    tent information by using gate-mechanism which
+L018 sideration can better help grasp the relationship     is similar to Goo et al. (2018), providing the in-
+L019 between the intent and slots and improve the SLU    tent information by interacting with the slot ﬁlling
+L020 performance.                                    decoder by gate function.4 We refer it as gate-
+L021 To see the role of intent information for SLU   mechanism.
+L022 tasks intuitively, we also present the result when                                                      2) We conduct experiments on the pipelined
+L023 using the gold intent information.3 The result is                                           model where the intent detection and slot ﬁll-
+L024 shown in the oracle row of Table 2. From the re-                                                   ing has their own self-attentive encoder separately.
+L025 sult, we can see that further leveraging better in-                                          The other model components keep the same as our
+L026 tent information will lead to better slot ﬁlling per-                                               framework. We name it as pipelined model.
+L027 formance. The result also veriﬁes our assumptions
+L028 Table 3 gives the result of the comparison ex-that intent information can be used for guiding the
+L029 periment. From the result of gate-mechanism row,slots prediction.
+L030 we can observe that without the Stack-Propagation
+L031 learning and simply using the gate-mechanism to4.4  Analysis
+L032 incorporate the intent information, the slot ﬁll-
+L033 In Section 4.3, signiﬁcant improvements among                                                   ing (F1) performance drops signiﬁcantly, which
+L034 all three metrics have been witnessed on both                                                 demonstrates that directly leverage the intent in-
+L035 two publicly datasets.  However, we would like                                                 formation with Stack-Propagation can improve the
+L036 to know the reason for the improvement.   In                                                            slot ﬁlling performance effectively than using the
+L037 this section, we ﬁrst explore the effect of Stack-                                                    gate mechanism. Besides, we can see that the in-
+L038 Propagation framework.  Next, we study the ef-                                                          tent detection (Acc) and overall accuracy (Acc)
+L039 fect of our proposed token-level intent detection                                                  decrease a lot. We attribute it to the fact that the
+L040 mechanism.  Finally, we study the effect of self-                                             bad slot ﬁlling performance harms the intent de-
+L041 attention mechanism in our framework.                                                       tection and the whole sentence semantic perfor-
+L042 mance due to the joint learning scheme.
+L043 4.4.1  Effect of Stack-Propagation
+L044 Framework                                   Besides, from the pipeline model row of Ta-
+L045 ble 3, we can see that without shared encoder,
+L046 To  verify  the  effectiveness  of  the  Stack-
+L047 the performance on all metrics declines signiﬁ-
+L048 Propagation framework. we conduct experiments
+L049 cantly. This shows that Stack-Propagation model
+L050 with the following ablations:
+L051 can learn the correlation knowledge which may
+L052 promote each other and ease the error propagation   3During the inference time, we concatenate the gold in-
+L053 tent label distribution (one-hot vector) and the aligned en-    effectively.
+L054 coder hidden state ei as the composed input for slot ﬁlling
+L055 decoder. To keep the train and test procedure as the same, we
+L056 replace our intent distribution as one-hot intent information
+L057 for slot ﬁlling when train our model in our oracle experiments        4For directly comparison, we still perform the token-level
+L058 setting.                                                             intent detection.

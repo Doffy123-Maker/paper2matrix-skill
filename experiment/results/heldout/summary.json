@@ -1,0 +1,61 @@
+{
+  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "model_revision": "4f83f8f146fdf28b512a06562b671d7af4fab457",
+  "split": "test",
+  "call_budget": 1,
+  "max_generated_tokens": 120,
+  "batch_size": 6,
+  "conditions": {
+    "bare": {
+      "n": 30,
+      "valid": 0,
+      "answered": 0,
+      "exact": 0,
+      "accuracy": 0.0,
+      "precision": 0,
+      "f1": 0.0,
+      "evidence_backed_answers": 0,
+      "evidence_backed_exact": 0,
+      "gold_literal_in_excerpt": 22,
+      "seconds": 236.49458908394445,
+      "input_tokens": 53346,
+      "output_tokens": 1789,
+      "skill_delta_tokens": 0,
+      "skill_sha256": null
+    },
+    "v1": {
+      "n": 30,
+      "valid": 7,
+      "answered": 6,
+      "exact": 3,
+      "accuracy": 0.1,
+      "precision": 0.5,
+      "f1": 0.16666666666666666,
+      "evidence_backed_answers": 2,
+      "evidence_backed_exact": 1,
+      "gold_literal_in_excerpt": 22,
+      "seconds": 324.1136993339751,
+      "input_tokens": 59286,
+      "output_tokens": 1354,
+      "skill_delta_tokens": 5940,
+      "skill_sha256": "d97cdaf553846884f4e156e3b75dc0ba1c71fc59d81c0c2e2de62a1f14374198"
+    },
+    "v2": {
+      "n": 30,
+      "valid": 21,
+      "answered": 21,
+      "exact": 5,
+      "accuracy": 0.16666666666666666,
+      "precision": 0.23809523809523808,
+      "f1": 0.19607843137254902,
+      "evidence_backed_answers": 5,
+      "evidence_backed_exact": 3,
+      "gold_literal_in_excerpt": 22,
+      "seconds": 246.88993733294774,
+      "input_tokens": 62706,
+      "output_tokens": 819,
+      "skill_delta_tokens": 9360,
+      "skill_sha256": "9c1591279053f87aaed0b298f2fa44ae717ecabb1b9daffca38acec6329c3c3d"
+    }
+  }
+}

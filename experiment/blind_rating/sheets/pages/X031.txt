@@ -1,0 +1,64 @@
+L001 Base model to converge, while both RNMT+ and                                           Training
+L002 Model      Test BLEU   Epochs
+L003 the Transformer Big model require about 5 days                                    Time
+L004 to converge. Although the batching schemes are    GNMT        24.67           -           -
+L005 quite different between the Transformer Big and     ConvS2S    25.01 ±0.17    38     20h
+L006 the RNMT+ model, they have processed about     Trans. Base   27.26 ± 0.15    38     17h
+L007 the same amount of training samples upon conver-      Trans. Big   27.94 ± 0.18    26.9    48h
+L008 gence.                             RNMT+    28.49 ± 0.05    24.6    40h
+L009 Training         Table 2: Results on WMT14 En→De.
+L010 Model      Test BLEU   Epochs
+L011 Time
+L012 GNMT        38.95           -           -                                             Big model on a per-GPU basis. However, since
+L013 ConvS2S 7   39.49 ± 0.11    62.2    438h                                                     the RNMT+ model is quite stable, we were able to
+L014 Trans. Base   39.43 ± 0.17    20.7    90h                                                         offset the lower per-GPU throughput with higher
+L015 Trans. Big 8   40.73 ± 0.19    8.3    120h                                                concurrency by increasing the number of model
+L016 RNMT+    41.00 ± 0.05    8.5    120h                                                          replicas, and hence the overall time to convergence
+L017 was not slowed down much. We also computedTable 1: Results on WMT14 En→Fr. The num-
+L018 the number of ﬂoating point operations (FLOPs)bers before and after ’±’ are the mean and stan-
+L019 in the model’s forward path as well as the num-dard deviation of test BLEU score over an evalua-
+L020 ber of total parameters for all architectures (cf. Ta-tion window.
+L021 ble 3). RNMT+ requires fewer FLOPs than the
+L022 Transformer Big model, even though both models
+L023 Table 2 shows our results on the WMT’14
+L024 have a comparable number of parameters.
+L025 En→De task. The Transformer Base model im-
+L026 proves over GNMT and ConvS2S by more than
+L027 Model     Examples/s  FLOPs   Params
+L028 2 BLEU points while the Big model improves by
+L029 ConvS2S       80       15.7B   263.4M
+L030 over 3 BLEU points. RNMT+ further outperforms
+L031 Trans. Base     160       6.2B   93.3M
+L032 the Transformer Big model and establishes a new
+L033 Trans. Big      50       31.2B   375.4M
+L034 state of the art with an averaged value of 28.49. In
+L035 RNMT+       30       28.1B   378.9M
+L036 this case, RNMT+ converged slightly faster than
+L037 the Transformer Big model and maintained much                                                 Table 3: Performance comparison. Examples/s are
+L038 more stable performance after convergence with a                                                normalized by the number of GPUs used in the
+L039 very small standard deviation, which is similar to                                                       training job. FLOPs are computed assuming that
+L040 what we observed on the En-Fr task.                                                  source and target sequence length are both 50.
+L041 Table 3 summarizes training performance and
+L042 model statistics.  The Transformer Base model   5  Ablation Experiments
+L043 is the fastest model in terms of training speed.
+L044 RNMT+ is slower to train than the Transformer    In this section, we evaluate the importance of four
+L045 main techniques for both the RNMT+ and the
+L046 7Since the ConvS2S model convergence is very slow we                                                Transformer Big models. We believe that these
+L047 did not explore further tuning on En→Fr, and validated our
+L048 implementation on En→De.                             techniques are universally applicable across dif-
+L049 8The BLEU scores for Transformer model are slightly    ferent model architectures, and should always be
+L050 lower than those reported in (Vaswani et al., 2017) due to   employed by NMT practitioners for best perfor-
+L051 four differences:
+L052 1) We report the mean test BLEU score using the strategy   mance.
+L053 described in section 3.                       We take our best RNMT+ and Transformer Big
+L054 2) We did not perform checkpoint averaging since it would                                             models and remove each one of these techniques
+L055 be inconsistent with our evaluation for other models.
+L056 3) We avoided any manual post-processing, like unicode    independently. By doing this we hope to learn two
+L057 normalization using Moses replace-unicode-punctuation.perl    things about each technique: (1) How much does
+L058 or output tokenization using Moses tokenizer.perl, to rule out
+L059 it affect the model performance? (2) How useful isits effect on the evaluation. We observed a signiﬁcant BLEU
+L060 increase (about 0.6) on applying these post processing tech-      it for stable training of other techniques and hence
+L061 niques.                                               the ﬁnal model?
+L062 4) In (Vaswani et al., 2017), reported BLEU scores are cal-
+L063 From Table 4 we draw the following conclu-culated using mteval-v13a.pl from Moses, which re-tokenizes
+L064 its input.                                             sions about the four techniques:

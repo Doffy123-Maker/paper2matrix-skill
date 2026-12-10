@@ -1,0 +1,9 @@
+{
+  "paper_id": "2611.00002v1",
+  "task": "Retrieval for multilingual open-domain question answering",
+  "rows": [
+    {"dataset": "MKQA", "baseline": "mContriever", "metric": "EM", "value": "38.6", "evidence": "SCR (ours)   38.6      47.0"},
+    {"dataset": "XOR-TyDi", "baseline": "mContriever", "metric": "F1 (macro)", "value": "47.0", "evidence": "SCR (ours)   38.6      47.0"}
+  ],
+  "limitations": ["not stated"]
+}

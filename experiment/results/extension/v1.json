@@ -1,0 +1,543 @@
+{
+  "summary": {
+    "n": 22,
+    "valid": 8,
+    "answered": 8,
+    "exact": 0,
+    "accuracy": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "evidence_backed_answers": 4,
+    "evidence_backed_exact": 0,
+    "gold_literal_in_excerpt": 22,
+    "seconds": 44.48639891599851,
+    "input_tokens": 44192,
+    "output_tokens": 1303,
+    "skill_delta_tokens": 4356,
+    "skill_sha256": "d97cdaf553846884f4e156e3b75dc0ba1c71fc59d81c0c2e2de62a1f14374198"
+  },
+  "records": [
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROGUE-L"
+      },
+      "valid": true,
+      "prediction": "38.45",
+      "gold": "40.51",
+      "correct": false,
+      "line_ids": [
+        "L010"
+      ],
+      "grounded": true,
+      "generated_text": "{\n  \"value\": \"38.45\",\n  \"lines\": [\"L010\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1941,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 7,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Question Answering",
+        "Train-Dataset": "SQuAD 2.0 Dev",
+        "Test-Dataset": "SQuAD 2.0 Dev",
+        "Metric": "Exact Match (EM)"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "80.5",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "```json\n{\n  \"value\": \"82.5\",\n  \"lines\": [\"L005\"]\n}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1724,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 9,
+      "table": "11",
+      "locator": "caption",
+      "query": {
+        "Task": "Linguistic Acceptability",
+        "Train-Dataset": "CoLA",
+        "Test-Dataset": "CoLA",
+        "Metric": "Matthew's Correlation Coefficient (MCC)"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "61.1",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"92.7\",\n  \"lines\": [\n    \"L006 Table 11: GLUE test set results scored using the GLUE evaluation server.\",\n    \"L015 3.5 GLUE Benchmark\",\n    \"L016 We evaluate UNILM on the General Language Understanding Evaluation (GLUE) benchmark [45].\",\n    \"L025 Table 11 presents the GLUE test results obtained from the benchmark evaluation server. The\",\n    \"L026 results show that UNILM obtains comparable",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1677,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 9,
+      "table": "11",
+      "locator": "caption",
+      "query": {
+        "Task": "Natural Language Inference (NLI)",
+        "Train-Dataset": "RTE",
+        "Test-Dataset": "RTE",
+        "Metric": "Accuracy"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "70.9",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"86.7/85.9\",\n  \"lines\": [\n    \"L006 Table 11: GLUE test set results scored using the GLUE evaluation server.\",\n    \"L007 generate a natural language response that is both conversationally appropriate and reﬂective of the contents of the web document. We ﬁne-tune UNILM to the task as a sequence-to-sequence model.\",\n    \"L008 generate a natural language response that is both conversationally appropriate and reﬂective of the contents of the",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1670,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 9,
+      "table": "11",
+      "locator": "caption",
+      "query": {
+        "Task": "Natural Language Inference (NLI)",
+        "Train-Dataset": "QNLI",
+        "Test-Dataset": "QNLI",
+        "Metric": "Accuracy"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "92.7",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"92.7\",\n  \"lines\": [\n    \"L006 Table 11: GLUE test set results scored using the GLUE evaluation server.\",\n    \"L025 Table 11 presents the GLUE test results obtained from the benchmark evaluation server. The\",\n    \"L026 results show that UNILM obtains comparable performance on the GLUE tasks in comparison with\",\n    \"L027 BERTLARGE.\"\n  ]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1674,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1906.05012",
+      "url": "https://arxiv.org/pdf/1906.05012.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROGUE-L"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "36.87",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"36.10\",\n  \"lines\": [\n    \"L030 30-Optimal      40.49       19.01        36.10\"\n  ]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1523,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1906.05012",
+      "url": "https://arxiv.org/pdf/1906.05012.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROGUE-1"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "39.11",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"31.53\",\n  \"lines\": [\n    \"L012 ments can be observed as N grows. This trend is\",\n    \"L022 Type       ROUGE-1  ROUGE-2  ROUGE-L\",\n    \"L023 Random          2.58         0.00         2.48\",\n    \"L024 Retrieve-top     31.53       13.77        27.96\",\n    \"L025",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1524,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1906.05012",
+      "url": "https://arxiv.org/pdf/1906.05012.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROGUE-2"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "19.78",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "```json\n{\n  \"value\": \"13.77\",\n  \"lines\": [\"L011  DCN Attention            31.53       13.77        27.96\"]\n}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1524,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "XSum",
+        "Test-Dataset": "XSum",
+        "Metric": "ROUGE-2"
+      },
+      "valid": true,
+      "prediction": "62.8",
+      "gold": "22.27",
+      "correct": false,
+      "line_ids": [
+        "L018"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"62.8\",\n  \"lines\": [\"L018\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2241,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 5,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Question Answering",
+        "Train-Dataset": "ELI5",
+        "Test-Dataset": "ELI5 Dev",
+        "Metric": "Perplexity"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "24.17",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"6.10\",\n  \"lines\": [\"L011 w/ Token Masking                        90.4       84.1    25.05    6.90     11.46        5.87\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1980,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 7,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Question Answering",
+        "Train-Dataset": "ELI5",
+        "Test-Dataset": "ELI5",
+        "Metric": "ROUGE-1"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "30.6",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"37.96\",\n  \"lines\": [\"L019 BART on WMT’16 RO-EN augmented with back-translation data. BART improves over a strong back-translation baseline by using monolingual English\"],\n  \"lines\": [\"L052 For each row we show the performance of both steps of our model in the fixed BART and tuned BART rows.\"],\n  \"lines\": [\"L053 We use a beam width of 5 and a length penalty of α = 1.\"],\n  \"",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1914,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 5,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Question Answering",
+        "Train-Dataset": "SQuAD 1.1",
+        "Test-Dataset": "SQuAD 1.1 Dev",
+        "Metric": "F1"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "90.8",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"6.10\",\n  \"lines\": [\n    \"L010 w/ Token Masking                        90.4       84.1    25.05    6.90     11.46        5.87\"\n  ]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1987,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROUGE-1"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "44.16",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"62.8\",\n  \"lines\": [\n    \"L018 Table 3: Results on two standard summarization datasets. BART outperforms previous work on summarization on\",\n    \"L019 on the CNN/DM summarization dataset, we hypothe-                           ConvAI2\",\n    \"L021 on the CNN/DM summarization dataset, we hypothe-                           ConvAI2\",\n    \"L024 BART                 20.72      11.85\",\n    \"L",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2245,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1911.10390",
+      "url": "https://arxiv.org/pdf/1911.10390.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Newsroom",
+        "Test-Dataset": "Newsroom",
+        "Metric": "ROUGE-2"
+      },
+      "valid": true,
+      "prediction": "39.19",
+      "gold": "24.14",
+      "correct": false,
+      "line_ids": [
+        "L029"
+      ],
+      "grounded": true,
+      "generated_text": "{\n  \"value\": \"39.19\",\n  \"lines\": [\"L029\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2878,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1911.10390",
+      "url": "https://arxiv.org/pdf/1911.10390.pdf",
+      "page": 7,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Newsroom",
+        "Test-Dataset": "Newsroom",
+        "Metric": "ROGUE-2"
+      },
+      "valid": true,
+      "prediction": "45.93",
+      "gold": "21.81",
+      "correct": false,
+      "line_ids": [
+        "L007"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"45.93\",\n  \"lines\": [\"L007\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2297,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1911.10390",
+      "url": "https://arxiv.org/pdf/1911.10390.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROUGE-2"
+      },
+      "valid": true,
+      "prediction": "39.19",
+      "gold": "20.37",
+      "correct": false,
+      "line_ids": [
+        "L029"
+      ],
+      "grounded": true,
+      "generated_text": "{\n  \"value\": \"39.19\",\n  \"lines\": [\"L029\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2880,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROUGE-1"
+      },
+      "valid": true,
+      "prediction": "36.69",
+      "gold": "44.2",
+      "correct": false,
+      "line_ids": [
+        "L019"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"36.69\",\n  \"lines\": [\"L019\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2031,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROUGE-1"
+      },
+      "valid": true,
+      "prediction": "25.80",
+      "gold": "39.55",
+      "correct": false,
+      "line_ids": [
+        "L046"
+      ],
+      "grounded": true,
+      "generated_text": "{\n  \"value\": \"25.80\",\n  \"lines\": [\"L046\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2226,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 6,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROUGE-L"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "40.72",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"52.26\",\n  \"lines\": [\"L043 ProphetNet                   25.80   27.54   53.65\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2227,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROUGE-2"
+      },
+      "valid": true,
+      "prediction": "36.69",
+      "gold": "21.17",
+      "correct": false,
+      "line_ids": [
+        "L019"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"36.69\",\n  \"lines\": [\"L019\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2031,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROUGE-L"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "36.69",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "```json\n{\n  \"value\": \"36.69\",\n  \"lines\": [\"L019\"]\n}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2028,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2203.16804",
+      "url": "https://arxiv.org/pdf/2203.16804.pdf",
+      "page": 7,
+      "table": "6",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "BERTScore"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "32.11",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"3.0\",\n  \"lines\": [\"L004 BRIO-Mul (B)   47.53   23.22   44.37   32.59                 3.0\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1992,
+      "skill_delta_prompt_tokens": 198
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+L001 Name                              Prec.  Rec.  F1                 Name                       F1
+L002 BERT (Zhang et al., 2019)         67.2  64.8  66.0                LSTM-CRF (Lample et al., 2016)  91.0
+L003 C-GCN (Zhang et al., 2018b)      69.9  63.3  66.4               ELMo (Peters et al., 2018)        92.2
+L004 ERNIE (Zhang et al., 2019)        70.0  66.1  68.0                BERT (Devlin et al., 2019)        92.8
+L005 SpanBERT (Joshi et al., 2020)     70.8  70.9  70.8                    Akbik et al. (2018)               93.1
+L006 MTB (Baldini Soares et al., 2019)     -       -   71.5                      Baevski et al. (2019)              93.5
+L007 KnowBERT (Peters et al., 2019)    71.6  71.4  71.5                 RoBERTa                       92.4
+L008 KEPLER (Wang et al., 2019b)     70.4  73.0  71.7               LUKE                           94.3
+L009 K-Adapter (Wang et al., 2020)     68.9  75.4  72.0
+L010 RoBERTa (Wang et al., 2020)      70.2  72.4  71.3         Table 3: Results of named entity recognition on the
+L011 LUKE                           70.4  75.1  72.7       CoNLL-2003 dataset.
+L012 Table 2: Results of relation classiﬁcation on the TA-
+L013 CRED dataset.                                                      report the span-level F1.
+L014 Model  Following Sohrab and Miwa (2018), we
+L015 4.2  Relation Classiﬁcation                                                   solve the task by enumerating all possible spans
+L016 Relation classiﬁcation determines the correct rela-   (or n-grams) in each sentence as entity name can-
+L017 tion between head and tail entities in a sentence.    didates, and classifying them into the target entity
+L018 We conduct experiments using TACRED dataset    types or non-entity type, which indicates that the
+L019 (Zhang et al., 2017), a large-scale relation classiﬁ-   span is not an entity.  For each sentence in the
+L020 cation dataset containing 106,264 sentences with    dataset, we enter words and the [MASK] entities
+L021 42 relation types. Following Wang et al. (2020),   corresponding to all possible spans. The represen-
+L022 we report the micro-precision, recall, and F1, and    tation of each span is computed by concatenating
+L023 use the micro-F1 as the primary metric.              the word representations of the ﬁrst and last words
+L024 in the span, and the entity representation corre-
+L025 Model We  introduce  two  special   entities,                                               sponding to the span. We classify each span using
+L026 [HEAD] and [TAIL], to represent the head and                                                a linear classiﬁer with its representation, and train
+L027 the tail entities, respectively, and input words and                                                    the model using cross-entropy loss. We exclude
+L028 these two entities in each sentence to the model.                                                 spans longer than 16 words for computational efﬁ-
+L029 We then solve the task using a linear classiﬁer                                                     ciency. During the inference, we ﬁrst exclude all
+L030 based on a concatenated representation of the                                                spans classiﬁed into the non-entity type. To avoid
+L031 head and tail entities. The model is trained using                                                      selecting overlapping spans, we greedily select a
+L032 cross-entropy loss.                                                span from the remaining spans based on the logit of
+L033 its predicted entity type in descending order if theBaselines  C-GCN (Zhang et al., 2018b) uses
+L034 span does not overlap with those already selected.graph convolutional networks over dependency tree
+L035 Following Devlin et al. (2019), we include the max-structures to solve the task. MTB (Baldini Soares
+L036 imal document context in the target document.et al., 2019) learns relation representations based
+L037 on BERT through the matching-the-blanks task us-   Baselines  LSTM-CRF (Lample et al., 2016) is
+L038 ing a large amount of entity-annotated text. We also    a model based on the bidirectional LSTM with con-
+L039 compare LUKE with BERT, RoBERTa, SpanBERT,    ditional random ﬁelds (CRF). Akbik et al. (2018)
+L040 ERNIE, KnowBERT, KEPLER, and K-Adapter.      address the task using the bidirectional LSTM with
+L041 CRF enhanced with character-level contextualized
+L042 Results  The experimental results are presented
+L043 representations. Similarly, Baevski et al. (2019)
+L044 in Table 2. LUKE clearly outperforms our pri-
+L045 use the bidirectional LSTM with CRF enhanced
+L046 mary baseline, RoBERTa, by 1.4 F1 points, and
+L047 with CWRs based on a bidirectional transformer.
+L048 the previous best published models, namely MTB
+L049 We also use ELMo, BERT, and RoBERTa as base-
+L050 and KnowBERT, by 1.2 F1 points. Furthermore, it
+L051 lines. To conduct a fair comparison with RoBERTa,
+L052 achieves a new state of the art by outperforming
+L053 we report its performance using the model de-
+L054 K-Adapter by 0.7 F1 points.
+L055 scribed above with the span representation com-
+L056 puted by concatenating the representations of the4.3  Named Entity Recognition
+L057 ﬁrst and last words of the span.
+L058 We conduct experiments on the NER task using the
+L059 standard CoNLL-2003 dataset (Tjong Kim Sang    Results  The experimental results are shown in
+L060 and De Meulder, 2003). Following past work, we   Table 3. LUKE outperforms RoBERTa by 1.9 F1
+L061 6447

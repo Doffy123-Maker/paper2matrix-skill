@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paper2matrix/matrix-entry",
+  "title": "Literature matrix entry for one paper",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["paper_id", "task", "rows", "limitations"],
+  "properties": {
+    "paper_id": {
+      "type": "string",
+      "description": "arXiv ID with version, e.g. 2611.01234v1"
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The research task the paper addresses, in one sentence"
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One row per (dataset, baseline, metric) result the paper reports for its main method",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dataset", "baseline", "metric", "value", "evidence"],
+        "properties": {
+          "dataset": { "type": "string", "minLength": 1 },
+          "baseline": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The strongest baseline the paper compares against on this dataset and metric"
+          },
+          "metric": { "type": "string", "minLength": 1 },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The proposed method's reported value, copied exactly as printed (kept as a string so it can be substring-matched)"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A verbatim span from the paper that contains the value"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Limitations stated by the authors; use [\"not stated\"] if the paper states none"
+    }
+  }
+}

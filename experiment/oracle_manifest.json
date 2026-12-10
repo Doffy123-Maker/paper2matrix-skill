@@ -1,0 +1,251 @@
+{
+  "purpose": "separate retrieval error from extraction error",
+  "source_input_sha256": "274d2199b67fb017632811e7f36409532b212ca79eecaa531266b1eb29e0e50a",
+  "n": 30,
+  "status_counts": {
+    "unchanged": 22,
+    "page_changed": 8
+  },
+  "probes": [
+    {
+      "probe_id": "1908.08345:1",
+      "paper": "1908.08345",
+      "table": "5",
+      "frozen_page": 8,
+      "oracle_page": 8,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "2002.03184:1",
+      "paper": "2002.03184",
+      "table": "3",
+      "frozen_page": 6,
+      "oracle_page": 6,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1905.12598:1",
+      "paper": "1905.12598",
+      "table": null,
+      "frozen_page": 3,
+      "oracle_page": 3,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1603.01354:1",
+      "paper": "1603.01354",
+      "table": "9",
+      "frozen_page": 8,
+      "oracle_page": 8,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1809.08370:1",
+      "paper": "1809.08370",
+      "table": null,
+      "frozen_page": 16,
+      "oracle_page": 6,
+      "status": "page_changed"
+    },
+    {
+      "probe_id": "2105.03654:1",
+      "paper": "2105.03654",
+      "table": "1",
+      "frozen_page": 5,
+      "oracle_page": 7,
+      "status": "page_changed"
+    },
+    {
+      "probe_id": "N19-1373:1",
+      "paper": "N19-1373",
+      "table": null,
+      "frozen_page": 3,
+      "oracle_page": 4,
+      "status": "page_changed"
+    },
+    {
+      "probe_id": "2020.emnlp-main.523:1",
+      "paper": "2020.emnlp-main.523",
+      "table": "2",
+      "frozen_page": 6,
+      "oracle_page": 6,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "D18-1105:1",
+      "paper": "D18-1105",
+      "table": null,
+      "frozen_page": 4,
+      "oracle_page": 5,
+      "status": "page_changed"
+    },
+    {
+      "probe_id": "1703.06345:1",
+      "paper": "1703.06345",
+      "table": "2",
+      "frozen_page": 7,
+      "oracle_page": 7,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1812.09471:1",
+      "paper": "1812.09471",
+      "table": null,
+      "frozen_page": 6,
+      "oracle_page": 6,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1806.03489:1",
+      "paper": "1806.03489",
+      "table": "3",
+      "frozen_page": 7,
+      "oracle_page": 7,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "2008.07772:1",
+      "paper": "2008.07772",
+      "table": "1",
+      "frozen_page": 3,
+      "oracle_page": 3,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1709.04109:1",
+      "paper": "1709.04109",
+      "table": "9",
+      "frozen_page": 7,
+      "oracle_page": 7,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1903.07785:1",
+      "paper": "1903.07785",
+      "table": "5",
+      "frozen_page": 7,
+      "oracle_page": 7,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1804.09849:1",
+      "paper": "1804.09849",
+      "table": null,
+      "frozen_page": 6,
+      "oracle_page": 6,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "D18-1279:1",
+      "paper": "D18-1279",
+      "table": "3",
+      "frozen_page": 8,
+      "oracle_page": 8,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1811.09242:1",
+      "paper": "1811.09242",
+      "table": null,
+      "frozen_page": 5,
+      "oracle_page": 5,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1702.02098:1",
+      "paper": "1702.02098",
+      "table": "1",
+      "frozen_page": 7,
+      "oracle_page": 7,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1811.05021:1",
+      "paper": "1811.05021",
+      "table": null,
+      "frozen_page": 9,
+      "oracle_page": 7,
+      "status": "page_changed"
+    },
+    {
+      "probe_id": "D18-1523:1",
+      "paper": "D18-1523",
+      "table": null,
+      "frozen_page": 4,
+      "oracle_page": 5,
+      "status": "page_changed"
+    },
+    {
+      "probe_id": "1901.10430:1",
+      "paper": "1901.10430",
+      "table": "4",
+      "frozen_page": 8,
+      "oracle_page": 8,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "2002.03184:2",
+      "paper": "2002.03184",
+      "table": "2",
+      "frozen_page": 6,
+      "oracle_page": 6,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1905.12598:2",
+      "paper": "1905.12598",
+      "table": null,
+      "frozen_page": 3,
+      "oracle_page": 3,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1603.01354:2",
+      "paper": "1603.01354",
+      "table": "3",
+      "frozen_page": 6,
+      "oracle_page": 6,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "N19-1373:2",
+      "paper": "N19-1373",
+      "table": null,
+      "frozen_page": 3,
+      "oracle_page": 4,
+      "status": "page_changed"
+    },
+    {
+      "probe_id": "2020.emnlp-main.523:2",
+      "paper": "2020.emnlp-main.523",
+      "table": "2",
+      "frozen_page": 6,
+      "oracle_page": 6,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "D18-1105:2",
+      "paper": "D18-1105",
+      "table": null,
+      "frozen_page": 4,
+      "oracle_page": 5,
+      "status": "page_changed"
+    },
+    {
+      "probe_id": "1703.06345:2",
+      "paper": "1703.06345",
+      "table": "3",
+      "frozen_page": 8,
+      "oracle_page": 8,
+      "status": "unchanged"
+    },
+    {
+      "probe_id": "1812.09471:2",
+      "paper": "1812.09471",
+      "table": null,
+      "frozen_page": 6,
+      "oracle_page": 6,
+      "status": "unchanged"
+    }
+  ]
+}

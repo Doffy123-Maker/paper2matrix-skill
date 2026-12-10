@@ -1,0 +1,72 @@
+L001 ˜lrD                                                  0.30                  1       0.1    0.01    0.001
+L002 ˜lrE                                                                            TRANSFORMEREXT
+L003 2e-2         50.69   9.33   10.13   19.26               0.25                           BERTSUMEXT
+L004 2e-3         37.21   8.73   9.52    16.88                                           ORACLE                                                                                                                                                                                              sentences
+L005 0.20
+L006 Table 5:  Model perplexity (CNN/DailyMail; valida-
+L007 tion set) under different combinations of encoder and       0.15                                                                                                                                                                         selected
+L008 decoder learning rates.
+L009 of
+L010 0.10
+L011 block in Table 4 presents the results of various ab-       0.05stractive models taken from Narayan et al. (2018a)            Proportion
+L012 and also includes our own abstractive Transformer       0.00 1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18
+L013 baseline.  In the third block we show the results              Sentence position (in source document)
+L014 of our BERT summarizers which again are supe-
+L015 Figure 2: Proportion of extracted sentences according
+L016 rior to all previously reported models (by a wide
+L017 to their position in the original document.
+L018 margin).
+L019 5.2  Model Analysis                                                    portion of novel n-grams in automatically gener-
+L020 Learning  Rates  Recall  that  our  abstractive    ated summaries is much lower compared to refer-
+L021 model uses separate optimizers for the encoder   ence summaries, but in XSum, this gap is much
+L022 and decoder.  In Table 5 we examine whether    smaller. We also observe that on CNN/DailyMail,
+L023 the combination of different learning rates (˜lrE   BERTEXTABS produces less novel n-ngrams than
+L024 and ˜lrD) is indeed beneﬁcial. Speciﬁcally, we re-   BERTABS, which is not surprising. BERTEXTABS
+L025 port model perplexity on the CNN/DailyMail val-     is more biased towards selecting sentences from
+L026 idation set for varying encoder/decoder learning    the source document since it is initially trained as
+L027 rates. We can see that the model performs best   an extractive model.
+L028 with ˜lrE = 2e −3 and ˜lrD = 0.1.                 The supplementary material includes examples
+L029 of system output and additional ablation studies.
+L030 Position of Extracted Sentences  In addition to
+L031 the evaluation based on ROUGE, we also ana-    5.3  Human Evaluation
+L032 lyzed in more detail the summaries produced by
+L033 In addition to automatic evaluation, we also evalu-
+L034 our model. For the extractive setting, we looked at
+L035 ated system output by eliciting human judgments.
+L036 the position (in the source document) of the sen-
+L037 We  report  experiments  following  a  question-
+L038 tences which were selected to appear in the sum-
+L039 answering (QA) paradigm (Clarke and Lapata,
+L040 mary. Figure 2 shows the proportion of selected
+L041 2010; Narayan et  al., 2018b) which quantiﬁes
+L042 summary sentences which appear in the source
+L043 the degree to which summarization models retain
+L044 document at positions 1, 2, and so on. The analysis
+L045 key information from the document. Under this
+L046 was conducted on the CNN/DailyMail dataset for
+L047 paradigm, a set of questions is created based on
+L048 Oracle summaries, and those produced by BERT-
+L049 the gold summary under the assumption that  it
+L050 SUMEXT and the TransformerEXT. We can see
+L051 highlights the most important document content.
+L052 that Oracle summary sentences are fairly smoothly
+L053 Participants are then asked to answer these ques-
+L054 distributed across documents, while summaries
+L055 tions by reading system summaries alone without
+L056 created by TransformerEXT mostly concentrate on
+L057 access to the article. The more questions a sys-
+L058 the ﬁrst document sentences. BERTSUMEXT out-
+L059 tem can answer, the better it is at summarizing the
+L060 puts are more similar to Oracle summaries, indi-
+L061 document as a whole.
+L062 cating that with the pretrained encoder, the model
+L063 Moreover, we also assessed the overall qual-
+L064 relies less on shallow position features, and learns
+L065 ity of the summaries produced by abstractive sys-
+L066 deeper document representations.
+L067 tems which due to their ability to rewrite content
+L068 Novel N-grams  We also analyzed the output of   may produce disﬂuent or ungrammatical output.
+L069 abstractive systems by calculating the proportion    Speciﬁcally, we followed the Best-Worst Scal-
+L070 of novel n-grams that appear in the summaries but    ing (Kiritchenko and Mohammad, 2017) method
+L071 not in the source texts. The results are shown in   where participants were presented with the output
+L072 Figure 3. In the CNN/DailyMail dataset, the pro-    of two systems (and the original document) and

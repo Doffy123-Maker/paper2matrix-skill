@@ -1,0 +1,66 @@
+L001 SNIPS-NLU                        ATIS
+L002 Model
+L003 Slot (F1)   Intent (Acc)   Overall (Acc)   Slot (F1)   Intent (Acc)   Overall (Acc)
+L004 CNN TriCRF (Xu and Sarikaya, 2013)           -               -                  -          0.944            -                  -
+L005 Joint Seq. (Hakkani-T¨ur et al., 2016)       0.873       0.969         0.732        0.942       0.926         0.807
+L006 Attention BiRNN (Liu and Lane, 2016)     0.878       0.967         0.741        0.942       0.911         0.789
+L007 Slot-Gated Full Atten. (Goo et al., 2018)    0.888       0.970         0.755        0.948       0.936         0.822
+L008 DR-AGG (Gong et al., 2018)                      -         0.966               -                -         0.914               -
+L009 IntentCapsNet (Xia et al., 2018)                   -         0.974               -                -         0.948               -
+L010 CAPSULE-NLU                         0.918       0.973         0.809        0.952       0.950         0.834
+L011 CAPSULE-NLU w/o Intent Detection       0.902            -                  -          0.948            -                  -
+L012 CAPSULE-NLU w/o Joint Training         0.902       0.977         0.804        0.948       0.847         0.743
+L013 Table 3: Slot ﬁlling and intention detection results using CAPSULE-NLU on two datasets.
+L014 1.00                                                                                                                                                                                              api.ai
+L015 0.99                                                                                                                                                      ibm.watson
+L016 0.98                                                                                                                                                                                      microsoft.luis
+L017 0.97                                                                                                                                                                                                       wit.ai
+L018 F1
+L019 0.96                                                                                                                                                                                   snips.ai
+L020 0.95                                                                                                                                                                                    recast.ai
+L021 0.94                                                                                                                                                    amazon.lex
+L022 0.93                                                                                                                                           Capsule-NLU
+L023 AddToPlaylist       BookRestaurant       GetWheather          PlayMusic          RateBook       SearchCreativeWork SearchScreeningEvent
+L024 Figure 3: Stratiﬁed 5-fold cross validation for benchmarking with existing NLU services on SNIPS-NLU dataset. Black bars
+L025 indicate the standard deviation.
+L026 We use the validation data to choose hyperpa-    Since the original data split is not available, we
+L027 rameters. For both datasets, we randomly initial-    report the results with stratiﬁed 5-fold cross val-
+L028 ize word embeddings using Xavier initializer and    idation. From Figure 3 we can see that the pro-
+L029 let them train with the model.  In the loss func-   posed model CAPSULE-NLU is highly competi-
+L030 tion, the down-weighting coefﬁcient λ is 0.5, mar-    tive with off-the-shelf systems that are available to
+L031 gins m+ and m−are set to 0.8 and 0.2 for all the    use.  Note that, our model archieves the perfor-
+L032 existing intents. α is set as 0.1. RMSProp opti-   mance without using pre-trained word represen-
+L033 mizer (Tieleman and Hinton, 2012) is used to min-    tations: the word embeddings are simply trained
+L034 imize the loss. To alleviate over-ﬁtting, we add the   from scratch.
+L035 dropout to the LSTM layer with a dropout rate of   Ablation Study To investigate the effectiveness of
+L036 0.2.                                  CAPSULE-NLU in joint slot ﬁlling and intent de-
+L037 tection, we also report ablation test results in Ta-
+L038 4  Results                                         ble 3. “w/o Intent Detection” is the model without
+L039 intent detection: only a dynamic routing is per-
+L040 Quantitative Evaluation The intent detection re-
+L041 formed between WordCaps and SlotCaps for the
+L042 sults on two datasets are reported in Table 3, where
+L043 slot ﬁlling task, where we minimize Lslot during
+L044 the proposed capsule-based model performs con-
+L045 training; “w/o Joint Training” adopts a two-stage
+L046 sistently better than current learning schemes for
+L047 training where the model is ﬁrst trained for slot
+L048 joint slot ﬁlling and intent detection, as well as
+L049 ﬁlling by minimizing Lslot, and then use the ﬁxed
+L050 capsule-based neural network models that only fo-
+L051 slot representations to train for the intent detec-
+L052 cuses on intent detection. These results demon-
+L053 tion task which minimizes Lintent. From the lower
+L054 strate the novelty of the proposed capsule-based
+L055 part of Table 3 we can see that by using a capsule-
+L056 model CAPSULE-NLU in jointly modeling the hi-
+L057 based hierarchical modeling between words and
+L058 erarchical relationships among words, slots and in-
+L059 slots, the model CAPSULE-NLU w/o Intent De-
+L060 tents via the dynamic routing between capsules.
+L061 tection is already able to outperform current alter-
+L062 Also, we benchmark the intent detection perfor-                                                      natives on slot ﬁlling that adopt a sequential label-
+L063 mance of the proposed model with existing natu-                                                   ing schema. The joint training of slot ﬁlling and
+L064 ral language understanding services9 in Figure 3.                                                         intent detection is able to give each subtask fur-
+L065 ther improvements when the model parameters are   9https://www.slideshare.net/KonstantinSavenkov/nlu-
+L066 intent-detection-benchmark-by-intento-august-2017          updated jointly.

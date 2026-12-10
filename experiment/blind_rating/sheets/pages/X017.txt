@@ -1,0 +1,58 @@
+L001 61473273, 61602405, the WE-DOCTOR company under grant
+L002 60                                                        of No. 124000-11110 and the Zhejiang University Education
+L003 Foundation under grant of No. K17-511120-017, No. K17-
+L004 518051-021. This work is also supported by CCF-Tencent      50
+L005 10     20     30     40     50     60     70     80      Open Research Fund, NSF through grants IIS-1526499, IIS-
+L006 length of utterance
+L007 1763325, CNS1626432, and NSFC 61672313.
+L008 Figure 7: The performance of our proposed model w.r.t. varying
+L009 REFERENCES
+L010 length of utterances on SwDA dataset.
+L011 [1] D. R. Traum, “Speech acts for dialogue agents,” in Foundations of
+L012 rational agency.  Springer, 1999, pp. 169–201.
+L013 [2] A. Ezen-Can and K. E. Boyer, “Understanding student language: An
+L014 unsupervised dialogue act classiﬁcation approach,” Journal of Educational
+L015 fo   61.3    5.9     0.4     0.0     6.8     0.0     0.0     0.0     0.0     0.0
+L016 Data Mining (JEDM), vol. 7, no. 1, pp. 51–78, 2015.
+L017 qw    0.0    77.2    0.0     0.0     3.0     1.1     0.0     0.0     0.0     0.0
+L018 [3] N. Reithinger, R. Engel, M. Kipp, and M. Klesen, “Predicting dialogue
+L019 qyd    0.0     0.0    39.3    26.4    10.2    0.0     0.0     0.0     0.0    14.3
+L020 acts for a speech-to-speech translation system,” in Spoken Language,
+L021 qy    0.0     0.3     0.7    81.9    0.0     0.0     0.0     0.0     0.0     2.1                 1996. ICSLP 96. Proceedings., Fourth International Conference on, vol. 2.
+L022 sd    0.0     0.0     0.4     0.0    89.4    0.2     0.0     0.1     0.0     4.0                IEEE, 1996, pp. 654–657.
+L023 ad    0.0     0.0     0.0     0.0    32.1    29.6    0.0     0.0     0.4    23.2               [4] A. Stolcke, K. Ries, N. Coccaro, E. Shriberg, R. Bates, D. Jurafsky,
+L024 h    0.0     0.0     0.0     0.0    16.3    0.0    64.3    0.0     0.0     5.4                      P. Taylor, R. Martin, C. V. Ess-Dykema, and M. Meteer, “Dialogue act
+L025 aa    0.0     0.0     0.0     0.0     5.2     0.0     0.0    79.3    12.6    3.6                modeling for automatic tagging and recognition of conversational speech,”
+L026 b    0.0     0.0     0.0     0.0     0.0     0.0     0.0     6.8    90.4    0.0                Computational linguistics, vol. 26, no. 3, pp. 339–373, 2000.
+L027 sv    0.0     0.0     0.3     0.0    25.4    0.0     0.0     2.3     0.6    70.5               [5] Z. Chen, R. Yang, Z. Zhao, D. Cai, and X. He, “Dialogue act recognition
+L028 fo   qw   qyd   qy   sd   ad    h    aa    b    sv                  via crf-attentive structured network,” in The 41st International ACM
+L029 SIGIR Conference on Research & Development in Information Retrieval.
+L030 ACM, 2018, pp. 225–234.
+L031 Figure 8: Confusion matrix of our proposed model for the                                                                                      [6]  S. Grau, E. Sanchis, M.  J.  Castro, and D.  Vilar, “Dialogue  act
+L032 SwDA dataset, where the row denotes the true label and the         classiﬁcation using a bayesian approach,” in 9th Conference Speech
+L033 column denotes the predicted label. The numbers in the bracket        and Computer, 2004.
+L034 [7] H. Khanpour, N. Guntakandla, and R. Nielsen, “Dialogue act classiﬁcation
+L035 besides the DA label in the rst cell of each row is the count                                                                                         in domain-independent conversations using a deep recurrent neural
+L036 of the number of utterances of that DA label.                           network,” in Proceedings of COLING 2016, the 26th International
+L037 Conference on Computational Linguistics: Technical Papers, 2016, pp.
+L038 2012–2021.
+L039 [8] Y.  Ji, G.  Haffari, and  J.  Eisenstein, “A  latent  variable  recurrent
+L040 utterances (89.7%) with true label non-opinion are predicted         neural network for discourse relation language models,” arXiv preprint
+L041 correctly. Similarly, 6,478 utterances (25.4%) with true label         arXiv:1603.01913, 2016.
+L042 opinion are predicted incorrectly as non-opinion whereas     [9]  T. Miyato, A. M. Dai, and I. Goodfellow, “Adversarial training methods
+L043 for semi-supervised text classiﬁcation,” arXiv preprint arXiv:1605.07725,
+L044 17,638 utterances (70.5%) with true label opinion are predicted        2016.
+L045 correctly. On further analysis of the cause of this confusion    [10] C. Xiong, S. Merity, and R. Socher, “Dynamic memory networks for
+L046 between these two class pairs, we identify that some utterances         visual and textual question answering,” international conference on
+L047 machine learning, pp. 2397–2406, 2016.
+L048 are classiﬁed correctly by the model. However, they are marked    [11] N. Reithinger and M. Klesen, “Dialogue act classiﬁcation using language
+L049 incorrectly classiﬁed because of bias in the ground truth. For         models,” in Fifth European Conference on Speech Communication and
+L050 some of the utterances, classes are not distinguishable even by        Technology, 1997.
+L051 [12]  J. Geertzen, V. Petukhova, and H. Bunt, “A multidimensional approach
+L052 humans because of the subjectivity.                                             to utterance segmentation and dialogue act classiﬁcation,” in Proceedings
+L053 of the 8th SIGdial Workshop on Discourse and Dialogue, Antwerp, 2007,
+L054 VI. CONCLUSION                                   pp. 140–149.
+L055 [13] D. Surendran and G.-A. Levow, “Dialog act tagging with support vector
+L056 In this paper, we propose a uniﬁed framework integrating        machines and hidden markov models,” in Ninth International Conference
+L057 dynamic memory network and adversarial training for the task        on Spoken Language Processing, 2006.
+L058 of dialogue act classiﬁcation. Speciﬁcally, we ﬁrst cast the act    [14] N. Kalchbrenner and  P. Blunsom, “R

@@ -1,0 +1,60 @@
+L001 # Train   # Dev   # Test   # Entity Labels   Avg. Length   Avg. Length w/ Context
+L002 WNUT-16        2,394    1,000   3,849        10            19.41              138.58
+L003 WNUT-17        3,394    1,009   1,287         6             18.48              139.49
+L004 CONLL-03       14,987    3,466   3,684         4             13.64              116.23
+L005 CONLL++       14,987    3,466   3,466         4             13.64              116.23
+L006 BC5CDR         4,560    4,581   4,797         2             25.91              144.13
+L007 NCBI             5,424    923     940          1             25.01              135.76
+L008 E-COMMERCE   38,959    5,000   5,000        26             2.54               124.61
+L009 Table 1: Statistics of the dateset split, number of entity types and the average lengths with and without external
+L010 contexts.
+L011 3  Experiments                             Annotations of the E-commerce dataset We
+L012 manually labeled the user queries through crowd-
+L013 3.1  Settings
+L014 sourcing from www.aliexpress.com, which is a
+L015 Datasets  To show the effectiveness of our ap-                                                   real-world E-commerce website. For each query,
+L016 proach, we experiment on 8 NER datasets across 5   we asked one annotator to label the entities and ask
+L017 domains:                                         another annotator to check the quality. After that,
+L018 • Social Media: We use WNUT-16 (Strauss et al.,  we randomly select 10% of the dataset and ask the
+L019 2016) and WNUT-17 (Derczynski et al., 2017)    third annotator to check the accuracy. As a result,
+L020 datasets collected from social media. We use the    the overall averaged query-level accuracy2 is 95%.
+L021 standard split for these datasets.                The dataset will not be released due to user privacy.
+L022 • News:  We use CoNLL-03 English (Tjong   Retrieving and Ranking We use an internal
+L023 Kim Sang and De Meulder, 2003) dataset and   E-commerce search engine for the E-commerce
+L024 CoNLL++ (Wang et al., 2019) dataset.  The    dataset.  For the other datasets, we use Google
+L025 CoNLL-03 dataset is the most popular dataset for   Search as the search engine. Google Search is an
+L026 NER. CoNLL++ is a revision of the CoNLL-03    off-the-shelf search engine and can simulate the
+L027 datasets. Wang et al. (2019) ﬁxed annotation er-   ofﬂine search over various domains. We use sum-
+L028 rors on the test set by professional annotators and   marized descriptions from the search results as the
+L029 improved the quality of the training data through    retrieved texts3. As Google Search limits the max-
+L030 their CrossWeigh approach. We use the standard   imal length of searching queries to 32 words, we
+L031 dataset split for these datasets.                  chunk a sentence into multiple sub-sentences based
+L032 on punctuation if the sentence is longer than 30,
+L033 • Biomedical: We use BC5CDR (Li et al., 2016)
+L034 feed each sub-sentence to the search engine, and
+L035 and NCBI-disease (Do˘gan et al., 2014) datasets,
+L036 retrieve up to 20 results. We ﬁlter the retrieved
+L037 which are two popular biomedical NER datasets.
+L038 texts that contain any part of the datasets. Our re-
+L039 We merge the training and development data
+L040 ranking module selects top 6 relevant texts4 as the
+L041 as training set following Nooralahzadeh et al.
+L042 external contexts of the input sentence and chunk
+L043 (2019).
+L044 the external contexts if the total sub-token lengths
+L045 • Science and Technology: We use CBS SciTech    of the input sentence and external contexts exceeds
+L046 News dataset collected by Jia et al. (2019). The    510.
+L047 dataset only contains the test set with the same la-
+L048 Model Conﬁgurations  For the re-ranking mod-  bel set as the CoNLL-03 dataset. We use the
+L049 ule, we use Roberta-Large (Liu et al., 2019) for  dataset to evaluate the effectiveness of cross-
+L050 token representations which is the default conﬁg-  domain transferability from the news domain.
+L051 uration in the code5 of BERTScore (Zhang et al.,
+L052 • E-commerce: We collect and annotate an inter-   2020). For token representations in the NER model,
+L053 nal dataset from one anonymous E-commerce
+L054 2the accuracy of a query counts 1.0 if all the entities in the  website. The dataset contains 25 named entity
+L055 query are correctly recognized and 0.0 otherwise.
+L056 labels for goods in short texts. We also collect                                                                              3If the descriptions are not available, we use the titles of
+L057 300,000 unlabeled sentences for semi-supervised     the results instead.
+L058 training.                                       4We determined that 6 is a reasonable number based on
+L059 preliminary experiments.
+L060 We show the statistics of the datasets in Table 1.       5https://github.com/Tiiiger/bert_score

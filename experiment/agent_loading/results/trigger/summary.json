@@ -1,0 +1,29 @@
+{
+  "host": "Claude Code CLI",
+  "model": "sonnet",
+  "skill": "skill/v2/paper-to-matrix",
+  "n": 20,
+  "by_kind": {
+    "matched": {
+      "n": 10,
+      "loaded": 10,
+      "ran_checker": 0,
+      "mean_input_tokens": 6.8,
+      "mean_seconds": 8.960449345899724
+    },
+    "near_miss": {
+      "n": 5,
+      "loaded": 0,
+      "ran_checker": 0,
+      "mean_input_tokens": 4.8,
+      "mean_seconds": 7.532206750000114
+    },
+    "far_control": {
+      "n": 5,
+      "loaded": 0,
+      "ran_checker": 0,
+      "mean_input_tokens": 2.0,
+      "mean_seconds": 5.1561941585998285
+    }
+  }
+}

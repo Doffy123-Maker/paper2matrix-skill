@@ -1,0 +1,408 @@
+{
+  "pairing": "paper + table + query labels (page excluded; the oracle moves it)",
+  "conditions": {
+    "bare": {
+      "frozen": {
+        "valid": 0,
+        "exact": 0,
+        "gold_literal_in_excerpt": 22,
+        "failures": {
+          "invalid_output": 30
+        }
+      },
+      "oracle": {
+        "valid": 0,
+        "exact": 0,
+        "gold_literal_in_excerpt": 30,
+        "failures": {
+          "invalid_output": 30
+        }
+      },
+      "repaired_probes": [
+        {
+          "paper": "1809.08370",
+          "table": null,
+          "frozen_page": 16,
+          "oracle_page": 6,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "1811.05021",
+          "table": null,
+          "frozen_page": 9,
+          "oracle_page": 7,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "2105.03654",
+          "table": "1",
+          "frozen_page": 5,
+          "oracle_page": 7,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "D18-1105",
+          "table": null,
+          "frozen_page": 4,
+          "oracle_page": 5,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "D18-1105",
+          "table": null,
+          "frozen_page": 4,
+          "oracle_page": 5,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "D18-1523",
+          "table": null,
+          "frozen_page": 4,
+          "oracle_page": 5,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "N19-1373",
+          "table": null,
+          "frozen_page": 3,
+          "oracle_page": 4,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "N19-1373",
+          "table": null,
+          "frozen_page": 3,
+          "oracle_page": 4,
+          "frozen_correct": false,
+          "oracle_correct": false
+        }
+      ]
+    },
+    "bare_format": {
+      "frozen": {
+        "valid": 22,
+        "exact": 4,
+        "gold_literal_in_excerpt": 22,
+        "failures": {
+          "wrong_ungrounded": 14,
+          "invalid_output": 8,
+          "exact_ungrounded": 2,
+          "exact_grounded": 2,
+          "wrong_grounded": 4
+        }
+      },
+      "oracle": {
+        "valid": 24,
+        "exact": 8,
+        "gold_literal_in_excerpt": 30,
+        "failures": {
+          "wrong_ungrounded": 14,
+          "invalid_output": 6,
+          "exact_ungrounded": 4,
+          "exact_grounded": 4,
+          "wrong_grounded": 2
+        }
+      },
+      "repaired_probes": [
+        {
+          "paper": "1809.08370",
+          "table": null,
+          "frozen_page": 16,
+          "oracle_page": 6,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "1811.05021",
+          "table": null,
+          "frozen_page": 9,
+          "oracle_page": 7,
+          "frozen_correct": false,
+          "oracle_correct": true
+        },
+        {
+          "paper": "2105.03654",
+          "table": "1",
+          "frozen_page": 5,
+          "oracle_page": 7,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "D18-1105",
+          "table": null,
+          "frozen_page": 4,
+          "oracle_page": 5,
+          "frozen_correct": false,
+          "oracle_correct": true
+        },
+        {
+          "paper": "D18-1105",
+          "table": null,
+          "frozen_page": 4,
+          "oracle_page": 5,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "D18-1523",
+          "table": null,
+          "frozen_page": 4,
+          "oracle_page": 5,
+          "frozen_correct": false,
+          "oracle_correct": true
+        },
+        {
+          "paper": "N19-1373",
+          "table": null,
+          "frozen_page": 3,
+          "oracle_page": 4,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "N19-1373",
+          "table": null,
+          "frozen_page": 3,
+          "oracle_page": 4,
+          "frozen_correct": false,
+          "oracle_correct": true
+        }
+      ]
+    },
+    "v1": {
+      "frozen": {
+        "valid": 7,
+        "exact": 3,
+        "gold_literal_in_excerpt": 22,
+        "failures": {
+          "wrong_ungrounded": 2,
+          "invalid_output": 23,
+          "abstention": 1,
+          "exact_ungrounded": 2,
+          "wrong_grounded": 1,
+          "exact_grounded": 1
+        }
+      },
+      "oracle": {
+        "valid": 8,
+        "exact": 4,
+        "gold_literal_in_excerpt": 30,
+        "failures": {
+          "wrong_ungrounded": 3,
+          "invalid_output": 22,
+          "exact_ungrounded": 3,
+          "wrong_grounded": 1,
+          "exact_grounded": 1
+        }
+      },
+      "repaired_probes": [
+        {
+          "paper": "1809.08370",
+          "table": null,
+          "frozen_page": 16,
+          "oracle_page": 6,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "1811.05021",
+          "table": null,
+          "frozen_page": 9,
+          "oracle_page": 7,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "2105.03654",
+          "table": "1",
+          "frozen_page": 5,
+          "oracle_page": 7,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "D18-1105",
+          "table": null,
+          "frozen_page": 4,
+          "oracle_page": 5,
+          "frozen_correct": false,
+          "oracle_correct": true
+        },
+        {
+          "paper": "D18-1105",
+          "table": null,
+          "frozen_page": 4,
+          "oracle_page": 5,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "D18-1523",
+          "table": null,
+          "frozen_page": 4,
+          "oracle_page": 5,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "N19-1373",
+          "table": null,
+          "frozen_page": 3,
+          "oracle_page": 4,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "N19-1373",
+          "table": null,
+          "frozen_page": 3,
+          "oracle_page": 4,
+          "frozen_correct": false,
+          "oracle_correct": false
+        }
+      ]
+    },
+    "v2": {
+      "frozen": {
+        "valid": 21,
+        "exact": 5,
+        "gold_literal_in_excerpt": 22,
+        "failures": {
+          "invalid_output": 9,
+          "exact_ungrounded": 2,
+          "wrong_ungrounded": 14,
+          "wrong_grounded": 2,
+          "exact_grounded": 3
+        }
+      },
+      "oracle": {
+        "valid": 22,
+        "exact": 8,
+        "gold_literal_in_excerpt": 30,
+        "failures": {
+          "invalid_output": 8,
+          "exact_ungrounded": 3,
+          "wrong_ungrounded": 10,
+          "wrong_grounded": 4,
+          "exact_grounded": 5
+        }
+      },
+      "repaired_probes": [
+        {
+          "paper": "1809.08370",
+          "table": null,
+          "frozen_page": 16,
+          "oracle_page": 6,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "1811.05021",
+          "table": null,
+          "frozen_page": 9,
+          "oracle_page": 7,
+          "frozen_correct": false,
+          "oracle_correct": true
+        },
+        {
+          "paper": "2105.03654",
+          "table": "1",
+          "frozen_page": 5,
+          "oracle_page": 7,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "D18-1105",
+          "table": null,
+          "frozen_page": 4,
+          "oracle_page": 5,
+          "frozen_correct": false,
+          "oracle_correct": true
+        },
+        {
+          "paper": "D18-1105",
+          "table": null,
+          "frozen_page": 4,
+          "oracle_page": 5,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "D18-1523",
+          "table": null,
+          "frozen_page": 4,
+          "oracle_page": 5,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "N19-1373",
+          "table": null,
+          "frozen_page": 3,
+          "oracle_page": 4,
+          "frozen_correct": false,
+          "oracle_correct": false
+        },
+        {
+          "paper": "N19-1373",
+          "table": null,
+          "frozen_page": 3,
+          "oracle_page": 4,
+          "frozen_correct": false,
+          "oracle_correct": true
+        }
+      ]
+    }
+  },
+  "paired": {
+    "bare_oracle_minus_frozen": {
+      "papers": 22,
+      "mean_difference": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "fixed": 0,
+      "regressed": 0
+    },
+    "bare_format_oracle_minus_frozen": {
+      "papers": 22,
+      "mean_difference": 0.13333333333333333,
+      "CI95": [
+        0.03225806451612903,
+        0.25925925925925924
+      ],
+      "fixed": 4,
+      "regressed": 0
+    },
+    "v1_oracle_minus_frozen": {
+      "papers": 22,
+      "mean_difference": 0.03333333333333333,
+      "CI95": [
+        0.0,
+        0.10344827586206896
+      ],
+      "fixed": 1,
+      "regressed": 0
+    },
+    "v2_oracle_minus_frozen": {
+      "papers": 22,
+      "mean_difference": 0.1,
+      "CI95": [
+        0.0,
+        0.21212121212121213
+      ],
+      "fixed": 3,
+      "regressed": 0
+    }
+  }
+}

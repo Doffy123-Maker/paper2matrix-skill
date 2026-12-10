@@ -1,0 +1,8 @@
+{
+  "context": {
+    "L041": "Model       TestSet F1",
+    "L042": "NewModel    83.0*"
+  },
+  "query": "What F1 does the proposed model report for TestSet?",
+  "answer": {"value": "83.0", "lines": ["L042"]}
+}

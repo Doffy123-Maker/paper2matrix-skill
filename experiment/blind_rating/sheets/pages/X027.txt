@@ -1,0 +1,51 @@
+L001 Published as a conference paper at ICLR 2017
+L002 Table 1: Dataset statistics.
+L003 Benchmark    Task         Language  # Training Tokens  # Dev Tokens  # Test Tokens
+L004 PTB 2003    POS Tagging   English             912,344       131,768       129,654
+L005 CoNLL 2000  Chunking      English             211,727                   -         47,377
+L006 CoNLL 2003  NER          English             204,567         51,578         46,666
+L007 CoNLL 2002  NER         Dutch              202,931         37,761         68,994
+L008 CoNLL 2002  NER          Spanish             207,484         51,645         52,098
+L009 Genia       POS Tagging   English             400,658         50,525         49,761
+L010 Twitter      POS Tagging   English              12,196          1,362          1,627
+L011 Twitter      NER          English              36,936          4,612          4,921
+L012 Table 2: Improvements with transfer learning under multiple low-resource settings (%). “Dom”, “app”, and
+L013 “ling” denote cross-domain, cross-application, and cross-lingual transfer settings respectively. The numbers
+L014 following the slashes are labeling rates (chosen such that the number of labeled examples are of the same
+L015 scale).
+L016 Source      Target         Model   Setting           Transfer  No Transfer   Delta
+L017 PTB         Twitter/0.1      T-A    dom             83.65     74.80         8.85
+L018 CoNLL03   Twitter/0.1      T-A    dom             43.24     34.65         8.59
+L019 PTB       CoNLL03/0.01  T-B     app              74.92     68.64         6.28
+L020 PTB       CoNLL00/0.01  T-B     app              86.73     83.49         3.24
+L021 CoNLL03  PTB/0.001      T-B     app              87.47     84.16         3.31
+L022 Spanish    CoNLL03/0.01  T-C      ling             72.61     68.64         3.97
+L023 CoNLL03   Spanish/0.01    T-C      ling             60.43     59.84         0.59
+L024 PTB        Genia/0.001     T-A    dom             92.62     83.26         9.36
+L025 CoNLL03   Genia/0.001     T-B    dom&app        87.47     83.26         4.21
+L026 Spanish     Genia/0.001     T-C    dom&app&ling   84.39     83.26         1.13
+L027 PTB        Genia/0.001     T-B    dom             89.77     83.26         6.51
+L028 PTB        Genia/0.001     T-C    dom             84.65     83.26         1.39
+L029 4.2  TRANSFER LEARNING PERFORMANCE
+L030 We evaluate our transfer learning approach on the above datasets. We ﬁx the hyperparameters for
+L031 all the results reported in this section: we set the character embedding dimension at 25, the word
+L032 embedding dimension at 50 for English and 64 for Spanish, the dimension of hidden states of the
+L033 character-level GRUs at 80, the dimension of hidden states of the word-level GRUs at 300, and
+L034 the initial learning rate at 0.01. Except for the Twitter datasets, these datasets are fairly large. To
+L035 simulate a low-resource setting, we also use random subsets of the data. We vary the labeling rate
+L036 of the target task at 0.001, 0.01, 0.1 and 1.0. Given a labeling rate r, we randomly sample a ratio r
+L037 of the sentences from the training set and discard the rest of the training data—e.g., a labeling rate
+L038 of 0.001 results in around 900 training tokens on PTB POS tagging (Cf. Table 1).
+L039 The results on transfer learning are plotted in Figure 2, where we compare the results with and
+L040 without transfer learning under various labeling rates. The numbers in the y-axes are accuracies for
+L041 POS tagging, and chunk-level F1 scores for chunking and NER. The numbers are shown in Table 2.
+L042 We can see that our transfer learning approach consistently improved over the non-transfer results.
+L043 We also observe that the improvement by transfer learning is more substantial when the labeling
+L044 rate is lower. For cross-domain transfer, we obtained substantial improvement on the Genia and
+L045 Twitter corpora by transferring the knowledge from PTB POS tagging and CoNLL 2003 NER. For
+L046 example, as shown in Figure 2(a), we can obtain an tagging accuracy of 83%+ with zero labels
+L047 and 92% with only 0.001 labels when transferring from PTB to Genia. As shown in Figures 2(d)
+L048 and 2(e), our transfer learning approach can improve the performance on Twitter POS tagging and
+L049 NER for all labeling rates, and the improvements with 0.1 labels are more than 8% for both datasets.
+L050 Cross-application transfer also leads to substantial improvement under low-resource conditions. For
+L051 7

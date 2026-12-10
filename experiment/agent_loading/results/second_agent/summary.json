@@ -1,0 +1,41 @@
+{
+  "host": "Claude Code CLI",
+  "model": "sonnet",
+  "conditions": [
+    "bare",
+    "v1",
+    "v2"
+  ],
+  "n": 90,
+  "total_cost_usd": 5.8545,
+  "by_condition_and_kind": {
+    "bare": {
+      "matched": {
+        "n": 30,
+        "loaded": 0,
+        "ran_checker": 0,
+        "mean_seconds": 9.116482170899811,
+        "cost_usd": 1.8594
+      }
+    },
+    "v1": {
+      "matched": {
+        "n": 30,
+        "loaded": 30,
+        "ran_checker": 0,
+        "mean_seconds": 10.783484469466567,
+        "cost_usd": 2.0686
+      }
+    },
+    "v2": {
+      "matched": {
+        "n": 30,
+        "loaded": 30,
+        "ran_checker": 0,
+        "mean_seconds": 9.395812545833056,
+        "cost_usd": 1.9265
+      }
+    }
+  },
+  "note": "v2 probes 21-30 were re-run on 2026-12-04 after the account's 5-hour usage limit cut the first attempt; the limited records are replaced, not appended."
+}

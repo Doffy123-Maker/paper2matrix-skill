@@ -1,0 +1,11 @@
+{
+  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "model_revision": "4f83f8f146fdf28b512a06562b671d7af4fab457",
+  "split": "test",
+  "call_budget": 1,
+  "max_generated_tokens": 120,
+  "n": 30,
+  "answered": 14,
+  "correct_without_page": 0,
+  "seconds": 10.50849083399953
+}

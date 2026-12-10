@@ -1,0 +1,9 @@
+anthropic
+arxiv
+pypdf
+pyyaml
+python-dotenv
+jsonschema
+krippendorff
+pandas
+matplotlib
