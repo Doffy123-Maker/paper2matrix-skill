@@ -73,10 +73,10 @@ here — the one change a v3 should make.
 
 | Deliverable | Where |
 |---|---|
-| Research report | submitted to the course; not stored in this repository |
-| Poster (A2) | [writeup/Paper_to_Matrix_Poster.pdf](writeup/Paper_to_Matrix_Poster.pdf) |
-| Four-minute talk | [writeup/Four_Minute_Presentation.pdf](writeup/Four_Minute_Presentation.pdf) |
-| Live demo for the poster session | [writeup/live_demo.py](writeup/live_demo.py): `python3 writeup/live_demo.py` (Apple Silicon), or `--replay` for the recorded responses on any machine |
+| Research report | [report/Paper_to_Matrix_Report.pdf](report/Paper_to_Matrix_Report.pdf) (LaTeX source beside it) |
+| Poster (A2) | [poster/Paper_to_Matrix_Poster.pdf](poster/Paper_to_Matrix_Poster.pdf) |
+| Four-minute talk | [poster/Four_Minute_Presentation.pdf](poster/Four_Minute_Presentation.pdf) |
+| Live demo for the poster session | [poster/live_demo.py](poster/live_demo.py): `python3 poster/live_demo.py` (Apple Silicon), or `--replay` for the recorded responses on any machine |
 | Skill folders (SKILL.md, scripts, examples) | [experiment/skill/](experiment/skill/) |
 | Eval suite and all model outputs | [experiment/](experiment/) |
 | Three-condition table | [experiment/results/heldout_analysis.json](experiment/results/heldout_analysis.json) |
@@ -97,7 +97,8 @@ experiment/             the study: data manifest, skills, evaluator, scorer, eve
   ablations/            instruction variants used only by the post-hoc conditions
   agent_loading/        the same skill folder in a host that implements Agent Skills
   source_manifest.json, locked_conditions.json   frozen inputs, split and instruction hashes
-writeup/                poster, four-minute talk, and the live demo
+poster/                 poster, four-minute talk, Chinese walkthrough and the live demo
+report/                 the report and its LaTeX source
 proposal-scaffold/      proposal-stage Claude harness; NOT used for the reported results
 ```
 

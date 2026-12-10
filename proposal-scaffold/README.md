@@ -1,6 +1,6 @@
 # proposal-scaffold/ — not used for the reported results
 
-This folder is the harness the project proposal committed to, written before the experiment was run. **No number in the report, the poster or the root README comes from this code.** The study that is actually reported is in `../experiment/`, and the poster is in `../writeup/`.
+This folder is the harness the project proposal committed to, written before the experiment was run. **No number in the report, the poster or the root README comes from this code.** The study that is actually reported is in `../experiment/`, and the report and poster are in `../report/` and `../poster/`.
 
 It is kept for two reasons: it records what the proposal promised and why each part was changed, and it is itself part of the project's work record.
 

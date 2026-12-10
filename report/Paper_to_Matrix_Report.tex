@@ -1,0 +1,252 @@
+\documentclass{article}
+\usepackage[final,nonatbib]{neurips_2024}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,graphicx,amsmath,hyperref}
+\makeatletter
+\renewcommand{\@noticestring}{CSC5051 Natural Language Processing Final Project, CUHK-Shenzhen, Fall 2026.}
+\makeatother
+\hypersetup{pdftitle={Does a Reusable Skill Improve Paper-to-Matrix Extraction?},pdfauthor={Zhou Li; Zheng Rumin; Lin Zihao}}
+\title{Does a Reusable Skill Improve Paper-to-Matrix\\Extraction?\\[4pt]
+\large Separating output formatting from numeric extraction}
+\author{%
+\textbf{Zhou Li (225040345)} \quad \textbf{Zheng Rumin (225040354)} \quad \textbf{Lin Zihao (225040356)}\\
+School of Data Science, The Chinese University of Hong Kong, Shenzhen\\
+CSC5051 Natural Language Processing, Track A9, Fall 2026\\
+\texttt{\{225040345,225040354,225040356\}@link.cuhk.edu.cn}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A literature matrix is useful only when each reported number can be traced to the intended model, dataset and metric. We ask whether a reusable instruction skill improves extraction of one specified proposed-method score from a paper page. We compare a bare model, skill v1 and a development-revised v2 using the same frozen Qwen2.5-3B-Instruct checkpoint, source excerpt and one-call budget. On 30 held-out queries from 22 papers, the conditions produced 0, 7 and 21 valid outputs, but only 0, 3 and 5 strict exact matches. With formatting relaxed, numeric matches were 5, 4 and 5. Post-hoc controls separate formatting from extraction: a 44-token format instruction produced 22 valid outputs and 4 exact matches, whereas workflow instructions alone produced 2 valid outputs and no exact match. On a separate 22-query extension, format-only and v2 recovered the same three answers. Oracle page selection raised both conditions to 8 exact matches on the original queries. In a second agent that loads the skill on demand, the same pattern holds: all three conditions state the correct number on at least 20 of 22 answerable queries, and only v2 returns it in a parseable form. A supplementary three-member group review of 60 responses is reported separately. The evidence supports improved output parseability, without a demonstrated numeric-accuracy advantage for the extraction workflow. Reliable matrix construction still requires source selection and verification of the intended table cell.
+\end{abstract}
+
+\section{Introduction}
+A literature matrix records which paper measured which task, on which data and with which metric. Scientific tables make this difficult: headings can span multiple columns, proposed systems can have several variants, and an adjacent value may belong to a baseline or another metric. A useful extractor must return both a number and evidence that permits verification.
+
+Structured extraction systems address table structure and evidence linking \cite{axcell,scilead}, while public annotations distinguish proposed systems from baselines and variants \cite{metalead}. Reusable agent instructions offer a lightweight alternative to training a new extractor. However, a higher score under a strict output schema can arise from formatting compliance rather than better reading of the table. We therefore separate these outcomes instead of treating a parseable response as a correct extraction.
+
+Our contributions are: (1) a frozen, paper-disjoint evaluation of three instruction conditions at a matched generation budget; (2) separate schema, numeric and evidence checks, supplemented by three-member human review; and (3) post-hoc instruction-content and retrieval controls, plus a separately frozen extension split and a second-agent condition. The central result is that skill v2 raises valid output from 0/30 to 21/30, while both bare and v2 recover 5/30 numbers under the relaxed check.
+
+\section{Related Work}
+\textbf{Structured benchmark extraction.} AxCell models table segmentation and cell linking \cite{axcell}; SciLead evaluates leaderboard construction and distinguishes recognizing fields from recovering their values \cite{scilead}. These systems motivate evaluating the intended cell, rather than a number anywhere on a page. \textbf{Reference annotations.} MetaLead labels proposed results, baselines and variants \cite{metalead}. We use its proposed-method annotations as references. Our study varies instruction text while holding the model and candidate page fixed; it does not evaluate end-to-end leaderboard construction.
+
+\section{Task and Method}
+\subsection{Task Definition}
+Each query $q$ specifies a task, training and test datasets, a metric and the proposed-method role; some queries also specify a table. Given one candidate page $p$, the extractor returns $\hat{y}=(\hat{v},\hat{L})$, where $\hat{v}$ is a numeric string and $\hat{L}$ is a list of line identifiers. The output must have exactly the keys \texttt{value} and \texttt{lines}. The allowed abstention is \texttt{\{"value":null,"lines":[]\}}. Each page is line-numbered and capped at 7,500 characters. The task covers one proposed score per query, not all results in a paper.
+
+\subsection{Method}
+Figure~\ref{fig:pipeline} shows the pipeline. The page selector uses an annotated table caption when found; otherwise it ranks pages by lexical overlap with query labels and numeric density. The reference value is excluded from ordinary retrieval and prompts. All conditions receive the same task and JSON (JavaScript Object Notation) response specification.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_pipeline.pdf}
+\caption{Matched-budget extraction pipeline. The instruction condition is the experimental intervention; the reference value is used only by the scorer.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Bare} receives no additional skill. \textbf{Skill v1} asks the model to find the table, identify the proposed-method row, copy the score and cite its line. \textbf{Skill v2} adds explicit grouped-header mapping, separates significance marks from numeric precision, requires evidence identifiers rather than copied line text, and supplies a fictional output example. V2 was revised only from development failures. This harness appends the skill as system text; it does not test dynamic skill loading, which Section~\ref{sec:agent} examines separately. No parameters are trained, so a training loss, learning rate and optimizer do not apply.
+
+\section{Experimental Setup}
+\subsection{Datasets}
+The MetaLead release is pinned at commit \texttt{bfe4720e}. Of 43 annotated source documents, 26 provided accessible material and an eligible, unique proposed-method score. A hashed paper order allocated four papers/eight queries to development and 22 papers/30 queries to the frozen held-out split. Papers do not overlap. Source URLs, exclusions and SHA-256 digests are recorded in \texttt{experiment/source\_manifest.json}. A later, separately frozen extension contains 22 queries from six additional papers recovered from download failures; it does not alter the original split. Paper-specific terms apply, and no explicit dataset license was stated in the pinned annotation repository.
+
+\subsection{Evaluation Protocol and Baselines}
+\textbf{Validity} requires raw JSON with the specified keys and types, a numeric string and existing line IDs, or the allowed abstention. \textbf{Strict exact} requires validity and equality to the reference after decimal normalization; trailing zeros and thousands separators are equivalent, but percentage scales are preserved. \textbf{Evidence-backed exact} also requires a cited line containing the number; this is a presence check, not proof of the correct row and column. \textbf{Relaxed numeric} permits a Markdown fence and trailing significance marks and ignores evidence formatting. Strict abstentions are valid but not numeric exact matches. Paired differences use a paper-clustered percentile bootstrap with 12,000 resamples and seed 29. Post-hoc contrasts are descriptive and unadjusted for multiple comparisons.
+
+\subsection{Implementation Details}
+The checkpoint is \texttt{mlx-community/Qwen2.5-3B-Instruct-4bit}, revision \texttt{4f83f8f1} \cite{qwen}. Greedy decoding uses temperature 0, one call per query, a 120-new-token cap and batch size 6; there are no retries, tools or output repairs. The environment specifies Python 3.13, MLX 0.32.5, MLX-LM 0.32.2 and PyMuPDF 1.27.2.2 on Apple Silicon. The original logs do not record the chip model, RAM or macOS version; elapsed times are therefore descriptive. Greedy decoding uses no sampling seed; the bootstrap seed is fixed. The baselines use the same evaluator code and frozen inputs.
+
+\section{Results and Analysis}
+\subsection{Main Quantitative Results}
+Table~\ref{tab:main} reports the original three-condition comparison. Skill v2 improves valid output by 70 percentage points over bare. Its strict exact gain is 16.7 points (95\% confidence interval [3.3, 33.3]), but relaxed numeric accuracy is unchanged at 5/30. Figure~\ref{fig:results} makes this distinction visible. The strict v2--v1 difference is 6.7 points, with an interval spanning zero [$-6.3$, 20.7]. Strict precision among valid non-null outputs is 3/6 for v1 and 5/21 for v2; it is undefined for bare because bare has none.
+
+\begin{table}[ht]
+\centering
+\caption{Original held-out results: counts out of 30. Answered means valid and non-null.}
+\label{tab:main}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Condition & Valid & Answered & Strict exact & Evidence exact & Relaxed numeric\\
+\midrule
+Bare & 0 & 0 & 0 & 0 & 5\\
+Skill v1 & 7 & 6 & 3 & 1 & 4\\
+Skill v2 & 21 & 21 & 5 & 3 & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_results.pdf}
+\caption{Output validity improves substantially; relaxed numeric matches do not improve from bare to v2. Each count uses the same 30 queries.}
+\label{fig:results}
+\end{figure}
+
+\subsection{Ablation: Workflow Versus Output Format}
+After the original run, we added two declared post-hoc controls on its unchanged inputs. \textbf{Format only} adds one sentence requesting raw JSON, line IDs without text, and a fictional example. \textbf{Workflow only} keeps v2's extraction steps but removes its formatting step and example. Every condition still receives the shared base response contract; ``format only'' denotes an additional formatting reminder.
+
+\begin{table}[ht]
+\centering
+\caption{Instruction-content controls on the same 30 queries. Added tokens are per query relative to bare. Format-only and workflow-only are post-hoc.}
+\label{tab:factorial}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Valid & Strict exact & Relaxed numeric & Added tokens\\
+\midrule
+Bare & 0 & 0 & 5 & 0\\
+Format only & 22 & 4 & 4 & 44\\
+Workflow only & 2 & 0 & 4 & 204\\
+Skill v1 & 7 & 3 & 4 & 198\\
+Skill v2 & 21 & 5 & 5 & 312\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 44-token format instruction produces 22 valid outputs and 4 exact matches, compared with 21 and 5 for the 312-token v2 skill. Workflow alone produces only 2 valid outputs and no strict exact match. V2 minus format-only is +3.3 points with a 95\% interval of [$-7.4$, 14.8]; v2 fixes two queries and regresses on one. Thus the observed formatting gain can largely be reproduced by the short reminder, and an accuracy advantage for the full workflow is not demonstrated. This is a content ablation, not a perfectly balanced factorial: v2's formatting section also includes a worked example. Individual header-handling edits and hyperparameter sensitivity were not isolated.
+
+\subsection{Extension and Retrieval Controls}
+Table~\ref{tab:controls} separates two additional tests. On the extension's 22 queries, format-only and v2 both recover the same three answers, while format-only has 22 valid outputs versus v2's 17. This supports the original interpretation on six new papers; it does not establish equivalence for larger populations.
+
+In the oracle test, page selection is explicitly allowed to inspect the reference. It repairs the eight original excerpts lacking the value and preserves the other 22. Format-only strict exact rises from 4/30 to 8/30; v2 rises from 5/30 to 8/30. Their relaxed counts, and bare's, are all 8/30. These are diagnostic upper-information inputs, not a deployable retrieval method. They show that source selection accounts for some failures while substantial extraction errors remain even when the number is present.
+
+\begin{table}[ht]
+\centering
+\caption{Separate post-hoc tests. Extension: 22 queries/six new papers. Oracle: the original 30 queries with reference-aware page selection.}
+\label{tab:controls}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Extension} & \multicolumn{2}{c}{Oracle retrieval}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Condition & Valid & Strict exact & Strict exact & Relaxed numeric\\
+\midrule
+Bare & 2/22 & 0/22 & 0/30 & 8/30\\
+Format only & 22/22 & 3/22 & 8/30 & 8/30\\
+Skill v1 & 8/22 & 0/22 & 4/30 & 7/30\\
+Skill v2 & 17/22 & 3/22 & 8/30 & 8/30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A no-page probe on the original queries returns 14 non-null answers and zero correct values. This provides no evidence of successful closed-book recall in this setting, but does not rule out training exposure or contamination.
+
+\subsection{Qualitative Case Study}
+\begin{table}[ht]
+\centering
+\caption{Representative translation-score cases from the original held-out outputs. BLEU is the Bilingual Evaluation Understudy metric.}
+\label{tab:cases}
+\small
+\begin{tabular}{@{}p{0.22\linewidth}p{0.2\linewidth}p{0.52\linewidth}@{}}
+\toprule
+Case / reference & Model behavior & Interpretation\\
+\midrule
+arXiv:2002.03184, p.6 / 43.2 BLEU & Bare: invalid; v2: 43.2 & Bare states the right number in an invalid response. V2 preserves it in valid form with a cited line containing the value.\\
+\addlinespace
+arXiv:2008.07772, p.3 / 43.8 BLEU & V2: 2.5 & A valid answer can be wrong; the cited lines do not contain the prediction. Format checking alone misses this error.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cases in Table~\ref{tab:cases} illustrate both output repair and incorrect extraction. Of v2's 25 non-exact outcomes, nine are invalid and 16 contain incorrect scores. Fourteen of those incorrect scores lack the predicted number in their cited lines; two cite a line containing it. Numeric presence is useful for screening but cannot identify the intended cell by itself.
+
+\subsection{Three-Member Group Human Review}
+The three authors jointly reviewed 60 responses item by item: 20 sampled queries under three conditions. On the rating sheets, condition labels were replaced by opaque item IDs. Final group scores follow the rubric: 2 for success or justified refusal, 1 for partial success, and 0 for failure; empty or truncated responses receive 0. Readability and unsupported evidence are separate binary judgments.
+
+\begin{table}[ht]
+\centering
+\caption{Supplementary final group-reviewed results; 20 responses per condition. Success on answerable queries uses 15 per condition. These are not the automatic 30-query counts.}
+\label{tab:human}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Condition & Scores 0/1/2 & Full success & Answerable & Readable & Unsupported\\
+\midrule
+Bare & 9 / 4 / 7 & 7/20 & 6/15 & 6/20 & 16/20\\
+Skill v1 & 9 / 4 / 7 & 7/20 & 6/15 & 9/20 & 17/20\\
+Skill v2 & 12 / 4 / 4 & 4/20 & 4/15 & 17/20 & 18/20\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We do not call this a blinded rating. The available record is one final group table with item-level reasons, not three separate individual score sheets, so no human agreement coefficient is inferred. Preliminary AI-suggested scores preceded the review (see the Generative-AI Use Statement), and the record does not verify that condition identity stayed concealed throughout. These descriptive subset results show improved readability without higher full success for v2; they do not replace the deterministic experiment.
+
+\subsection{Bonus Condition: The Skill in a Second Agent}
+\label{sec:agent}
+The harness above injects skill text into every prompt. To test the skill as the Agent Skills standard intends, installed as a folder that the host loads only when a task matches, we ran the same 30 held-out queries in the Claude Code command-line agent with its Read, Grep, Glob and Bash tools. \emph{Bare} installs no skill; \emph{v1} and \emph{v2} install the corresponding folder unchanged. Each task is one fresh workspace holding the frozen page excerpt.
+
+\begin{table}[ht]
+\centering
+\caption{Second-agent condition on the 30 held-out queries (Claude Code, \texttt{sonnet} alias, unpinned). Strict columns use the main study's validator; the last column counts answerable queries (22) whose response states the reference value in any form.}
+\label{tab:agent}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Skill loaded & Strictly valid & Strict exact & States reference (answerable)\\
+\midrule
+Bare & --- & 0/30 & 0/30 & 22/22\\
+Skill v1 & 30/30 & 0/30 & 0/30 & 22/22\\
+Skill v2 & 30/30 & 10/30 & 8/30 & 20/22\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:agent} reproduces the main finding in a different agent and model. A frontier agent with tools reads the right number with or without the skill; what v2 adds is an answer a program can accept. V1 loads on every query and still yields no valid output, so loading alone changes nothing a program can use; v2's output-contract step does the work. In a separate run of 20 tasks, the skill loaded on 10/10 matched tasks and 0/10 controls, five of them near-miss tasks on the same file. Measured with the study tokenizer, the skill's cost at load is 48 always-present tokens for its name and description plus 307 when a task matches, against the 312 the main harness adds to every query. The bundled answer checker was never executed (0/110 tasks), because \texttt{SKILL.md} never instructs the agent to run it. Mean time per task was 9.1/10.8/9.4\,s for bare/v1/v2.
+
+\subsection{Efficiency and Scope}
+Across the 30 original queries, bare/v1/v2 consume 53,346/59,286/62,706 input tokens and 1,789/1,354/819 output tokens. Aggregate local elapsed times are 236.5/324.1/246.9 seconds, or 7.88/10.80/8.23 seconds per query. These are batched-run throughput measurements, not single-request latency estimates. Skill v1 and v2 add 198 and 312 input tokens per query; format-only adds 44, approximately one seventh of v2's extra prompt cost. Memory and FLOPs were not measured.
+
+\section{Failures and Limitations}
+\textbf{Measurement.} Strict exact conflates number extraction with schema compliance; the relaxed diagnostic and the human rubric help separate them but are not interchangeable. Evidence presence cannot validate row/column identity. The human record supports final group judgments, not independent or blinded inter-rater agreement. The rubric's treatment of truncation also means human success is not entirely format invariant.
+
+\textbf{Generalization.} The main study covers one checkpoint, one decoding configuration, one proposed value per query and one candidate page. The original references occur in only 22/30 excerpts. Extension results cover six additional papers; the oracle is reference-aware. Post-hoc analyses were added after the original run and their multiple intervals are descriptive. No systematic parameter sweep, full-paper discovery or strongest-baseline extraction is evaluated.
+
+\textbf{Agent deployment.} The main experiment injects skill text, rather than exercising an agent's loading policy. The second-agent condition uses Claude Code at an unpinned \texttt{sonnet} alias, one run per query and no confidence interval; it is not pooled with the fixed-checkpoint results, and its bare condition has no output contract, so its columns are not comparable with Table~\ref{tab:main}. Exact original hardware and OS versions were not recorded, limiting timing reproducibility.
+
+\section{Conclusion}
+A reusable extraction skill makes a small model's answers easier to parse in this matched-budget study. It does not improve bare-to-v2 relaxed numeric accuracy, and a short output-format reminder reproduces most of the observed compliance gain. The same holds when a second agent loads the skill on demand. Extension and oracle controls reinforce the need to distinguish output shape, source selection and cell-level correctness. Before entering a result into a literature matrix, verify its dataset, metric, method variant and supporting cell. Next steps are a reference-free retriever comparison, explicit row/column evidence validation and evaluation across pinned models and decoding settings.
+
+\section*{Ethics and Broader Impact}
+The documents are public research papers and the reference labels are public human annotations. We do not redistribute source PDFs; paper terms apply and the pinned annotation repository states no explicit dataset license. Unknown model training exposure and the small, selected corpus limit claims about unseen documents or research domains. Incorrect extracted values can misrepresent papers and distort comparisons, so automated results should carry inspectable evidence and undergo human verification. We report existing runs rather than adding unnecessary inference; energy use was not measured.
+
+\section*{Reproducibility Checklist}
+All paths below are relative to the repository root. See the repository \texttt{README.md} for complete commands.
+\begin{itemize}
+\item \textbf{Data and splits:} \texttt{experiment/source\_manifest.json}, \texttt{locked\_conditions.json}, \texttt{extension\_lock.json} and \texttt{oracle\_lock.json}; \texttt{restore\_frozen.py} restores original inputs by digest.
+\item \textbf{Environment:} \texttt{experiment/requirements.txt} pins MLX, MLX-LM and PyMuPDF; \texttt{evaluate.py} pins the full checkpoint revision. Original chip/RAM/OS details are unavailable.
+\item \textbf{Evaluation and logs:} \texttt{experiment/results/} stores per-query outputs; \texttt{analysis.py} replays main, factorial, extension and oracle tables without model inference. Bootstrap: 12,000 resamples, seed 29.
+\item \textbf{Human results:} \texttt{experiment/blind\_rating/group\_review/} stores final scores, reasons and \texttt{summarize.py}; no individual human sheets or agreement coefficient are reconstructed.
+\item \textbf{Second agent:} \texttt{experiment/agent\_loading/} stores per-task agent outputs, the driver and the scorer.
+\item \textbf{Code and archived results:} \url{https://github.com/Doffy123-Maker/paper2matrix-skill}.
+\end{itemize}
+
+\section*{Acknowledgment}
+We thank the MetaLead annotators, the maintainers of the research tools used in this project, and the CSC5051 course staff at The Chinese University of Hong Kong, Shenzhen.
+
+\section*{Generative-AI Use Statement}
+The authors selected the research question, task, comparison conditions, evaluation rules and interpretation. OpenAI Codex and Anthropic Claude Code assisted programming, experiment scaffolding, documentation and drafting; Qwen2.5 generated the responses being evaluated, and Claude Code also served as the second agent under test in Section~\ref{sec:agent}. MetaLead's public human annotations supply the reference values. Automated results use deterministic scoring scripts. Preliminary AI suggestions preceded the supplementary human review; all three group members subsequently performed the item-by-item review and established the final judgments. Only the final human-reviewed table is included here. The authors are responsible for the experiments, reported findings and final text.
+
+\section*{Contribution Statement}
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.27\linewidth}p{0.69\linewidth}@{}}
+\toprule
+Member & Responsibilities\\
+\midrule
+Zhou Li (225040345) & Final experimental design and matched-budget protocol; corpus construction; skill instructions; evaluator, scoring and analysis code; bare and v2 held-out runs.\\
+Zheng Rumin (225040354) & Research question, related-work survey and Track A9 proposal; v1 held-out run; development-failure analysis; report, figures, poster and presentation.\\
+Lin Zihao (225040356) & Repository architecture and proposal-stage harness; test suite and reproducibility materials; frozen-input reconstruction; post-hoc experiment programme and second-agent condition; blinded-rating protocol.\\
+All three members & Group human review, item by item, of the 60 supplementary responses; final group judgments.\\
+\bottomrule
+\end{tabular}
+\caption{Task-level contributions and shared evaluation work. We retain the project's role-based account rather than assign retrospective percentages: the roles cover different work products and the final evaluation is shared.}
+\end{table}
+
+\begin{thebibliography}{4}
+\bibitem{axcell} Marcin Kardas et al. AxCell: Automatic Extraction of Results from Machine Learning Papers. EMNLP, 2020. \url{https://aclanthology.org/2020.emnlp-main.692/}.
+\bibitem{scilead} Furkan \c{S}ahinu\c{c} et al. Efficient Performance Tracking: Leveraging Large Language Models for Automated Construction of Scientific Leaderboards. EMNLP, 2024. \url{https://aclanthology.org/2024.emnlp-main.453/}.
+\bibitem{metalead} Roelien C. Timmer, Necva B\"ol\"uc\"u, and Stephen Wan. MetaLead: A Comprehensive Human-Curated Leaderboard Dataset for Transparent Reporting of Machine Learning Experiments. EACL, 2026. \url{https://aclanthology.org/2026.eacl-long.196/}.
+\bibitem{qwen} Qwen Team. Qwen2.5: A Party of Foundation Models, 2024. \url{https://qwenlm.github.io/blog/qwen2.5/}.
+\end{thebibliography}
+\end{document}

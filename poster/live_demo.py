@@ -5,10 +5,10 @@ the same greedy one-call budget and the same validator, so what the audience see
 own call, not a re-implementation. The page excerpts come from the frozen held-out inputs that
 blind_rating/ stored for 20 probes, so no PDF download or corpus rebuild is needed.
 
-  python3 writeup/live_demo.py                 # success case, then failure case, live
-  python3 writeup/live_demo.py --case failure  # one case
-  python3 writeup/live_demo.py --replay        # no model: the responses recorded in the study
-  python3 writeup/live_demo.py --list          # the 20 probes available
+  python3 poster/live_demo.py                 # success case, then failure case, live
+  python3 poster/live_demo.py --case failure  # one case
+  python3 poster/live_demo.py --replay        # no model: the responses recorded in the study
+  python3 poster/live_demo.py --list          # the 20 probes available
 """
 import argparse
 import json
