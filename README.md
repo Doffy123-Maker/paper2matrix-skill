@@ -2,17 +2,19 @@
 
 CSC5051 Natural Language Processing final project, CUHK-Shenzhen, Fall 2026 — Track A, brief A9.
 
-**Question.** A literature matrix records which paper measured which task, on which dataset, with which metric. Does a portable Agent Skill folder — a short description, instructions and optional scripts — make a model more reliable at returning a specified proposed-method score from a paper page, and what does it cost in tokens? We compare the bare model, skill v1, and skill v2 revised from development failures only, at a matched budget.
+**Question.** A literature matrix records which paper measured which task, on which dataset, with which metric. Does a portable Agent Skill folder — a short description, instructions and optional scripts — make a model more reliable at returning a specified proposed-method score from a paper page, and what does it cost in tokens? We compare Bare (the model with no skill), Skill v1, and Skill v2 revised from development failures only, at a matched budget.
 
-**Headline result.** On 30 held-out queries from 22 papers, bare / v1 / v2 produced **0 / 7 / 21 valid responses** and **0 / 3 / 5 strict exact matches**, of which **0 / 1 / 3** also cited a line containing the value. Under a formatting-relaxed check the numeric counts were **5 / 4 / 5**. **The skill improved output parseability; it did not improve extraction accuracy.** Post-hoc ablations locate the effect precisely. A 2 x 2 over instruction content shows that **one sentence of output-format instruction** — 44 tokens per query against the skill's 312 — reaches **22 valid responses and 4 strict exact**, while the skill's extraction workflow *without* that sentence reaches **2 valid and 0 exact**, a difference against bare of exactly +0.000. **The measurable benefit of this skill is its output contract, not its extraction workflow.** On a separately frozen extension split of 22 queries from six new papers, the format sentence and skill v2 solve **the identical three queries** (paired difference +0.000, CI [0, 0]) and the sentence is valid 22/22 against v2's 17/22. A third ablation withholds the page entirely: the model answers 14 of 30 times and is **never** correct, so nothing in the table is attributable to memorised training data. A fourth hands every query a page that provably contains the answer: strict exact rises from 4 to **8** for the format sentence and from 5 to **8** for skill v2, so **about half of the apparent extraction error was retrieval error** — and under the formatting-relaxed check bare, the format sentence and skill v2 then recover **the same eight numbers**. Given the right page, the instruction text does not change which number this model reads; it changes only whether the answer comes back in a form a program can accept.
+**Headline result.** On 30 held-out queries from 22 papers, Bare / Skill v1 / Skill v2 produced **0 / 7 / 21 valid responses** and **0 / 3 / 5 strict exact matches**, of which **0 / 1 / 3** also cited a line containing the value. Under a formatting-relaxed check the numeric counts were **5 / 4 / 5**. **The skill improved output parseability; it did not improve extraction accuracy.** Post-hoc ablations locate the effect precisely. A 2 x 2 over instruction content shows that **Format only** (Bare plus the format requirement as one sentence) — 44 tokens per query against Skill v2's 312 — reaches **22 valid responses and 4 strict exact**, while **Workflow only** (the skill's extraction workflow *without* the format requirement) reaches **2 valid and 0 exact**, a difference against Bare of exactly +0.000. **The measurable benefit of this skill is its output contract, not its extraction workflow.** On a separately frozen extension split of 22 queries from six new papers, Format only and Skill v2 solve **the identical three queries** (paired difference +0.000, CI [0, 0]) and Format only is valid 22/22 against Skill v2's 17/22. A third ablation withholds the page entirely: the model answers 14 of 30 times and is **never** correct, so nothing in the table is attributable to memorised training data. A fourth hands every query a page that provably contains the answer: strict exact rises from 4 to **8** for Format only and from 5 to **8** for Skill v2, so **about half of the apparent extraction error was retrieval error** — and under the formatting-relaxed check Bare, Format only and Skill v2 then recover **the same eight numbers**. Given the right page, the instruction text does not change which number this model reads; it changes only whether the answer comes back in a form a program can accept.
 
 Main table, 30 held-out queries from 22 papers (model `Qwen2.5-3B-Instruct-4bit`, local, revision `4f83f8f1`):
+
+Condition names: **Bare** adds nothing. **Format only** is Bare plus the format requirement of Skill v2, as one sentence. **Workflow only** is Bare plus the workflow of Skill v2, without the format requirement. **Skill v2** has both. **Skill v1** has the workflow and only a vague "return the JSON" line.
 
 | Condition | Valid | Answered | Strict exact | Exact with evidence | Relaxed numeric | Added tokens / query |
 |---|---:|---:|---:|---:|---:|---:|
 | Bare | 0/30 | 0/30 | 0/30 | 0/30 | 5/30 | 0 |
-| Bare + format sentence *(post-hoc)* | 22/30 | 22/30 | 4/30 | 2/30 | 4/30 | 44 |
-| Skill v2 workflow only *(post-hoc)* | 2/30 | 1/30 | 0/30 | 0/30 | 4/30 | 204 |
+| Format only *(post-hoc)* | 22/30 | 22/30 | 4/30 | 2/30 | 4/30 | 44 |
+| Workflow only *(post-hoc)* | 2/30 | 1/30 | 0/30 | 0/30 | 4/30 | 204 |
 | Skill v1 | 7/30 | 6/30 | 3/30 | 1/30 | 4/30 | 198 |
 | Skill v2 | 21/30 | 21/30 | 5/30 | 3/30 | 5/30 | 312 |
 
@@ -21,8 +23,8 @@ Replication on a separately frozen extension split, 22 queries from six papers r
 | Condition | Valid | Strict exact |
 |---|---:|---:|
 | Bare | 2/22 | 0/22 |
-| Bare + format sentence | **22/22** | 3/22 |
-| Skill v2 workflow only | 1/22 | 0/22 |
+| Format only | **22/22** | 3/22 |
+| Workflow only | 1/22 | 0/22 |
 | Skill v1 | 8/22 | 0/22 |
 | Skill v2 | 17/22 | 3/22 |
 
@@ -31,7 +33,7 @@ Oracle-retrieval ablation, the same 30 held-out queries with the page chosen by 
 | Condition | Valid | Strict exact | Relaxed numeric | Retrieval loss recovered |
 |---|---:|---:|---:|---|
 | Bare | 0/30 | 0/30 | **8/30** | +0.000, CI [0.000, 0.000] |
-| Bare + format sentence | **24/30** | **8/30** | **8/30** | +0.133, CI [+0.032, +0.259] |
+| Format only | **24/30** | **8/30** | **8/30** | +0.133, CI [+0.032, +0.259] |
 | Skill v1 | 8/30 | 4/30 | 7/30 | +0.033, CI [+0.000, +0.103] |
 | Skill v2 | 22/30 | **8/30** | **8/30** | +0.100, CI [+0.000, +0.212] |
 
