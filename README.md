@@ -100,7 +100,7 @@ experiment/             the study: data manifest, skills, evaluator, scorer, eve
   ablations/            instruction variants used only by the post-hoc conditions
   agent_loading/        the same skill folder in a host that implements Agent Skills
   source_manifest.json, locked_conditions.json   frozen inputs, split and instruction hashes
-poster/                 poster, four-minute talk, Chinese walkthrough and the live demo
+poster/                 poster, four-minute talk (Chinese) and the demo
 report/                 the report and its LaTeX source
 proposal-scaffold/      proposal-stage Claude harness; NOT used for the reported results
 ```
