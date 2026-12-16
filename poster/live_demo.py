@@ -25,10 +25,10 @@ SHEETS=EXP/"blind_rating"/"sheets"
 RECORDED={"bare":"heldout/bare.json","v1":"heldout/v1.json","v2":"heldout/v2.json",
           "bare_format":"ablation_format/bare_format.json",
           "v2_workflow_only":"ablation_workflow/v2_workflow_only.json"}
-NAMES={"bare":"bare model","bare_format":"bare + one format sentence","v1":"skill v1",
-       "v2":"skill v2","v2_workflow_only":"skill v2, workflow only"}
+NAMES={"bare":"Bare","bare_format":"Format only","v1":"Skill v1",
+       "v2":"Skill v2","v2_workflow_only":"Workflow only"}
 SHOWCASE={"success":("2002.03184","2","43.2"),"failure":("2008.07772","1","43.8")}
-STORY={"success":"the bare model finds the right number but wraps it in a form a program rejects",
+STORY={"success":"Bare finds the right number but wraps it in a form a program rejects",
        "failure":"a perfectly formatted answer that is simply the wrong cell"}
 
 TTY=sys.stdout.isatty()
