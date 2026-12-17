@@ -75,7 +75,7 @@ here — the one change a v3 should make.
 
 | Deliverable | Where |
 |---|---|
-| Research report | [report/Paper_to_Matrix_Report.pdf](report/Paper_to_Matrix_Report.pdf) (LaTeX source beside it) |
+| Research report | [report/Paper_to_Matrix_Report.pdf](report/Paper_to_Matrix_Report.pdf) (LaTeX source beside it; figures from [report/make_figures.py](report/make_figures.py)). Follows the course report template; the main text is kept within 6 pages, so the pseudocode and skill-loading details are in Appendix A |
 | Poster (A2) | [poster/Team26_Poster.pdf](poster/Team26_Poster.pdf), editable [poster/Team26_Poster.pptx](poster/Team26_Poster.pptx), built on the course template |
 | Four-minute talk | [poster/Four_Minute_Presentation.pdf](poster/Four_Minute_Presentation.pdf) |
 | Recorded demo run (30 s video) | [poster/demo_recording.mp4](poster/demo_recording.mp4) |
