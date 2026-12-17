@@ -76,7 +76,7 @@ here — the one change a v3 should make.
 | Deliverable | Where |
 |---|---|
 | Research report | [report/Paper_to_Matrix_Report.pdf](report/Paper_to_Matrix_Report.pdf) (LaTeX source beside it) |
-| Poster (A2) | [poster/Team26_Poster.pdf](poster/Team26_Poster.pdf) |
+| Poster (A2) | [poster/Team26_Poster.pdf](poster/Team26_Poster.pdf), editable [poster/Team26_Poster.pptx](poster/Team26_Poster.pptx), built on the course template |
 | Four-minute talk | [poster/Four_Minute_Presentation.pdf](poster/Four_Minute_Presentation.pdf) |
 | Recorded demo run (30 s video) | [poster/demo_recording.mp4](poster/demo_recording.mp4) |
 | Live demo for the poster session | [poster/live_demo.py](poster/live_demo.py): `python3 poster/live_demo.py` (Apple Silicon), or `--replay` for the recorded responses on any machine |
