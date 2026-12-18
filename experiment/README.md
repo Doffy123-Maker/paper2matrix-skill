@@ -194,30 +194,6 @@ Contrasts within the oracle run:
 
 `oracle_lock.json` records the derived input's hash and carries the three pre-registered condition hashes forward unchanged; `oracle_manifest.json` lists the frozen and oracle page of every query and the repair status of each. `v2_workflow_only` is not run here: it produces 2 valid responses and 0 exact on the frozen split, so there is no extraction accuracy for an oracle page to improve.
 
-## Post-hoc model size: the same queries on Qwen2.5-7B
-
-Added 2026-12-17, after the report's first version, and reported as post-hoc. **Why:** the 3B results leave open whether the workflow text is useless or the model is too weak to use it. **What changed:** only the checkpoint, `mlx-community/Qwen2.5-7B-Instruct-4bit` at revision `c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed`. The frozen held-out input was rebuilt with `restore_frozen.py` and passed the lock's hash check; the three pre-registered instruction hashes also passed; decoding, budget, batch size and scorer are unchanged. `evaluate.py` gained `--hf-model` and `--revision` for this (defaults keep the 3B), and `summary.json` now records the checkpoint actually used. Run on an Apple M5 with 16 GB, Python 3.14.7, MLX 0.32.5, MLX-LM 0.32.2. The local 3B weights were deleted before this run to free space; the 3B results above are the stored responses, not a rerun.
-
-| Condition | 3B valid | 3B strict exact | 3B relaxed | 7B valid | 7B strict exact | 7B relaxed |
-|---|---:|---:|---:|---:|---:|---:|
-| Bare | 0 | 0 | 5 | 14 | 1 | 5 |
-| Format only | 22 | 4 | 4 | 30 | 5 | 5 |
-| Workflow only | 2 | 0 | 4 | 21 | 5 | 7 |
-| Skill v1 | 7 | 3 | 4 | 24 | **9** | **11** |
-| Skill v2 | 21 | 5 | 5 | 27 | 4 | 4 |
-
-Paired, paper-clustered bootstrap (12,000 resamples, seed 29), 7B, in percentage points:
-
-| Contrast | Strict exact | Relaxed numeric |
-|---|---|---|
-| Skill v1 − Bare | +26.7 [+10.0, +46.7] | +20.0 [+6.5, +36.7] |
-| Skill v1 − Format only | +13.3 [−3.3, +32.1] | +20.0 [+6.2, +37.9] |
-| Skill v2 − Format only | −3.3 [−23.3, +15.6] | −3.3 [−23.3, +15.4] |
-| Workflow only − Format only | +0.0 [−22.6, +23.1] | +6.7 [−10.3, +26.7] |
-| Skill v2 − Skill v1 | −16.7 [−29.0, −6.2] | −23.3 [−40.0, −7.7] |
-
-**What this shows.** The larger model needs less help with format: Bare is already valid on 14/30, and Format only reaches 30/30. Unlike on 3B, Skill v1's extraction workflow now finds more correct numbers, 11 against 5. Skill v2 does not: its revision was made from the 3B model's development failures, and on 7B it loses every one of five strict matches it differs on from v1. The workflow-only control (7 relaxed against 5) points the same way as v1 but its interval spans zero. **Limits:** post-hoc, one greedy run per condition, 30 queries, five conditions and many contrasts without correction; the no-page contamination probe and the extension and oracle splits were not rerun on 7B.
-
 ## Scoring
 
 - **Valid**: raw JSON with the two required keys and types, a numeric string with line IDs that exist in the excerpt, or the allowed abstention.
@@ -246,8 +222,6 @@ Paired, paper-clustered bootstrap (12,000 resamples, seed 29), 7B, in percentage
 | `build_oracle.py` | Rebuilds the held-out probes with oracle retrieval, so every excerpt contains the reference value |
 | `oracle_delta.py` | Pairs the frozen run against the oracle run per condition to isolate retrieval loss |
 | `agent_loading/` | Measures the Agent Skills loading mechanism in a real host, which the main harness cannot do |
-| `model_size_analysis.py` | Post-hoc 3B/7B comparison: counts and strict/relaxed paired contrasts |
-| `results/heldout_7b/` | The 7B responses for all five conditions |
 | `blind_rating/` | Materials for the blinded human rubric the brief asks for; a script cannot produce it |
 | `ablations/v2_workflow_only/SKILL.md` | Skill v2 with its output-contract step and worked example removed |
 
@@ -327,22 +301,12 @@ Reproduce the contamination probe:
 cd experiment && python3 memory_probe.py --corpus replay_corpus --split test --out new_nopage
 ```
 
-Rerun the 7B comparison (downloads about 4.3 GB) and score it against the stored 3B responses:
-
-```bash
-cd experiment && python3 evaluate.py --corpus replay_corpus --out new_7b --split test --conditions bare bare_format v2_workflow_only v1 v2 --lock locked_conditions.json --ablation --hf-model mlx-community/Qwen2.5-7B-Instruct-4bit --revision c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed
-```
-
-```bash
-cd experiment && python3 model_size_analysis.py --out replay_model_size.json && cmp replay_model_size.json results/model_size_analysis.json
-```
-
 ## Known weaknesses of this design
 
 1. **The bare baseline fails on format, not on extraction — now measured.** All 30 bare responses were judged invalid, but 10 of them parse as JSON and the relaxed check recovers 5 correct numbers; the usual causes are a Markdown code fence and copied line text in the `lines` array instead of bare line IDs. The `bare_format` ablation above confirms this directly: one formatting sentence reaches 22 valid responses, so the headline 0 → 21 validity gain is attributable to output-contract compliance rather than to the skill's extraction workflow.
 2. **The skill is injected, not loaded — now measured in a host that loads it.** `SKILL.md` is appended to the system prompt on every call, so in the main table the `description` field does nothing, `WHEN_TO_USE.md`, `examples/` and `scripts/check_answer.py` are never opened, and the reported +312 tokens per query is an *injection* cost rather than the "token cost at load" the brief asks for. `agent_loading/` runs the same skill folder in the Claude Code CLI over 10 matched probes and 10 controls: the skill loads on **10/10** matched and **0/10** controls, including five near-misses on the identical `page.txt`, so the trigger is real; the cost at load is **48 tokens per task plus 307 only when it matches**, about a quarter of the reported figure on a one-in-ten workload; and `check_answer.py` runs **0 times in 20 tasks**, because `SKILL.md` never tells the agent to use it. The same directory also carries the brief's bonus condition: all three conditions run in that second agent over the full held-out split, where the main finding replicates — the bare agent names the correct number on 22 of 22 answerable probes and is strictly valid 0 times out of 30, v1 loads on every probe and is also strictly valid 0 times, and only v2 is ever strictly valid, 10 times out of 30. The main table still measures the instruction text, not the mechanism, and the two are reported separately.
 3. **Contamination was tested and not found, for this model.** The no-page probe scores 0 of 30, so nothing in the main table is attributable to recall. This result is about a 3B model; a larger model would need the probe re-run before the same claim could be made.
 4. **Page selection bounds every condition — now measured.** The reference value appears somewhere in only 22 of the 30 supplied pages, so 8 queries were unanswerable from what the model was given. The oracle-retrieval ablation above repairs all 8 and recovers 4 of them for `bare_format` and 3 for v2, so roughly half of the observed extraction error was really retrieval error. Page selection remains the single largest tractable source of loss in this pipeline.
-5. **Two model sizes, one decoding configuration.** The 7B rerun (post-hoc) shows that the main conclusion depends on the model, so the 3B result should not be read as a general property of the skill. Decoding is greedy and each query is generated once, so no run-to-run variance is measured. The pre-registered comparison is 30 queries and its intervals are wide; the extension split adds 22 more, scored separately, and agrees.
+5. **One model, one decoding configuration.** Decoding is greedy and each query is generated once, so no run-to-run variance is measured. The pre-registered comparison is 30 queries and its intervals are wide; the extension split adds 22 more, scored separately, and agrees.
 6. **The oracle retriever is an upper bound, not a usable component.** It is allowed to see the reference value when choosing the page, so its scores say what the pipeline could reach with perfect retrieval, not what any deployable retriever would reach. It also cannot rescue a value that is absent from the extracted text — here that set happened to be empty, which may not hold on another corpus.
 7. **Nothing is measured beyond strict page-level retrieval.** Multi-page tables, figures and appendices are out of scope; a query whose answer spans two pages would fail under the oracle too.

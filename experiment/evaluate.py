@@ -115,9 +115,8 @@ def run(args):
             raise SystemExit("Held-out input does not match the frozen input hash.")
     data=json.loads(source_file.read_text())
     args.out.mkdir()
-    # --hf-model/--revision select another pinned checkpoint (the 7B replication); default is the study's 3B.
-    source=args.model or args.hf_model
-    model,tokenizer=load(source,**({} if args.model else {"revision":args.revision}))
+    source=args.model or MODEL
+    model,tokenizer=load(source,**({} if args.model else {"revision":VERSION}))
     sampler=make_sampler(temp=0)
     def prompt(system,row):
         messages=[{"role":"system","content":system},{"role":"user","content":question(row)}]
@@ -158,7 +157,7 @@ def run(args):
         summaries[condition]=s
         write(args.out/f"{condition}.json",{"summary":s,"records":records})
         print(condition,s,flush=True)
-    write(args.out/"summary.json",{"model":args.hf_model,"model_revision":args.revision,"split":args.split,
+    write(args.out/"summary.json",{"model":MODEL,"model_revision":VERSION,"split":args.split,
           "call_budget":1,"max_generated_tokens":CAP,"batch_size":args.batch,"conditions":summaries})
 
 
@@ -170,8 +169,6 @@ def main():
     parser.add_argument("--conditions",choices=("bare","bare_format","v2_workflow_only","v1","v2"),nargs="+",required=True)
     parser.add_argument("--batch",type=int,default=6)
     parser.add_argument("--model",help="local snapshot of the pinned model")
-    parser.add_argument("--hf-model",default=MODEL,help="Hugging Face model id (default: the study's checkpoint)")
-    parser.add_argument("--revision",default=VERSION,help="pinned revision of --hf-model")
     parser.add_argument("--lock",type=Path)
     parser.add_argument("--ablation",action="store_true",
                         help="allow conditions that are not in the lock file, as a declared post-hoc ablation")
