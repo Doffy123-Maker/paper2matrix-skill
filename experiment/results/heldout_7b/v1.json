@@ -1,0 +1,760 @@
+{
+  "summary": {
+    "n": 30,
+    "valid": 24,
+    "answered": 21,
+    "exact": 9,
+    "accuracy": 0.3,
+    "precision": 0.42857142857142855,
+    "f1": 0.35294117647058826,
+    "evidence_backed_answers": 14,
+    "evidence_backed_exact": 7,
+    "gold_literal_in_excerpt": 22,
+    "seconds": 238.0781801250123,
+    "input_tokens": 59286,
+    "output_tokens": 846,
+    "skill_delta_tokens": 5940,
+    "skill_sha256": "d97cdaf553846884f4e156e3b75dc0ba1c71fc59d81c0c2e2de62a1f14374198"
+  },
+  "records": [
+    {
+      "paper_id": "1908.08345",
+      "url": "https://arxiv.org/pdf/1908.08345.pdf",
+      "page": 8,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail Dev",
+        "Metric": "Perplexity"
+      },
+      "valid": true,
+      "prediction": "50.69",
+      "gold": "8.73",
+      "correct": false,
+      "line_ids": [
+        "L003"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"50.69\", \"lines\": [\"L003\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1763,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2002.03184",
+      "url": "https://arxiv.org/pdf/2002.03184.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "IWSLT’14 EN-DE",
+        "Test-Dataset": "IWSLT’14 EN-DE",
+        "Metric": "BLEU"
+      },
+      "valid": true,
+      "prediction": "35.5",
+      "gold": "35.5",
+      "correct": true,
+      "line_ids": [
+        "L024"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"35.5\", \"lines\": [\"L024\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1933,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1905.12598",
+      "url": "https://arxiv.org/pdf/1905.12598.pdf",
+      "page": 3,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Word Sense Induction",
+        "Train-Dataset": "SemEval 2010 Task 14",
+        "Test-Dataset": "SemEval 2010 Task 14",
+        "Metric": "F-Score (F-S)"
+      },
+      "valid": true,
+      "prediction": "71.3",
+      "gold": "71.3",
+      "correct": true,
+      "line_ids": [
+        "L018"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"71.3\",\n  \"lines\": [\"L018\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2263,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1603.01354",
+      "url": "https://arxiv.org/pdf/1603.01354.pdf",
+      "page": 8,
+      "table": "9",
+      "locator": "caption",
+      "query": {
+        "Task": "Part-of-Speech (POS) Tagging",
+        "Train-Dataset": "Penn Treebank (PTB)",
+        "Test-Dataset": "Penn Treebank (PTB) OOBV",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "97.55",
+      "gold": "82.49",
+      "correct": false,
+      "line_ids": [
+        "L004",
+        "L005",
+        "L011",
+        "L033"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"97.55\", \"lines\": [\"L004\", \"L005\", \"L011\", \"L033\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1771,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1809.08370",
+      "url": "https://arxiv.org/pdf/1809.08370.pdf",
+      "page": 16,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "IWSLT’15 EN-VI",
+        "Test-Dataset": "IWSLT’15 EN-VI",
+        "Metric": "BLEU"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "29.6",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\": \"28.88 ± 0.12\", \"lines\": [\"L018\"]}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 2288,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2105.03654",
+      "url": "https://arxiv.org/pdf/2105.03654.pdf",
+      "page": 5,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-03 - English",
+        "Test-Dataset": "CoNLL-03 - English",
+        "Metric": "F1"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "93.56",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\": \"3684\", \"lines\": [\"L004 CONLL-03       14,987    3,466   3,684         4             13.64              116.23\", \"L005 CONLL++       14,987    3,466   3,466         4             13.64              116.23\"]}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1908,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "N19-1373",
+      "url": "https://aclanthology.org/N19-1373.pdf",
+      "page": 3,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Test-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": null,
+      "gold": "82.9",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\": null, \"lines\": []}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1762,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2020.emnlp-main.523",
+      "url": "https://aclanthology.org/2020.emnlp-main.523.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Relation Classification",
+        "Train-Dataset": "TA-CRED",
+        "Test-Dataset": "TA-CRED",
+        "Metric": "Precision"
+      },
+      "valid": true,
+      "prediction": "71.5",
+      "gold": "70.4",
+      "correct": false,
+      "line_ids": [
+        "L007"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"71.5\", \"lines\": [\"L007\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2052,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "D18-1105",
+      "url": "https://aclanthology.org/D18-1105.pdf",
+      "page": 4,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Test-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "83.1",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\": \"3.2\", \"lines\": [\"L037\", \"L038\", \"L039\", \"L040\", \"L041\", \"L042\", \"L043\", \"L044\", \"L045\", \"L046\", \"L047\", \"L048\", \"L049\", \"L050\", \"L051\", \"L052\", \"L053\", \"L054\", \"",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1707,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1703.06345",
+      "url": "https://arxiv.org/pdf/1703.06345.pdf",
+      "page": 7,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-03 - English",
+        "Test-Dataset": "CoNLL-2002 - Spanish",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "83.65",
+      "gold": "60.43",
+      "correct": false,
+      "line_ids": [
+        "L017"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"83.65\", \"lines\": [\"L017\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1936,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1812.09471",
+      "url": "https://arxiv.org/pdf/1812.09471.pdf",
+      "page": 6,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Intent Detection and Slot Filling",
+        "Train-Dataset": "SNIPS",
+        "Test-Dataset": "SNIPS",
+        "Metric": "Overall-Accuracy"
+      },
+      "valid": true,
+      "prediction": "0.809",
+      "gold": "0.809",
+      "correct": true,
+      "line_ids": [
+        "L010"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"0.809\", \"lines\": [\"L010\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1955,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1806.03489",
+      "url": "https://arxiv.org/pdf/1806.03489.pdf",
+      "page": 7,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "Ontonotes v5 - English",
+        "Test-Dataset": "Ontonotes v5 - English Dev",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "86.44",
+      "gold": "86.44",
+      "correct": true,
+      "line_ids": [
+        "L013"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"86.44\", \"lines\": [\"L013\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1650,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2008.07772",
+      "url": "https://arxiv.org/pdf/2008.07772.pdf",
+      "page": 3,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "WMT’14 EN-FR",
+        "Test-Dataset": "WMT’14 EN-FR",
+        "Metric": "BLEU"
+      },
+      "valid": true,
+      "prediction": "43.8",
+      "gold": "43.8",
+      "correct": true,
+      "line_ids": [
+        "L012"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"43.8\", \"lines\": [\"L012\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1920,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1709.04109",
+      "url": "https://arxiv.org/pdf/1709.04109.pdf",
+      "page": 7,
+      "table": "9",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-2003 - English",
+        "Test-Dataset": "CoNLL-2003 - English",
+        "Metric": "Precision"
+      },
+      "valid": true,
+      "prediction": "91.71",
+      "gold": "91.3",
+      "correct": false,
+      "line_ids": [
+        "L002",
+        "L005",
+        "L008",
+        "L010"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"91.71\", \"lines\": [\"L002\", \"L005\", \"L008\", \"L010\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2477,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1903.07785",
+      "url": "https://arxiv.org/pdf/1903.07785.pdf",
+      "page": 7,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Natural Language Inference (NLI)",
+        "Train-Dataset": "QNLI",
+        "Test-Dataset": "QNLI",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "86.5",
+      "gold": "86.5",
+      "correct": true,
+      "line_ids": [
+        "L007",
+        "L008"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\": \"86.5\", \"lines\": [\"L007\", \"L008\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1667,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1804.09849",
+      "url": "https://arxiv.org/pdf/1804.09849.pdf",
+      "page": 6,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "WMT’14 EN-FR",
+        "Test-Dataset": "WMT’14 EN-FR",
+        "Metric": "BLEU"
+      },
+      "valid": true,
+      "prediction": "28.49",
+      "gold": "41",
+      "correct": false,
+      "line_ids": [
+        "L034"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\": \"28.49\", \"lines\": [\"L034\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1871,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "D18-1279",
+      "url": "https://aclanthology.org/D18-1279.pdf",
+      "page": 8,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-2003 - English",
+        "Test-Dataset": "CoNLL-2003 - English Test OOEV",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "89.63",
+      "gold": "1E+2",
+      "correct": false,
+      "line_ids": [
+        "L004"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"89.63\", \"lines\": [\"L004\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2757,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1811.09242",
+      "url": "https://arxiv.org/pdf/1811.09242.pdf",
+      "page": 5,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Word Sense Induction",
+        "Train-Dataset": "SemEval 2010 Task 14",
+        "Test-Dataset": "SemEval 2010 Task 14",
+        "Metric": "AVG"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "24.59",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"24.59\",\n  \"lines\": [\n    1011\n  ]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2604,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1702.02098",
+      "url": "https://arxiv.org/pdf/1702.02098.pdf",
+      "page": 7,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-2003 - English",
+        "Test-Dataset": "CoNLL-2003 - English",
+        "Metric": "F1"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "90.32",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\": \"90.01 ± 0.23\", \"lines\": [\"L016\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1931,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1811.05021",
+      "url": "https://arxiv.org/pdf/1811.05021.pdf",
+      "page": 9,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Test-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "61.3",
+      "gold": "81.5",
+      "correct": false,
+      "line_ids": [
+        "L016"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\": \"61.3\", \"lines\": [\"L016\"]}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 2572,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "D18-1523",
+      "url": "https://aclanthology.org/D18-1523.pdf",
+      "page": 4,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Word Sense Induction",
+        "Train-Dataset": "SemEval 2013 Task 13",
+        "Test-Dataset": "SemEval 2013 Task 13",
+        "Metric": "Fuzzy B-Cubed (FBC)"
+      },
+      "valid": true,
+      "prediction": null,
+      "gold": "57.49",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\": null, \"lines\": []}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1689,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1901.10430",
+      "url": "https://arxiv.org/pdf/1901.10430.pdf",
+      "page": 8,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Language Modeling",
+        "Train-Dataset": "Google Billion Word",
+        "Test-Dataset": "Google Billion Word",
+        "Metric": "Perplexity"
+      },
+      "valid": true,
+      "prediction": "28.0",
+      "gold": "26.67",
+      "correct": false,
+      "line_ids": [
+        "L007"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\": \"28.0\", \"lines\": [\"L007\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1475,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2002.03184",
+      "url": "https://arxiv.org/pdf/2002.03184.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "WMT’14 EN-FR",
+        "Test-Dataset": "WMT’14 EN-FR",
+        "Metric": "BLEU"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "43.2",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\": \"43.2\", \"lines\": [\"L012 TaLK Convolution (Ours)     209M               29.6          43.2\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1931,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1905.12598",
+      "url": "https://arxiv.org/pdf/1905.12598.pdf",
+      "page": 3,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Word Sense Induction",
+        "Train-Dataset": "SemEval 2013 Task 13",
+        "Test-Dataset": "SemEval 2013 Task 13",
+        "Metric": "Fuzzy B-Cubed (FBC)"
+      },
+      "valid": true,
+      "prediction": "64.0",
+      "gold": "64",
+      "correct": true,
+      "line_ids": [
+        "L002"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"64.0\", \"lines\": [\"L002\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2266,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1603.01354",
+      "url": "https://arxiv.org/pdf/1603.01354.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Part-of-Speech (POS) Tagging",
+        "Train-Dataset": "Penn Treebank (PTB)",
+        "Test-Dataset": "Penn Treebank (PTB) Dev",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "97.55",
+      "gold": "97.46",
+      "correct": false,
+      "line_ids": [
+        "L019"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"97.55\", \"lines\": [\"L019\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1882,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "N19-1373",
+      "url": "https://aclanthology.org/N19-1373.pdf",
+      "page": 3,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Test-Dataset": "Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": null,
+      "gold": "91.1",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\": null, \"lines\": []}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1762,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "2020.emnlp-main.523",
+      "url": "https://aclanthology.org/2020.emnlp-main.523.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Relation Classification",
+        "Train-Dataset": "TA-CRED",
+        "Test-Dataset": "TA-CRED",
+        "Metric": "Recall"
+      },
+      "valid": true,
+      "prediction": "71.5",
+      "gold": "75.1",
+      "correct": false,
+      "line_ids": [
+        "L044"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\": \"71.5\", \"lines\": [\"L044\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2052,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "D18-1105",
+      "url": "https://aclanthology.org/D18-1105.pdf",
+      "page": 4,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "ICSI Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Test-Dataset": "ICSI Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "3.3",
+      "gold": "86.7",
+      "correct": false,
+      "line_ids": [
+        "L030"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\": \"3.3\", \"lines\": [\"L030\"]}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1711,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1703.06345",
+      "url": "https://arxiv.org/pdf/1703.06345.pdf",
+      "page": 8,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-2002 - Dutch",
+        "Test-Dataset": "CoNLL-2002 - Dutch",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "85.19",
+      "gold": "85.19",
+      "correct": true,
+      "line_ids": [
+        "L013"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"85.19\", \"lines\": [\"L013\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1808,
+      "skill_delta_prompt_tokens": 198
+    },
+    {
+      "paper_id": "1812.09471",
+      "url": "https://arxiv.org/pdf/1812.09471.pdf",
+      "page": 6,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Intent Detection and Slot Filling",
+        "Train-Dataset": "SNIPS",
+        "Test-Dataset": "SNIPS",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "0.918",
+      "gold": "0.918",
+      "correct": true,
+      "line_ids": [
+        "L010"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\": \"0.918\", \"lines\": [\"L010\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1953,
+      "skill_delta_prompt_tokens": 198
+    }
+  ]
+}

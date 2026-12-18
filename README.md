@@ -6,6 +6,8 @@ CSC5051 Natural Language Processing final project, CUHK-Shenzhen, Fall 2026 — 
 
 **Headline result.** On 30 held-out queries from 22 papers, Bare / Skill v1 / Skill v2 produced **0 / 7 / 21 valid responses** and **0 / 3 / 5 strict exact matches**, of which **0 / 1 / 3** also cited a line containing the value. Under a formatting-relaxed check the numeric counts were **5 / 4 / 5**. **The skill improved output parseability; it did not improve extraction accuracy.** Post-hoc ablations locate the effect precisely. A 2 x 2 over instruction content shows that **Format only** (Bare plus the format requirement as one sentence) — 44 tokens per query against Skill v2's 312 — reaches **22 valid responses and 4 strict exact**, while **Workflow only** (the skill's extraction workflow *without* the format requirement) reaches **2 valid and 0 exact**, a difference against Bare of exactly +0.000. **The measurable benefit of this skill is its output contract, not its extraction workflow.** On a separately frozen extension split of 22 queries from six new papers, Format only and Skill v2 solve **the identical three queries** (paired difference +0.000, CI [0, 0]) and Format only is valid 22/22 against Skill v2's 17/22. A third ablation withholds the page entirely: the model answers 14 of 30 times and is **never** correct, so nothing in the table is attributable to memorised training data. A fourth hands every query a page that provably contains the answer: strict exact rises from 4 to **8** for Format only and from 5 to **8** for Skill v2, so **about half of the apparent extraction error was retrieval error** — and under the formatting-relaxed check Bare, Format only and Skill v2 then recover **the same eight numbers**. Given the right page, the instruction text does not change which number this model reads; it changes only whether the answer comes back in a form a program can accept.
 
+**On a larger model the picture changes (post-hoc, 2026-12-17).** Rerunning all five conditions on `Qwen2.5-7B-Instruct-4bit` with the same 30 queries, pages, decoding and budget, **Skill v1 finds 11/30 correct numbers under the relaxed check, against 5/30 for Bare and for Format only** (+20.0 points against each, 95% CI [6.5, 36.7] and [6.2, 37.9]). Skill v2, which was revised from the 3B model's development failures, finds only 4/30 and loses five of Skill v1's strict matches (−16.7 points, CI [−29.0, −6.2]). So "the skill only fixes format" holds for the 3B model, not in general: whether a skill raises correctness depends on the model and on which model the skill was revised for. One run, 30 queries, post-hoc; details in [experiment/README.md](experiment/README.md#post-hoc-model-size-the-same-queries-on-qwen25-7b).
+
 Main table, 30 held-out queries from 22 papers (model `Qwen2.5-3B-Instruct-4bit`, local, revision `4f83f8f1`):
 
 Condition names: **Bare** adds nothing. **Format only** is Bare plus the format requirement of Skill v2, as one sentence. **Workflow only** is Bare plus the workflow of Skill v2, without the format requirement. **Skill v2** has both. **Skill v1** has the workflow and only a vague "return the JSON" line.
@@ -27,6 +29,16 @@ Replication on a separately frozen extension split, 22 queries from six papers r
 | Workflow only | 1/22 | 0/22 |
 | Skill v1 | 8/22 | 0/22 |
 | Skill v2 | 17/22 | 3/22 |
+
+Same 30 held-out queries on two model sizes (counts out of 30; the 7B run is post-hoc, revision `c26a38f6`):
+
+| Condition | 3B valid | 3B strict exact | 3B relaxed | 7B valid | 7B strict exact | 7B relaxed |
+|---|---:|---:|---:|---:|---:|---:|
+| Bare | 0 | 0 | 5 | 14 | 1 | 5 |
+| Format only | 22 | 4 | 4 | 30 | 5 | 5 |
+| Workflow only | 2 | 0 | 4 | 21 | 5 | 7 |
+| Skill v1 | 7 | 3 | 4 | 24 | **9** | **11** |
+| Skill v2 | 21 | 5 | 5 | 27 | 4 | 4 |
 
 Oracle-retrieval ablation, the same 30 held-out queries with the page chosen by a retriever allowed to see the reference value (same model `Qwen2.5-3B-Instruct-4bit`; 22 excerpts copied verbatim, 8 repaired, 0 unrecoverable):
 
@@ -142,4 +154,4 @@ Paper PDFs are not redistributed: the manifest records their source locations an
 
 ## What this result does not show
 
-One proposed score per query, one candidate page per query, one model, one decoding configuration. Full-paper discovery and strongest-baseline extraction are not evaluated; the second agent is shown only at an unpinned `sonnet` alias, without a confidence interval. The reference value appeared somewhere in only 22 of the 30 supplied pages, so page selection bounds what any condition could have scored.
+One proposed score per query, one candidate page per query, two sizes of one model family (the 7B run post-hoc and run once), one decoding configuration. Full-paper discovery and strongest-baseline extraction are not evaluated; the second agent is shown only at an unpinned `sonnet` alias, without a confidence interval. The reference value appeared somewhere in only 22 of the 30 supplied pages, so page selection bounds what any condition could have scored.
