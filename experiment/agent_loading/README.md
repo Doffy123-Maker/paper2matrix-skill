@@ -9,4 +9,4 @@
 | `results/bonus_test_haiku/` | Haiku | test set, 22 queries |
 | `results/bonus_test/` | Sonnet | test set, 22 queries |
 
-Each folder has `runs.json` (every answer, tool call and token count), `summary.json`, `loading_analysis.json` (scores from `score_loading.py`) and `run.log`.
+Each folder has `runs.json` (every answer, tool call and token count), `summary.json`, and `loading_analysis.json` (scores from `score_loading.py`); `bonus_test/` also keeps its `run.log`.

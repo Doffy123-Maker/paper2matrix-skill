@@ -1,0 +1,8 @@
+post-hoc ablation conditions (not pre-registered): ['w2_format']
+w2_format start 30
+w2_format completed 6
+w2_format completed 12
+w2_format completed 18
+w2_format completed 24
+w2_format completed 30
+w2_format {'n': 30, 'valid': 22, 'answered': 21, 'exact': 3, 'accuracy': 0.1, 'precision': 0.14285714285714285, 'f1': 0.11764705882352941, 'evidence_backed_answers': 1, 'evidence_backed_exact': 0, 'gold_literal_in_excerpt': 22, 'seconds': 106.6076171239547, 'input_tokens': 60306, 'output_tokens': 717, 'skill_delta_tokens': 6960, 'skill_sha256': 'f8155538d222e075b0fa6387c2939334caf1864fba5bf63fa108662e666cbff5'}

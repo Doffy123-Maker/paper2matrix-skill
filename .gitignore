@@ -13,3 +13,7 @@ proposal-scaffold/data/raw/*
 
 # editable sources of the two PDFs in poster/ stay local
 report/*.md
+
+# run logs of the reported experiments are kept
+!experiment/results/**/*.log
+!experiment/agent_loading/results/**/*.log

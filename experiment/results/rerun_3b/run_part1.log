@@ -1,0 +1,64 @@
+post-hoc ablation conditions (not pre-registered): ['bare_format', 'w1', 'w2', 'w1_format', 'w2_format']
+bare start 30
+bare completed 6
+bare completed 12
+bare completed 18
+bare completed 24
+bare completed 30
+bare {'n': 30, 'valid': 0, 'answered': 0, 'exact': 0, 'accuracy': 0.0, 'precision': 0, 'f1': 0.0, 'evidence_backed_answers': 0, 'evidence_backed_exact': 0, 'gold_literal_in_excerpt': 22, 'seconds': 114.93585520898341, 'input_tokens': 53346, 'output_tokens': 1789, 'skill_delta_tokens': 0, 'skill_sha256': None}
+bare_format start 30
+bare_format completed 6
+bare_format completed 12
+bare_format completed 18
+bare_format completed 24
+bare_format completed 30
+bare_format {'n': 30, 'valid': 22, 'answered': 22, 'exact': 4, 'accuracy': 0.13333333333333333, 'precision': 0.18181818181818182, 'f1': 0.15384615384615385, 'evidence_backed_answers': 6, 'evidence_backed_exact': 2, 'gold_literal_in_excerpt': 22, 'seconds': 98.83643375101383, 'input_tokens': 54666, 'output_tokens': 727, 'skill_delta_tokens': 1320, 'skill_sha256': '7ee1bc0065465940616dabded928833d8d39ef8327acbcbc0998f313dad3e3a6'}
+w1 start 30
+w1 completed 6
+w1 completed 12
+w1 completed 18
+w1 completed 24
+w1 completed 30
+w1 {'n': 30, 'valid': 2, 'answered': 1, 'exact': 0, 'accuracy': 0.0, 'precision': 0.0, 'f1': 0.0, 'evidence_backed_answers': 0, 'evidence_backed_exact': 0, 'gold_literal_in_excerpt': 22, 'seconds': 114.36431270797038, 'input_tokens': 57276, 'output_tokens': 1702, 'skill_delta_tokens': 3930, 'skill_sha256': '4d0314ff6cfa2d64cd6e03ab7d3f601517f3888540babac3bd81ad99842501da'}
+w2 start 30
+w2 completed 6
+w2 completed 12
+w2 completed 18
+w2 completed 24
+w2 completed 30
+w2 {'n': 30, 'valid': 3, 'answered': 2, 'exact': 1, 'accuracy': 0.03333333333333333, 'precision': 0.5, 'f1': 0.0625, 'evidence_backed_answers': 0, 'evidence_backed_exact': 0, 'gold_literal_in_excerpt': 22, 'seconds': 119.12010737499804, 'input_tokens': 58986, 'output_tokens': 1677, 'skill_delta_tokens': 5640, 'skill_sha256': '9af288924f0a4982f1a1e9bcd04fd65e1c8bb573874ae466f9e94f7809c7583d'}
+w1_format start 30
+w1_format completed 6
+w1_format completed 12
+w1_format completed 18
+w1_format completed 24
+w1_format completed 30
+w1_format {'n': 30, 'valid': 24, 'answered': 23, 'exact': 3, 'accuracy': 0.1, 'precision': 0.13043478260869565, 'f1': 0.11320754716981132, 'evidence_backed_answers': 4, 'evidence_backed_exact': 2, 'gold_literal_in_excerpt': 22, 'seconds': 106.77389546000632, 'input_tokens': 58596, 'output_tokens': 679, 'skill_delta_tokens': 5250, 'skill_sha256': 'd4f68e3a1ea8501ac9f149d206f32f90f9beca7c43242a2f4e5f902396ef3762'}
+w2_format start 30
+w2_format completed 6
+w2_format completed 12
+w2_format completed 18
+Traceback (most recent call last):
+  File "/Users/personalvault/Documents/Post_Courses /Natural Language Processing/Final Project/p2m-rerun-3b/experiment/evaluate.py", line 192, in <module>
+    main()
+    ~~~~^^
+  File "/Users/personalvault/Documents/Post_Courses /Natural Language Processing/Final Project/p2m-rerun-3b/experiment/evaluate.py", line 188, in main
+    run(parser.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/personalvault/Documents/Post_Courses /Natural Language Processing/Final Project/p2m-rerun-3b/experiment/evaluate.py", line 148, in run
+    result=batch_generate(model,tokenizer,prompts[offset:offset+args.batch],
+                          max_tokens=CAP,sampler=sampler,prefill_batch_size=args.batch,
+                          completion_batch_size=args.batch,verbose=False)
+  File "/Users/personalvault/Documents/Post_Courses /Natural Language Processing/Final Project/paper2matrix-skill/.venv/lib/python3.14/site-packages/mlx_lm/generate.py", line 1995, in batch_generate
+    while responses := gen.next_generated():
+                       ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/personalvault/Documents/Post_Courses /Natural Language Processing/Final Project/paper2matrix-skill/.venv/lib/python3.14/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ~~~~~~~~~~^^
+  File "/Users/personalvault/Documents/Post_Courses /Natural Language Processing/Final Project/paper2matrix-skill/.venv/lib/python3.14/site-packages/mlx_lm/generate.py", line 1886, in _next
+    self._prompt_batch.prompt(prompts)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/personalvault/Documents/Post_Courses /Natural Language Processing/Final Project/paper2matrix-skill/.venv/lib/python3.14/site-packages/mlx_lm/generate.py", line 1229, in prompt
+    mx.eval([c.state for c in self.prompt_cache])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).

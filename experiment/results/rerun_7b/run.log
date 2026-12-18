@@ -1,0 +1,44 @@
+post-hoc ablation conditions (not pre-registered): ['bare_format', 'w1', 'w2', 'w1_format', 'w2_format']
+bare start 30
+bare completed 6
+bare completed 12
+bare completed 18
+bare completed 24
+bare completed 30
+bare {'n': 30, 'valid': 14, 'answered': 3, 'exact': 1, 'accuracy': 0.03333333333333333, 'precision': 0.3333333333333333, 'f1': 0.06060606060606061, 'evidence_backed_answers': 1, 'evidence_backed_exact': 1, 'gold_literal_in_excerpt': 22, 'seconds': 285.61776670702966, 'input_tokens': 53346, 'output_tokens': 1535, 'skill_delta_tokens': 0, 'skill_sha256': None}
+bare_format start 30
+bare_format completed 6
+bare_format completed 12
+bare_format completed 18
+bare_format completed 24
+bare_format completed 30
+bare_format {'n': 30, 'valid': 30, 'answered': 23, 'exact': 5, 'accuracy': 0.16666666666666666, 'precision': 0.21739130434782608, 'f1': 0.18867924528301888, 'evidence_backed_answers': 10, 'evidence_backed_exact': 3, 'gold_literal_in_excerpt': 22, 'seconds': 216.53996420800104, 'input_tokens': 54666, 'output_tokens': 471, 'skill_delta_tokens': 1320, 'skill_sha256': '7ee1bc0065465940616dabded928833d8d39ef8327acbcbc0998f313dad3e3a6'}
+w1 start 30
+w1 completed 6
+w1 completed 12
+w1 completed 18
+w1 completed 24
+w1 completed 30
+w1 {'n': 30, 'valid': 20, 'answered': 15, 'exact': 5, 'accuracy': 0.16666666666666666, 'precision': 0.3333333333333333, 'f1': 0.2222222222222222, 'evidence_backed_answers': 7, 'evidence_backed_exact': 4, 'gold_literal_in_excerpt': 22, 'seconds': 249.31210266597918, 'input_tokens': 57276, 'output_tokens': 950, 'skill_delta_tokens': 3930, 'skill_sha256': '4d0314ff6cfa2d64cd6e03ab7d3f601517f3888540babac3bd81ad99842501da'}
+w2 start 30
+w2 completed 6
+w2 completed 12
+w2 completed 18
+w2 completed 24
+w2 completed 30
+w2 {'n': 30, 'valid': 23, 'answered': 17, 'exact': 4, 'accuracy': 0.13333333333333333, 'precision': 0.23529411764705882, 'f1': 0.1702127659574468, 'evidence_backed_answers': 10, 'evidence_backed_exact': 4, 'gold_literal_in_excerpt': 22, 'seconds': 253.54555666598026, 'input_tokens': 58986, 'output_tokens': 981, 'skill_delta_tokens': 5640, 'skill_sha256': '9af288924f0a4982f1a1e9bcd04fd65e1c8bb573874ae466f9e94f7809c7583d'}
+w1_format start 30
+w1_format completed 6
+w1_format completed 12
+w1_format completed 18
+w1_format completed 24
+w1_format completed 30
+w1_format {'n': 30, 'valid': 26, 'answered': 23, 'exact': 8, 'accuracy': 0.26666666666666666, 'precision': 0.34782608695652173, 'f1': 0.3018867924528302, 'evidence_backed_answers': 9, 'evidence_backed_exact': 4, 'gold_literal_in_excerpt': 22, 'seconds': 230.3895636239904, 'input_tokens': 58596, 'output_tokens': 648, 'skill_delta_tokens': 5250, 'skill_sha256': 'd4f68e3a1ea8501ac9f149d206f32f90f9beca7c43242a2f4e5f902396ef3762'}
+w2_format start 30
+w2_format completed 6
+w2_format completed 12
+w2_format completed 18
+w2_format completed 24
+w2_format completed 30
+w2_format {'n': 30, 'valid': 24, 'answered': 19, 'exact': 5, 'accuracy': 0.16666666666666666, 'precision': 0.2631578947368421, 'f1': 0.20408163265306123, 'evidence_backed_answers': 8, 'evidence_backed_exact': 4, 'gold_literal_in_excerpt': 22, 'seconds': 236.2450603339821, 'input_tokens': 60306, 'output_tokens': 556, 'skill_delta_tokens': 6960, 'skill_sha256': 'f8155538d222e075b0fa6387c2939334caf1864fba5bf63fa108662e666cbff5'}
+v1 start 30

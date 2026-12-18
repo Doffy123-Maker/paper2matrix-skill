@@ -1,0 +1,107 @@
+bare  1905.03197:1           matched     loaded=False checker=False 8.8s
+bare  1905.03197:3           matched     loaded=False checker=False 10.3s
+bare  1905.03197:2           matched     loaded=False checker=False 10.9s
+bare  1905.03197:4           matched     loaded=False checker=False 9.3s
+bare  1906.05012:1           matched     loaded=False checker=False 11.0s
+bare  1905.03197:5           matched     loaded=False checker=False 12.4s
+bare  1906.05012:2           matched     loaded=False checker=False 9.3s
+bare  1906.05012:3           matched     loaded=False checker=False 8.6s
+bare  1910.13461:1           matched     loaded=False checker=False 8.2s
+bare  1910.13461:3           matched     loaded=False checker=False 8.0s
+bare  1910.13461:2           matched     loaded=False checker=False 11.9s
+bare  1910.13461:4           matched     loaded=False checker=False 10.1s
+bare  1910.13461:5           matched     loaded=False checker=False 9.5s
+bare  1911.10390:2           matched     loaded=False checker=False 10.3s
+bare  1911.10390:1           matched     loaded=False checker=False 14.8s
+bare  2001.04063:1           matched     loaded=False checker=False 7.8s
+bare  1911.10390:3           matched     loaded=False checker=False 13.1s
+bare  2001.04063:2           matched     loaded=False checker=False 9.7s
+bare  2001.04063:3           matched     loaded=False checker=False 5.8s
+bare  2001.04063:4           matched     loaded=False checker=False 9.5s
+bare  2001.04063:5           matched     loaded=False checker=False 7.5s
+bare  2203.16804:1           matched     loaded=False checker=False 8.6s
+format_only 1905.03197:2           matched     loaded=True  checker=False 11.2s
+format_only 1905.03197:3           matched     loaded=True  checker=False 9.9s
+format_only 1905.03197:1           matched     loaded=True  checker=False 14.3s
+format_only 1905.03197:5           matched     loaded=True  checker=False 10.3s
+format_only 1905.03197:4           matched     loaded=True  checker=False 16.1s
+format_only 1906.05012:1           matched     loaded=True  checker=False 15.8s
+format_only 1906.05012:2           matched     loaded=True  checker=False 8.1s
+format_only 1906.05012:3           matched     loaded=True  checker=False 10.0s
+format_only 1910.13461:1           matched     loaded=True  checker=False 8.1s
+format_only 1910.13461:2           matched     loaded=True  checker=False 10.2s
+format_only 1910.13461:3           matched     loaded=True  checker=False 10.4s
+format_only 1910.13461:4           matched     loaded=True  checker=False 11.1s
+format_only 1910.13461:5           matched     loaded=True  checker=False 8.4s
+format_only 1911.10390:1           matched     loaded=True  checker=False 10.6s
+format_only 1911.10390:2           matched     loaded=True  checker=False 10.0s
+format_only 1911.10390:3           matched     loaded=True  checker=False 11.7s
+format_only 2001.04063:3           matched     loaded=True  checker=False 7.8s
+format_only 2001.04063:2           matched     loaded=True  checker=False 10.5s
+format_only 2001.04063:1           matched     loaded=True  checker=False 10.9s
+format_only 2203.16804:1           matched     loaded=True  checker=False 9.1s
+format_only 2001.04063:4           matched     loaded=True  checker=False 13.2s
+format_only 2001.04063:5           matched     loaded=True  checker=False 12.5s
+final 1905.03197:1           matched     loaded=True  checker=False 11.7s
+final 1905.03197:2           matched     loaded=True  checker=False 10.5s
+final 1905.03197:3           matched     loaded=True  checker=False 10.5s
+final 1906.05012:1           matched     loaded=True  checker=False 9.9s
+final 1905.03197:5           matched     loaded=True  checker=False 9.9s
+final 1905.03197:4           matched     loaded=True  checker=False 12.4s
+final 1906.05012:2           matched     loaded=True  checker=False 7.9s
+final 1910.13461:1           matched     loaded=True  checker=False 8.6s
+final 1906.05012:3           matched     loaded=True  checker=False 10.5s
+final 1910.13461:2           matched     loaded=True  checker=False 10.6s
+final 1910.13461:3           matched     loaded=True  checker=False 9.7s
+final 1910.13461:4           matched     loaded=True  checker=False 10.8s
+final 1910.13461:5           matched     loaded=True  checker=False 10.6s
+final 1911.10390:2           matched     loaded=True  checker=False 9.0s
+final 1911.10390:1           matched     loaded=True  checker=False 13.1s
+final 2001.04063:1           matched     loaded=True  checker=False 10.3s
+final 2001.04063:2           matched     loaded=True  checker=False 10.2s
+final 1911.10390:3           matched     loaded=True  checker=False 13.2s
+final 2001.04063:3           matched     loaded=True  checker=False 10.7s
+final 2001.04063:5           matched     loaded=True  checker=False 11.4s
+final 2001.04063:4           matched     loaded=True  checker=False 12.0s
+final 2203.16804:1           matched     loaded=True  checker=False 12.0s
+{
+  "host": "Claude Code CLI",
+  "model": "sonnet",
+  "effort": "medium",
+  "conditions": [
+    "bare",
+    "format_only",
+    "final"
+  ],
+  "n": 66,
+  "total_cost_usd": 5.0594,
+  "by_condition_and_kind": {
+    "bare": {
+      "matched": {
+        "n": 22,
+        "loaded": 0,
+        "ran_checker": 0,
+        "mean_seconds": 9.79781443958795,
+        "cost_usd": 1.5028
+      }
+    },
+    "format_only": {
+      "matched": {
+        "n": 22,
+        "loaded": 22,
+        "ran_checker": 0,
+        "mean_seconds": 10.930404342635567,
+        "cost_usd": 1.7419
+      }
+    },
+    "final": {
+      "matched": {
+        "n": 22,
+        "loaded": 22,
+        "ran_checker": 0,
+        "mean_seconds": 10.715287600317176,
+        "cost_usd": 1.8147
+      }
+    }
+  }
+}

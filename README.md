@@ -94,7 +94,8 @@ experiment/
     score_loading.py              scores those runs
     results/bonus_train_haiku, bonus_train_sonnet   iteration set
     results/bonus_test_haiku, bonus_test (Sonnet)   test set
-  results/                        every model response; each folder has run.log, summary.json, one JSON per condition
+  results/                        every model response; each folder has summary.json and one JSON per condition
+                                  (every answer, reasoning text and timing); run logs survive for rerun_3b, rerun_7b and bonus_test only
     rerun_3b/, rerun_7b/          iteration set: Bare, Format only, Start (+ cases.md error table)
     iter_r1/ … iter_r5/           7B rounds on the iteration set (+ skill_R<n>.md, compare_vs_w1_format.txt)
     train_3b_rounds/              3B rounds 1–5 on the iteration set
