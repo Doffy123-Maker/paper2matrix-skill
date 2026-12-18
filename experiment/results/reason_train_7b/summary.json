@@ -1,0 +1,46 @@
+{
+  "reason_mode": true,
+  "max_generated_tokens_used": 600,
+  "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+  "model_revision": "c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed",
+  "split": "test",
+  "call_budget": 1,
+  "max_generated_tokens": 120,
+  "batch_size": 6,
+  "conditions": {
+    "bare_format": {
+      "n": 30,
+      "valid": 28,
+      "answered": 26,
+      "exact": 12,
+      "accuracy": 0.4,
+      "precision": 0.46153846153846156,
+      "f1": 0.42857142857142855,
+      "evidence_backed_answers": 8,
+      "evidence_backed_exact": 5,
+      "gold_literal_in_excerpt": 22,
+      "seconds": 280.8808284990373,
+      "input_tokens": 56586,
+      "output_tokens": 2560,
+      "skill_delta_tokens": 3150,
+      "skill_sha256": "7ee1bc0065465940616dabded928833d8d39ef8327acbcbc0998f313dad3e3a6"
+    },
+    "r5_format": {
+      "n": 30,
+      "valid": 26,
+      "answered": 23,
+      "exact": 9,
+      "accuracy": 0.3,
+      "precision": 0.391304347826087,
+      "f1": 0.33962264150943394,
+      "evidence_backed_answers": 8,
+      "evidence_backed_exact": 5,
+      "gold_literal_in_excerpt": 22,
+      "seconds": 293.2954239169485,
+      "input_tokens": 62046,
+      "output_tokens": 2701,
+      "skill_delta_tokens": 8610,
+      "skill_sha256": "f91af1ce88950ccbd4eeb525be577cfea315d84e4f83cf6fe7de8b886610aed0"
+    }
+  }
+}

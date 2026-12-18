@@ -55,8 +55,9 @@ def environment():
     return env
 
 
-def invoke(cwd,prompt,model,budget):
+def invoke(cwd,prompt,model,budget,effort=None):
     cmd=["claude","-p",prompt,"--output-format","stream-json","--verbose","--model",model,
+         *(["--effort",effort] if effort else []),
          "--setting-sources","project","--no-session-persistence","--max-budget-usd",str(budget),
          "--allowedTools","Read,Skill,Glob,Grep,Bash"]
     start=time.perf_counter()
@@ -104,11 +105,12 @@ def main():
     cli.add_argument("--matched",type=int,default=10,help="how many held-out probes to send")
     cli.add_argument("--probe-ids",nargs="+",default=None,
                      help="run only these probe_ids, for completing a run a usage limit cut short")
-    cli.add_argument("--conditions",nargs="+",default=["v2"],choices=("bare","v1","v2"),
+    cli.add_argument("--conditions",nargs="+",default=["v2"],choices=("bare","v1","v2","final","format_only"),
                      help="bare installs no skill; v1 and v2 install that skill folder")
     cli.add_argument("--controls",action="store_true",
                      help="also send the near-miss and far control tasks (trigger test)")
     cli.add_argument("--model",default="sonnet")
+    cli.add_argument("--effort",default=None,help="reasoning effort passed to the CLI (e.g. medium)")
     cli.add_argument("--budget",type=float,default=0.30,help="max USD per task")
     cli.add_argument("--workers",type=int,default=3)
     args=cli.parse_args()
@@ -136,7 +138,7 @@ def main():
     def one(task):
         root=workspace(scratch/task["condition"]/task["id"].replace(":","_"),
                        task["page"],task["condition"])
-        events,seconds,err=invoke(root,task["prompt"],args.model,args.budget)
+        events,seconds,err=invoke(root,task["prompt"],args.model,args.budget,args.effort)
         record={"id":task["id"],"kind":task["kind"],"condition":task["condition"],
                 "prompt":task["prompt"],"gold":task["gold"],"seconds":seconds,**observe(events)}
         if err.strip():
@@ -155,7 +157,7 @@ def main():
                 "ran_checker":sum(r["ran_bundled_checker"] for r in subset),
                 "mean_seconds":sum(r["seconds"] for r in subset)/max(1,len(subset)),
                 "cost_usd":round(sum(r["cost_usd"] or 0 for r in subset),4)}
-    summary={"host":"Claude Code CLI","model":args.model,"conditions":args.conditions,
+    summary={"host":"Claude Code CLI","model":args.model,"effort":args.effort,"conditions":args.conditions,
              "n":len(records),"total_cost_usd":round(sum(r["cost_usd"] or 0 for r in records),4),
              "by_condition_and_kind":{
                 c:{k:share([r for r in records if r["condition"]==c and r["kind"]==k])

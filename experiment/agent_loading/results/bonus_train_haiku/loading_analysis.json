@@ -1,0 +1,1897 @@
+{
+  "summary": {
+    "loading": {
+      "bare": {
+        "matched": {
+          "n": 30,
+          "skill_loaded": 0,
+          "ran_bundled_checker": 0
+        }
+      },
+      "format_only": {
+        "matched": {
+          "n": 30,
+          "skill_loaded": 30,
+          "ran_bundled_checker": 0
+        }
+      },
+      "final": {
+        "matched": {
+          "n": 30,
+          "skill_loaded": 30,
+          "ran_bundled_checker": 0
+        }
+      }
+    },
+    "answers_on_matched": {
+      "bare": {
+        "n": 30,
+        "strict_valid": 0,
+        "strict_exact": 0,
+        "relaxed_exact": 0,
+        "stated_gold_in_response": 21,
+        "answerable": {
+          "n": 22,
+          "relaxed_exact": 0,
+          "stated_gold_in_response": 21
+        },
+        "unanswerable": {
+          "n": 8,
+          "correctly_abstained_or_reported_missing": 8
+        },
+        "cost_usd": 0.154,
+        "mean_seconds": 13.12
+      },
+      "format_only": {
+        "n": 30,
+        "strict_valid": 28,
+        "strict_exact": 20,
+        "relaxed_exact": 21,
+        "stated_gold_in_response": 21,
+        "answerable": {
+          "n": 22,
+          "relaxed_exact": 21,
+          "stated_gold_in_response": 21
+        },
+        "unanswerable": {
+          "n": 8,
+          "correctly_abstained_or_reported_missing": 7
+        },
+        "cost_usd": 0.1473,
+        "mean_seconds": 12.45
+      },
+      "final": {
+        "n": 30,
+        "strict_valid": 24,
+        "strict_exact": 19,
+        "relaxed_exact": 19,
+        "stated_gold_in_response": 20,
+        "answerable": {
+          "n": 22,
+          "relaxed_exact": 19,
+          "stated_gold_in_response": 20
+        },
+        "unanswerable": {
+          "n": 8,
+          "correctly_abstained_or_reported_missing": 7
+        },
+        "cost_usd": 0.1514,
+        "mean_seconds": 13.01
+      }
+    },
+    "total_cost_usd": 0.4527,
+    "excluded_failed_runs": {}
+  },
+  "matched": [
+    {
+      "id": "1908.08345:1",
+      "condition": "bare",
+      "gold": "8.73",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Glob",
+        "Grep",
+        "Read",
+        "Grep"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.005587389999999999,
+      "seconds": 19.87991937500192
+    },
+    {
+      "id": "2002.03184:1",
+      "condition": "bare",
+      "gold": "35.5",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Glob",
+        "Grep",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.004517719999999999,
+      "seconds": 15.001275707996683
+    },
+    {
+      "id": "1905.12598:1",
+      "condition": "bare",
+      "gold": "71.3",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Grep",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.004492,
+      "seconds": 14.573985499999253
+    },
+    {
+      "id": "1603.01354:1",
+      "condition": "bare",
+      "gold": "82.49",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0058905500000000005,
+      "seconds": 14.971390749997227
+    },
+    {
+      "id": "1809.08370:1",
+      "condition": "bare",
+      "gold": "29.6",
+      "answerable_from_excerpt": false,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.00610489,
+      "seconds": 14.460125374986092
+    },
+    {
+      "id": "2105.03654:1",
+      "condition": "bare",
+      "gold": "93.56",
+      "answerable_from_excerpt": false,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.00427164,
+      "seconds": 11.172274749987992
+    },
+    {
+      "id": "N19-1373:1",
+      "condition": "bare",
+      "gold": "82.9",
+      "answerable_from_excerpt": false,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.00426835,
+      "seconds": 11.816370374988765
+    },
+    {
+      "id": "2020.emnlp-main.523:1",
+      "condition": "bare",
+      "gold": "70.4",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00582111,
+      "seconds": 11.314137082983507
+    },
+    {
+      "id": "D18-1105:1",
+      "condition": "bare",
+      "gold": "83.1",
+      "answerable_from_excerpt": false,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.0053301500000000005,
+      "seconds": 11.915099665988237
+    },
+    {
+      "id": "1703.06345:1",
+      "condition": "bare",
+      "gold": "60.43",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00600917,
+      "seconds": 12.869284249987686
+    },
+    {
+      "id": "1812.09471:1",
+      "condition": "bare",
+      "gold": "0.809",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.004612709999999999,
+      "seconds": 13.69580283301184
+    },
+    {
+      "id": "1806.03489:1",
+      "condition": "bare",
+      "gold": "86.44",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.004009820000000001,
+      "seconds": 10.75194170800387
+    },
+    {
+      "id": "2008.07772:1",
+      "condition": "bare",
+      "gold": "43.8",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.005903759999999999,
+      "seconds": 12.750787541008322
+    },
+    {
+      "id": "1709.04109:1",
+      "condition": "bare",
+      "gold": "91.3",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00645992,
+      "seconds": 16.125399250013288
+    },
+    {
+      "id": "1903.07785:1",
+      "condition": "bare",
+      "gold": "86.5",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00594078,
+      "seconds": 13.395419874985237
+    },
+    {
+      "id": "1804.09849:1",
+      "condition": "bare",
+      "gold": "41",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00594943,
+      "seconds": 11.553244707989506
+    },
+    {
+      "id": "D18-1279:1",
+      "condition": "bare",
+      "gold": "1E+2",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00469724,
+      "seconds": 13.48727412498556
+    },
+    {
+      "id": "1811.09242:1",
+      "condition": "bare",
+      "gold": "24.59",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00556715,
+      "seconds": 11.307791666971752
+    },
+    {
+      "id": "1702.02098:1",
+      "condition": "bare",
+      "gold": "90.32",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Glob",
+        "Grep",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.005741329999999999,
+      "seconds": 21.497275292000268
+    },
+    {
+      "id": "1811.05021:1",
+      "condition": "bare",
+      "gold": "81.5",
+      "answerable_from_excerpt": false,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.00452906,
+      "seconds": 13.302372125006514
+    },
+    {
+      "id": "D18-1523:1",
+      "condition": "bare",
+      "gold": "57.49",
+      "answerable_from_excerpt": false,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.00426406,
+      "seconds": 11.059784083015984
+    },
+    {
+      "id": "1901.10430:1",
+      "condition": "bare",
+      "gold": "26.67",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00409873,
+      "seconds": 12.392298708000453
+    },
+    {
+      "id": "2002.03184:2",
+      "condition": "bare",
+      "gold": "43.2",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00423164,
+      "seconds": 12.393744166998658
+    },
+    {
+      "id": "1905.12598:2",
+      "condition": "bare",
+      "gold": "64",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.005483710000000001,
+      "seconds": 10.759944250021363
+    },
+    {
+      "id": "1603.01354:2",
+      "condition": "bare",
+      "gold": "97.46",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00591909,
+      "seconds": 13.705440749996342
+    },
+    {
+      "id": "N19-1373:2",
+      "condition": "bare",
+      "gold": "91.1",
+      "answerable_from_excerpt": false,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.00582712,
+      "seconds": 12.527535875007743
+    },
+    {
+      "id": "2020.emnlp-main.523:2",
+      "condition": "bare",
+      "gold": "75.1",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0043044699999999995,
+      "seconds": 11.329713667015312
+    },
+    {
+      "id": "D18-1105:2",
+      "condition": "bare",
+      "gold": "86.7",
+      "answerable_from_excerpt": false,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash",
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.00419578,
+      "seconds": 11.061565375013743
+    },
+    {
+      "id": "1703.06345:2",
+      "condition": "bare",
+      "gold": "85.19",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Glob",
+        "Grep",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00443248,
+      "seconds": 13.272581500001252
+    },
+    {
+      "id": "1812.09471:2",
+      "condition": "bare",
+      "gold": "0.918",
+      "answerable_from_excerpt": true,
+      "skill_loaded": false,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Bash"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00550443,
+      "seconds": 9.33113562501967
+    },
+    {
+      "id": "1908.08345:1",
+      "condition": "format_only",
+      "gold": "8.73",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "8.73",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00511929,
+      "seconds": 18.345008083007997
+    },
+    {
+      "id": "2002.03184:1",
+      "condition": "format_only",
+      "gold": "35.5",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": "35.5",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00438962,
+      "seconds": 12.269019457977265
+    },
+    {
+      "id": "1905.12598:1",
+      "condition": "format_only",
+      "gold": "71.3",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "71.3",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00596965,
+      "seconds": 11.22138441700372
+    },
+    {
+      "id": "1603.01354:1",
+      "condition": "format_only",
+      "gold": "82.49",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "82.49",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00432235,
+      "seconds": 10.805827874981333
+    },
+    {
+      "id": "1809.08370:1",
+      "condition": "format_only",
+      "gold": "29.6",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": "29.58",
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.0045105100000000006,
+      "seconds": 13.147446874994785
+    },
+    {
+      "id": "2105.03654:1",
+      "condition": "format_only",
+      "gold": "93.56",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.00433954,
+      "seconds": 12.201641166000627
+    },
+    {
+      "id": "N19-1373:1",
+      "condition": "format_only",
+      "gold": "82.9",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.004237889999999999,
+      "seconds": 10.653979082999285
+    },
+    {
+      "id": "2020.emnlp-main.523:1",
+      "condition": "format_only",
+      "gold": "70.4",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Glob",
+        "Grep",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "70.4",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00524369,
+      "seconds": 15.050665499991737
+    },
+    {
+      "id": "D18-1105:1",
+      "condition": "format_only",
+      "gold": "83.1",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.0059072199999999995,
+      "seconds": 11.918689457990695
+    },
+    {
+      "id": "1703.06345:1",
+      "condition": "format_only",
+      "gold": "60.43",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "60.43",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.004505,
+      "seconds": 11.505749832984293
+    },
+    {
+      "id": "1812.09471:1",
+      "condition": "format_only",
+      "gold": "0.809",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "0.809",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0045509700000000005,
+      "seconds": 12.207773375004763
+    },
+    {
+      "id": "1806.03489:1",
+      "condition": "format_only",
+      "gold": "86.44",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "86.44",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00408885,
+      "seconds": 9.863317167008063
+    },
+    {
+      "id": "2008.07772:1",
+      "condition": "format_only",
+      "gold": "43.8",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "43.8",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00585273,
+      "seconds": 11.9282108329935
+    },
+    {
+      "id": "1709.04109:1",
+      "condition": "format_only",
+      "gold": "91.3",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "91.30",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00480412,
+      "seconds": 14.21842462499626
+    },
+    {
+      "id": "1903.07785:1",
+      "condition": "format_only",
+      "gold": "86.5",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "86.5",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00456245,
+      "seconds": 13.441635625000345
+    },
+    {
+      "id": "1804.09849:1",
+      "condition": "format_only",
+      "gold": "41",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "41.00",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00578732,
+      "seconds": 11.275744499987923
+    },
+    {
+      "id": "D18-1279:1",
+      "condition": "format_only",
+      "gold": "1E+2",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "100.00",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00475825,
+      "seconds": 14.226594125007978
+    },
+    {
+      "id": "1811.09242:1",
+      "condition": "format_only",
+      "gold": "24.59",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "24.59",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0046009,
+      "seconds": 9.831634708010824
+    },
+    {
+      "id": "1702.02098:1",
+      "condition": "format_only",
+      "gold": "90.32",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": "90.54",
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.005126530000000001,
+      "seconds": 17.618248874990968
+    },
+    {
+      "id": "1811.05021:1",
+      "condition": "format_only",
+      "gold": "81.5",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read",
+        "Grep"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.00524026,
+      "seconds": 16.03810462501133
+    },
+    {
+      "id": "D18-1523:1",
+      "condition": "format_only",
+      "gold": "57.49",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.006105840000000001,
+      "seconds": 13.753183208988048
+    },
+    {
+      "id": "1901.10430:1",
+      "condition": "format_only",
+      "gold": "26.67",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "26.67",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00410973,
+      "seconds": 11.245774874987546
+    },
+    {
+      "id": "2002.03184:2",
+      "condition": "format_only",
+      "gold": "43.2",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "43.2",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0043282699999999995,
+      "seconds": 10.8823919580027
+    },
+    {
+      "id": "1905.12598:2",
+      "condition": "format_only",
+      "gold": "64",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "64.0",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0043083800000000005,
+      "seconds": 10.404956083017169
+    },
+    {
+      "id": "1603.01354:2",
+      "condition": "format_only",
+      "gold": "97.46",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "97.46",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.005859840000000001,
+      "seconds": 12.628624917007983
+    },
+    {
+      "id": "N19-1373:2",
+      "condition": "format_only",
+      "gold": "91.1",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.0042372899999999995,
+      "seconds": 11.289208125002915
+    },
+    {
+      "id": "2020.emnlp-main.523:2",
+      "condition": "format_only",
+      "gold": "75.1",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "75.1",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0059413,
+      "seconds": 12.664452500001062
+    },
+    {
+      "id": "D18-1105:2",
+      "condition": "format_only",
+      "gold": "86.7",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.0043516200000000005,
+      "seconds": 10.829368708014954
+    },
+    {
+      "id": "1703.06345:2",
+      "condition": "format_only",
+      "gold": "85.19",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "85.19",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00581096,
+      "seconds": 11.05581908300519
+    },
+    {
+      "id": "1812.09471:2",
+      "condition": "format_only",
+      "gold": "0.918",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "0.918",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0043679,
+      "seconds": 11.104851334006526
+    },
+    {
+      "id": "1908.08345:1",
+      "condition": "final",
+      "gold": "8.73",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.004596289999999999,
+      "seconds": 14.525518666021526
+    },
+    {
+      "id": "2002.03184:1",
+      "condition": "final",
+      "gold": "35.5",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "35.5",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.004616220000000001,
+      "seconds": 13.895084624993615
+    },
+    {
+      "id": "1905.12598:1",
+      "condition": "final",
+      "gold": "71.3",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "71.3",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00434061,
+      "seconds": 10.5331052079855
+    },
+    {
+      "id": "1603.01354:1",
+      "condition": "final",
+      "gold": "82.49",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "82.49",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00443876,
+      "seconds": 13.62958300000173
+    },
+    {
+      "id": "1809.08370:1",
+      "condition": "final",
+      "gold": "29.6",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": "29.58",
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.00432253,
+      "seconds": 10.327463666995754
+    },
+    {
+      "id": "2105.03654:1",
+      "condition": "final",
+      "gold": "93.56",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.004613229999999999,
+      "seconds": 11.05384670800413
+    },
+    {
+      "id": "N19-1373:1",
+      "condition": "final",
+      "gold": "82.9",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.00431963,
+      "seconds": 10.098127166013
+    },
+    {
+      "id": "2020.emnlp-main.523:1",
+      "condition": "final",
+      "gold": "70.4",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "70.4",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.005902710000000001,
+      "seconds": 11.24485058299615
+    },
+    {
+      "id": "D18-1105:1",
+      "condition": "final",
+      "gold": "83.1",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.0060211100000000005,
+      "seconds": 12.357110417011427
+    },
+    {
+      "id": "1703.06345:1",
+      "condition": "final",
+      "gold": "60.43",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "60.43",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0046539500000000004,
+      "seconds": 12.772515125019709
+    },
+    {
+      "id": "1812.09471:1",
+      "condition": "final",
+      "gold": "0.809",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "0.809",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00432451,
+      "seconds": 11.616291500016814
+    },
+    {
+      "id": "1806.03489:1",
+      "condition": "final",
+      "gold": "86.44",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "86.44",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00427729,
+      "seconds": 11.638481875008438
+    },
+    {
+      "id": "2008.07772:1",
+      "condition": "final",
+      "gold": "43.8",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "43.8",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.004488590000000001,
+      "seconds": 11.090395874984097
+    },
+    {
+      "id": "1709.04109:1",
+      "condition": "final",
+      "gold": "91.3",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00520669,
+      "seconds": 17.761940249998588
+    },
+    {
+      "id": "1903.07785:1",
+      "condition": "final",
+      "gold": "86.5",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "86.5",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0045029200000000005,
+      "seconds": 13.104155707987957
+    },
+    {
+      "id": "1804.09849:1",
+      "condition": "final",
+      "gold": "41",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "41.00",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.005985600000000001,
+      "seconds": 12.590525375009747
+    },
+    {
+      "id": "D18-1279:1",
+      "condition": "final",
+      "gold": "1E+2",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "100.00",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.006232430000000001,
+      "seconds": 14.095651290990645
+    },
+    {
+      "id": "1811.09242:1",
+      "condition": "final",
+      "gold": "24.59",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "24.59",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0046226900000000005,
+      "seconds": 10.943497375003062
+    },
+    {
+      "id": "1702.02098:1",
+      "condition": "final",
+      "gold": "90.32",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": "90.54",
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.00547689,
+      "seconds": 19.555271124991123
+    },
+    {
+      "id": "1811.05021:1",
+      "condition": "final",
+      "gold": "81.5",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read",
+        "Grep",
+        "Grep"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.00577315,
+      "seconds": 18.353051249985583
+    },
+    {
+      "id": "D18-1523:1",
+      "condition": "final",
+      "gold": "57.49",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": false,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": false,
+      "cost_usd": 0.0059706099999999995,
+      "seconds": 13.236281624995172
+    },
+    {
+      "id": "1901.10430:1",
+      "condition": "final",
+      "gold": "26.67",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "26.67",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.005711450000000001,
+      "seconds": 11.833442999981344
+    },
+    {
+      "id": "2002.03184:2",
+      "condition": "final",
+      "gold": "43.2",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Bash",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "43.2",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.006676980000000001,
+      "seconds": 14.487450749991694
+    },
+    {
+      "id": "1905.12598:2",
+      "condition": "final",
+      "gold": "64",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "64.0",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.004471360000000001,
+      "seconds": 12.588347167009488
+    },
+    {
+      "id": "1603.01354:2",
+      "condition": "final",
+      "gold": "97.46",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Grep",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "97.46",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.00438794,
+      "seconds": 11.64897245800239
+    },
+    {
+      "id": "N19-1373:2",
+      "condition": "final",
+      "gold": "91.1",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Bash",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.00662021,
+      "seconds": 15.979936209012521
+    },
+    {
+      "id": "2020.emnlp-main.523:2",
+      "condition": "final",
+      "gold": "75.1",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "75.1",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.004272440000000001,
+      "seconds": 11.113968332996592
+    },
+    {
+      "id": "D18-1105:2",
+      "condition": "final",
+      "gold": "86.7",
+      "answerable_from_excerpt": false,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": false,
+      "relaxed_value": null,
+      "relaxed_exact": false,
+      "stated_gold_in_response": false,
+      "abstained": true,
+      "cost_usd": 0.005977509999999999,
+      "seconds": 13.160128457995597
+    },
+    {
+      "id": "1703.06345:2",
+      "condition": "final",
+      "gold": "85.19",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "85.19",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0042737,
+      "seconds": 12.184193708002567
+    },
+    {
+      "id": "1812.09471:2",
+      "condition": "final",
+      "gold": "0.918",
+      "answerable_from_excerpt": true,
+      "skill_loaded": true,
+      "ran_bundled_checker": false,
+      "tool_calls": [
+        "Skill",
+        "Read"
+      ],
+      "strict_valid": true,
+      "strict_exact": true,
+      "relaxed_value": "0.918",
+      "relaxed_exact": true,
+      "stated_gold_in_response": true,
+      "abstained": false,
+      "cost_usd": 0.0042800600000000005,
+      "seconds": 12.89920083299512
+    }
+  ]
+}

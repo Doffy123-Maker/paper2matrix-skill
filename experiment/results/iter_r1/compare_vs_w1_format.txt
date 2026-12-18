@@ -1,0 +1,35 @@
+base  {'valid': 26, 'strict': 8, 'relaxed': 8, 'wrong_number': 15, 'null': 3}
+round {'valid': 25, 'strict': 7, 'relaxed': 8, 'wrong_number': 15, 'null': 4}
+strict: -3.3 pp [-21.2, +12.9] fixed 2 regressed 3
+relaxed: +0.0 pp [-12.9, +13.3] fixed 2 regressed 2
+changed answers:
+  2 ref  82.49 | base ✗ {"value":"80.27", "lines":["L004"]}
+               round ✗ {"value":"80.27", "lines":[ "L004", "L005", "L010", "L036"]}
+  3 ref  90.32 | base ✗ {"value":"90.01 ± 0.23", "lines":["L016"]}
+               round ✗ {"value":"90.01 ± 0.23", "lines":[1015]}
+  4 ref  60.43 | base ✗ {"value":"83.65", "lines":["L017"]}
+               round ✗ {"value":"83.65", "lines":[17]}
+  5 ref  85.19 | base ✓ {"value":"85.19","lines":["L013"]}
+               round ✗ {"value":"95.41","lines":["L012"]}
+  6 ref   91.3 | base ✗ {"value":"91.71±0.10", "lines":["L002", "L005", "L008", "L010"]}
+               round ✗ {"value":"91.71","lines":["L002","L005","L008","L010"]}
+  7 ref     41 | base ✗ {"value": "28.49", "lines": ["L053"]}
+               round ✗ {"value": "28.49", "lines": ["L034"]}
+ 10 ref   81.5 | base ✗ {"value": "81.9", "lines": ["L022"]}
+               round ✗ {"value": "61.3", "lines": ["L016"]}
+ 11 ref  24.59 | base ✗ {"value":"22.16","lines":["L041","L042","L043","L044","L045","L046","L
+               round ✓ {"value":"24.59","lines":["L011"]}
+ 13 ref  0.809 | base ✓ {"value":"0.809","lines":["L013"]}
+               round ✓ {"value":"0.809","lines":["L042"]}
+ 15 ref   86.5 | base ✓ {"value": "86.5", "lines": ["L005"]}
+               round ✓ {"value":"86.5","lines":["L004"]}
+ 16 ref   71.3 | base ✗ {"value":"71.3 (0.1)", "lines":["L017", "L018"]}
+               round ✓ {"value":"71.3","lines":["L017"]}
+ 19 ref   43.2 | base ✓ {"value":"43.2","lines":["L042"]}
+               round ~ {"value":"43.2", "lines":[42]}
+ 20 ref   35.5 | base ✓ {"value": "35.5", "lines": ["L042"]}
+               round ✗ {"value": "29.6", "lines": ["L041", "L042", "L043", "L044", "L045", "L
+ 21 ref   43.8 | base ✓ {"value":"43.8","lines":["L012"]}
+               round ✓ {"value":"43.8","lines":["L006"]}
+ 30 ref   82.9 | base ✗ {"value": "83.0", "lines": ["L055"]}
+               round ✗ {"value": null, "lines": []}

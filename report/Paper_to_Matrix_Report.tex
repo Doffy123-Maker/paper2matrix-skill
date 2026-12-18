@@ -8,9 +8,9 @@
 \makeatletter
 \renewcommand{\@noticestring}{CSC5051 Natural Language Processing Final Project, CUHK-Shenzhen, Fall 2026.}
 \makeatother
-\hypersetup{pdftitle={Does a Reusable Skill Improve Paper-to-Matrix Extraction?},pdfauthor={Zhou Li; Zheng Rumin; Lin Zihao}}
-\title{Does a Reusable Skill Improve Paper-to-Matrix\\Extraction?\\[4pt]
-\large Separating output formatting from numeric extraction}
+\hypersetup{pdftitle={Does a Reusable Skill Help a Language Model Fill a Literature Matrix?},pdfauthor={Zhou Li; Zheng Rumin; Lin Zihao}}
+\title{Does a Reusable Skill Help a Language Model\\Fill a Literature Matrix?\\[4pt]
+\large Skills fix the output format; reasoning and model strength decide accuracy}
 \author{%
 \textbf{Zhou Li (225040345)} \quad \textbf{Zheng Rumin (225040354)} \quad \textbf{Lin Zihao (225040356)}\\
 School of Data Science, The Chinese University of Hong Kong, Shenzhen\\
@@ -19,219 +19,168 @@ CSC5051 Natural Language Processing, Track A9, Team 26, Fall 2026\\
 \begin{document}
 \maketitle
 \begin{abstract}
-A literature matrix is useful only when each reported number can be traced to the intended model, dataset and metric. We ask whether a reusable instruction skill improves extraction of one specified proposed-method score from a paper page. We compare Bare, Skill v1 and a development-revised Skill v2 using the same frozen Qwen2.5-3B-Instruct checkpoint, source excerpt and one-call budget. On 30 held-out queries from 22 papers, the conditions produced 0, 7 and 21 valid outputs, but only 0, 3 and 5 strict exact matches. With formatting relaxed, numeric matches were 5, 4 and 5. Post-hoc controls separate formatting from extraction: Format only (a 44-token format instruction) produced 22 valid outputs and 4 exact matches, whereas Workflow only produced 2 valid outputs and no exact match. On a separate 22-query extension, Format only and Skill v2 recovered the same three answers. Oracle page selection raised both conditions to 8 exact matches on the original queries. In a second agent that loads the skill on demand, the same pattern holds: all three conditions state the correct number on at least 20 of 22 answerable queries, and only Skill v2 returns it in a parseable form. A supplementary three-member group review of 60 responses is reported separately. The evidence supports improved output parseability, without a demonstrated numeric-accuracy advantage for the extraction workflow. The remaining errors come both from wrong page selection and from wrong values read off the right page.
+A literature matrix records which method scored what, on which dataset and metric. If a language model is to fill one, its answer must be both correct and machine-readable; otherwise a person still has to check and retype it. We ask whether a reusable instruction \emph{skill} delivers both. Starting from a three-step extraction skill, we revised it for five rounds, one change per round, each aimed at an error seen on a 30-query iteration set, and measured every version with Qwen2.5-3B and 7B on that set and on a separate 22-query test set. A one-sentence format instruction raised valid JSON from 14/30 to 30/30 for 7B and from 0/30 to 22/30 for 3B. None of the five revisions raised strict accuracy: 7B stayed at 6--8/30, and the final skill scored 3/22 on the test set against 4/22 for the format instruction alone. Claude Haiku and Sonnet, given the same skill in Claude Code, returned about 20/22 usable answers; without it they stated the right number in prose on 21/22 queries but returned no usable answer. Their runs read the page and write several hundred tokens before answering, against about 20 for Qwen. Prompted by this, we gave Qwen room to reason first. This doubled 7B accuracy on the test set (4 to 8/22 with the format instruction, 3 to 8/22 with the final skill), but did not reliably help 3B. In this setting the skill makes answers usable; accuracy comes from reasoning and model capability, not from more detailed instructions.
 \end{abstract}
 
 \section{Introduction}
-\paragraph{What is our research topic} A literature matrix records which paper measured which task, on which data and with which metric, so that methods can be compared side by side. Filling one in by hand means reading many papers and copying their scores. We study whether a language model can fill one cell when it is given a \emph{skill}: a reusable folder of written instructions that is added to the model's input. The scope is one proposed-method score from one candidate page per query. We assume that the page contains extractable text, and we compare all conditions under the same model, page and generation budget.
+\paragraph{What is our research topic} A literature matrix lists, for a set of papers, which method was evaluated on which task, dataset and metric, and with what score. Filling one by hand means reading many papers and copying numbers. We study whether a language model can fill one cell when it is given a \emph{skill}: a reusable folder of written instructions added to the model's input. ``Helping'' has two parts. The answer must be the right number, and it must arrive in a fixed machine-readable form, so that it can go straight into the matrix without a person checking and retyping it. Our headline metric, \emph{strictly correct}, therefore counts an answer only when it is valid JSON \emph{and} the number is right.
 
-\paragraph{Why the task is important} Scientific tables are hard to read automatically: headings can span several columns, a proposed system can have several variants, and an adjacent value may belong to a baseline or another metric. Dedicated extraction systems address this problem \cite{tdms,axcell,scilead}, and skills offer a lighter alternative that only adds instructions to an existing model. Recent benchmarking reports that curated skills raise average task success \cite{skillsbench}, but an aggregate pass rate does not show which part of a skill helped. Under a strict output schema, a higher score can come from better formatting rather than from finding more correct numbers. Separating the two would tell a user whether a skill is worth its extra tokens.
+\paragraph{Why the task is important} Scientific tables are hard to read automatically: headings span several columns, a proposed system has variants, and an adjacent value may belong to a baseline or to another metric. Dedicated extraction systems target this problem \cite{tdms,axcell,scilead}; skills are a lighter alternative that only add instructions to an existing model. Curated skills raise average agent success \cite{skillsbench}, but an average does not show which part of a skill helped, or whether writing a better skill keeps paying off.
 
 \paragraph{What we did and what we achieved}
 \begin{itemize}
-\item \textbf{Approach:} We hold the model, page and budget fixed, change only the instruction text, and score output format and numeric correctness separately.
-\item \textbf{Contributions:} (1) a frozen, paper-disjoint evaluation of Bare, Skill v1 and Skill v2 on 30 queries from 22 papers; (2) separate format, number and evidence metrics, supplemented by a three-member group review; (3) controls that split the skill into format and workflow instructions, and that vary the papers and the page selection; (4) a second-agent condition in which the skill is loaded on demand.
-\item \textbf{Results:} Skill v2 raises valid output from 0/30 to 21/30, while Bare and Skill v2 both find 5/30 correct numbers under the relaxed check. Format only, which costs 44 extra tokens rather than 312, reaches 22/30 valid outputs.
+\item \textbf{Approach:} We hold the page, prompt and budget fixed, change only the instruction text, and iterate a skill on an iteration set while tracking a separate test set. We then compare four models and test whether giving a small model room to reason changes the result.
+\item \textbf{Contributions:} (1) a five-round, one-change-per-round skill iteration with every version scored on two models and two splits; (2) a four-model comparison (Qwen2.5-3B, Qwen2.5-7B, Claude Haiku, Claude Sonnet); (3) a reasoning experiment showing that a small model must be given output room and pushed to reason, not merely told to.
+\item \textbf{Results:} The format instruction makes answers usable; skill revisions do not raise accuracy; letting 7B reason doubles its test accuracy; the Claude models reach about 90\% with the same skill.
 \end{itemize}
 
 \section{Related Work}
-\paragraph{Extracting results from papers} TDMS-IE extracts task, dataset, metric and score tuples from NLP papers as a first step towards automatic leaderboards \cite{tdms}. AxCell adds a table segmentation step and links cells to results \cite{axcell}, and SciLead evaluates leaderboard construction with large language models, distinguishing recognizing fields from recovering their values \cite{scilead}. These systems cover much more of the pipeline than we do. We ask a narrower question that they leave open: with the model and page fixed, what does instruction text alone change?
+\paragraph{Extracting results from papers} TDMS-IE extracts task, dataset, metric and score tuples from NLP papers as a first step towards automatic leaderboards \cite{tdms}. AxCell adds table segmentation and links cells to results \cite{axcell}, and SciLead evaluates leaderboard construction with large language models \cite{scilead}. These systems cover much more of the pipeline than we do. We ask a narrower question: with the model and page fixed, what does instruction text alone change?
 
-\paragraph{Reference annotations} MetaLead is a human-curated dataset that labels proposed results, baselines and variants \cite{metalead}. This distinction matters here, because a number copied from a baseline row is wrong even if it is on the right page. We use its proposed-method annotations as references.
+\paragraph{Reference annotations} MetaLead is a human-curated dataset that labels proposed results, baselines and variants \cite{metalead}. This matters here, because a number copied from a baseline row is wrong even if it is on the right page. We use its proposed-method annotations as references.
 
-\paragraph{Agent skills} SkillsBench compares agents with and without curated skills over 87 tasks and reports an average gain of 16.6 percentage points, with gains that vary across configurations \cite{skillsbench}. It covers far more tasks than we do; we instead look inside one skill and separate its workflow from its format instruction.
+\paragraph{Agent skills} SkillsBench compares agents with and without curated skills over 87 tasks and reports an average gain of 16.6 percentage points that varies across configurations \cite{skillsbench}. We instead follow one skill through several revisions and across models of different strength.
 
-\paragraph{Prompt format and instruction following} Model accuracy can change sharply with prompt formatting that leaves the meaning unchanged \cite{formatspread}, and requiring structured output can reduce reasoning performance \cite{speakfreely}. IFEval measures instruction following with constraints that a program can verify \cite{ifeval}. Together, these works suggest that format compliance and task correctness should be measured separately, which is why we report both a strict and a relaxed score.
+\paragraph{Prompt format and reasoning} Accuracy can change sharply with prompt formatting that leaves the meaning unchanged \cite{formatspread}, and forcing structured output can reduce reasoning performance \cite{speakfreely}. Chain-of-thought prompting improves multi-step answers, mainly for larger models \cite{cot}. IFEval measures instruction following with constraints a program can check \cite{ifeval}. These works suggest measuring format and correctness separately and treating reasoning room as its own variable, which is what we do.
 
 \section{Task and Method}
 \subsection{Task Definition}
-Each query $q$ specifies a task, training and test datasets, a metric and the proposed-method role; some queries also specify a table. Given one candidate page $p$, the extractor returns $\hat{y}=(\hat{v},\hat{L})$, where $\hat{v}$ is a numeric string and $\hat{L}$ is a list of line identifiers. The output must have exactly the keys \texttt{value} and \texttt{lines}. The allowed abstention is \texttt{\{"value":null,"lines":[]\}}. Each page is line-numbered and capped at 7,500 characters. The task covers one proposed score per query, not all results in a paper.
+Each query $q$ gives a task, training and test datasets, a metric and the proposed-method role; some queries also name a table. Given one candidate page $p$, the model returns $\hat{y}=(\hat{v},\hat{L})$, where $\hat{v}$ is a numeric string and $\hat{L}$ a list of line identifiers, as JSON with exactly the keys \texttt{value} and \texttt{lines}, for example \texttt{\{"value":"83.0","lines":["L042"]\}}. Abstention is \texttt{\{"value":null,"lines":[]\}}. Each page is line-numbered and capped at 7,500 characters. The task covers one proposed score per query.
 
 \subsection{Method}
 \begin{itemize}
-\item \textbf{Overall pipeline:} Figure~\ref{fig:pipeline} shows the steps; Algorithm~\ref{alg:pipeline} in Appendix~\ref{sec:app} gives pseudocode. One page is selected and line-numbered, the model is called once, and a deterministic scorer checks the response. The reference value is excluded from ordinary page selection and from every prompt.
-\item \textbf{Page selection:} If the query names a table whose caption is found, the page with that caption is used (17 of the 30 held-out queries). Otherwise (13 queries) each page $p$ is ranked by
+\item \textbf{Pipeline:} Figure~\ref{fig:pipeline} shows the steps; Algorithm~\ref{alg:pipeline} in Appendix~\ref{sec:app} gives pseudocode. One page is selected and line-numbered, the model is called once, and a deterministic scorer checks the response. The reference value is never used for page selection or in any prompt.
+\item \textbf{Page selection:} If the query names a table whose caption is found, that page is used. Otherwise each page $p$ is ranked by
 \begin{equation}
 s(p)=2\,o_{\mathrm{data}}(p)+o_{\mathrm{metric}}(p)+\tfrac{1}{45}\min\bigl(50,\,k(p)\bigr),
 \label{eq:page}
 \end{equation}
-where $o_{\mathrm{data}}$ and $o_{\mathrm{metric}}$ are the fractions of dataset-name and metric-name words that occur on the page, and $k(p)$ is its count of decimal numbers. The weights are fixed heuristics. A page is eligible only if both overlaps are positive and $k(p)\ge 3$.
-\item \textbf{Instruction condition:} \textbf{Bare} receives only the task and the JSON (JavaScript Object Notation) response specification, which all conditions share. \textbf{Skill v1} asks the model to find the table, identify the proposed-method row, copy the score and cite its line. \textbf{Skill v2} adds explicit grouped-header mapping, separates significance marks from numeric precision, requires line identifiers rather than copied line text, and supplies a fictional output example. Skill v2 was revised only from development failures. The skill is appended as system text; Section~\ref{sec:agent} examines on-demand loading separately.
+where $o_{\mathrm{data}}$ and $o_{\mathrm{metric}}$ are the fractions of dataset-name and metric-name words found on the page and $k(p)$ is its count of decimal numbers. The weights are fixed heuristics.
+\item \textbf{Instruction conditions:} \textbf{Bare} gets only the task and the JSON specification shared by all conditions. \textbf{Format only} adds one instruction: raw JSON only, no Markdown fence, no copied line text, line identifiers only, plus an output example. The \textbf{Start} skill adds three workflow steps to Format only: find the table, find the proposed method's row, copy the score and cite its line. The skill text is appended as system text.
+\item \textbf{Iteration protocol:} Each round adds one change to the Start skill, aimed at one error type seen in the 7B outputs on the iteration set, and is scored against Start. A change would be kept only if it raised strict accuracy; otherwise it is reverted, so rounds do not stack. We stopped after five rounds. Table~\ref{tab:iter} lists the changes; Appendix~\ref{sec:app} gives their exact wording. The Round~5 skill is the \textbf{final skill} used in all later comparisons.
+\item \textbf{Reasoning mode:} Added after the Claude results (Section~\ref{sec:claude}). The output cap rises from 120 to 600 tokens, the system prompt asks for a few sentences of reasoning about row, column and value before the JSON, and the model's turn starts with ``Reasoning:''. The scored answer is the last JSON object in the response.
 \item \textbf{Training objective:} No parameters are trained, so there is no loss, learning rate or optimizer.
 \end{itemize}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{fig_pipeline.pdf}
-\caption{Matched-budget extraction pipeline. The instruction condition is the experimental intervention; the reference value is used only by the scorer.}
+\caption{Matched-budget extraction pipeline. Only the instruction text (and, in reasoning mode, the output budget) changes between conditions; the reference value is used only by the scorer.}
 \label{fig:pipeline}
 \end{figure}
 
 \section{Experimental Setup}
 \subsection{Datasets}
-We use the MetaLead annotations \cite{metalead}, available at \url{https://github.com/RoelTim/metalead} and pinned at commit \texttt{bfe4720e}. Of 43 annotated source documents, 26 provided accessible material and an eligible, unique proposed-method score. A hashed paper order allocated four papers/eight queries to development and 22 papers/30 queries to the frozen held-out split. Papers do not overlap. Preprocessing extracts the text of each PDF page, removes blank lines and numbers the rest. Source URLs, exclusions and SHA-256 digests are recorded in \texttt{experiment/source\_manifest.json}. A later, separately frozen extension contains 22 queries from six additional papers recovered from download failures; it does not alter the original split. Paper-specific terms apply, and no explicit dataset license was stated in the pinned annotation repository.
+We use the MetaLead annotations \cite{metalead}, \url{https://github.com/RoelTim/metalead}, pinned at commit \texttt{bfe4720e}. The \textbf{iteration set} has 30 queries from 22 papers; it is the only split whose outputs were read when writing revisions. The \textbf{test set} has 22 queries from 6 further papers, disjoint from the iteration set. On the iteration set the selected page contains the reference value for 22 of 30 queries, so at most 22 are answerable; on the test set it does for all 22. Preprocessing extracts the text of each PDF page, removes blank lines and numbers the rest. Inputs are frozen with SHA-256 digests in \texttt{locked\_conditions.json} and \texttt{extension\_lock.json}.
 
 \subsection{Evaluation Protocol}
 \label{sec:protocol}
-Let $a$ be the response, $(\hat{v},\hat{L})$ its parsed value and line list, $v^{*}$ the reference, and $\nu(\cdot)$ decimal normalization, under which trailing zeros and thousands separators are equivalent and percentage scales are preserved. Let $N(\ell)$ be the set of numbers on line $\ell$, and $r(\cdot)$ a repair step that removes a Markdown fence and trailing significance marks. Each metric is an indicator per query:
+Let $a$ be the response, $\hat{v}$ its parsed value, $v^{*}$ the reference and $\nu(\cdot)$ decimal normalization (trailing zeros and thousands separators are equivalent). Let $r(\cdot)$ remove a Markdown fence and trailing significance marks. Per query:
 \begin{align}
-\mathrm{Valid}(a)&=\mathbf{1}[a\text{ is raw JSON that meets the output schema}],\\
-\mathrm{Strict}(a,v^{*})&=\mathrm{Valid}(a)\cdot\mathbf{1}[\nu(\hat{v})=\nu(v^{*})],\\
-\mathrm{Evidence}(a,v^{*})&=\mathrm{Strict}(a,v^{*})\cdot\mathbf{1}[\exists\,\ell\in\hat{L}:\nu(\hat{v})\in N(\ell)],\\
-\mathrm{Relaxed}(a,v^{*})&=\mathbf{1}[\nu(r(a))=\nu(v^{*})].
+\mathrm{Valid}(a)&=\mathbf{1}[a\text{ is raw JSON that meets the schema, with line IDs that exist on the page}],\\
+\mathrm{Strict}(a,v^{*})&=\mathrm{Valid}(a)\cdot\mathbf{1}[\nu(\hat{v})=\nu(v^{*})],\qquad
+\mathrm{Relaxed}(a,v^{*})=\mathbf{1}[\nu(r(a))=\nu(v^{*})].
 \end{align}
-The schema requires exactly the two keys, a numeric string with existing line IDs, or the allowed abstention. An abstention is valid but is not an exact match. Evidence is a presence check, not proof of the correct row and column. Relaxed ignores the line list but still needs a readable \texttt{value} field. We report counts and paired differences between conditions, with 95\% confidence intervals from a paper-clustered percentile bootstrap (12,000 resamples, seed 29). Post-hoc contrasts are descriptive and unadjusted for multiple comparisons.
+Strict is the share of answers that can go into the matrix unchanged. For the Claude Bare condition, which has no output specification, we also record whether the reference number appears anywhere in the response. Paired differences between conditions get 95\% confidence intervals from a paper-clustered percentile bootstrap (12,000 resamples, seed 29). Contrasts are descriptive and unadjusted for multiple comparisons.
 
 \subsection{Baselines}
-\textbf{Bare} is the no-skill baseline: the same model, page and response specification, with no added instruction. \textbf{Skill v1} is the baseline for the revision. Two controls were added after the original run. \textbf{Format only} adds a 44-token instruction to Bare that asks for raw JSON and line IDs and gives a fictional example; it tests whether a full skill is needed at all. \textbf{Workflow only} keeps Skill v2's extraction steps and removes its format step and example. All baselines are our own prompts and run through the same evaluator, checkpoint, decoding settings and frozen inputs. We did not rerun trained extraction systems such as AxCell, so we make no claim relative to them.
+\textbf{Bare} is the no-skill baseline. \textbf{Format only} is the minimal skill and tests whether a workflow is needed at all. \textbf{Start} is the baseline for the iteration rounds. All are our own prompts and run through the same evaluator, decoding settings and frozen inputs.
 
 \subsection{Implementation Details}
-The checkpoint is \texttt{mlx-community/Qwen2.5-3B-Instruct-4bit}, revision \texttt{4f83f8f1} \cite{qwen}. Greedy decoding uses temperature 0, one call per query, a 120-new-token cap and batch size 6; there are no retries, tools or output repairs. The environment specifies Python 3.13, MLX 0.32.5, MLX-LM 0.32.2 and PyMuPDF 1.27.2.2 on Apple Silicon. The original logs do not record the chip model, RAM or macOS version.
+Local models are \texttt{mlx-community/Qwen2.5-3B-Instruct-4bit} (revision \texttt{4f83f8f1}) and \texttt{Qwen2.5-7B-Instruct-4bit} (revision \texttt{c26a38f6}) \cite{qwen}, run with MLX 0.32.5 and MLX-LM 0.32.2 on an Apple M5 with 16\,GB memory. Decoding is greedy, one call per query, batch size 6, with a 120-token cap (600 in reasoning mode); there are no retries or output repairs. The Claude condition uses Claude Code 2.1.352 with the \texttt{haiku} and \texttt{sonnet} aliases at medium effort, one run per task. Each task gets a fresh folder holding the page; Format only and the final skill are installed as a skill folder in that workspace, and Bare installs none and states no output format.
 
 \section{Results and Analysis}
-\subsection{Main Quantitative Results}
-The top of Table~\ref{tab:main} reports the original three-condition comparison. Skill v2 improves valid output by 70 percentage points over Bare. Its strict exact gain is 16.7 points (95\% confidence interval [3.3, 33.3]), but relaxed numeric accuracy is unchanged at 5/30. Figure~\ref{fig:results} makes this distinction visible. The strict Skill v2--Skill v1 difference is 6.7 points, with an interval spanning zero [$-6.3$, 20.7]. Strict precision among valid non-null outputs is 3/6 for Skill v1 and 5/21 for Skill v2; it is undefined for Bare because Bare has none.
-
+\subsection{Main Quantitative Results: Skill Iteration}
 \begin{table}[ht]
 \centering
-\caption{Held-out results: counts out of 30. Answered means valid and non-null. Added tokens are per query relative to Bare. Format only and Workflow only are post-hoc controls (Section~\ref{sec:ablation}).}
-\label{tab:main}
 \small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{@{}lp{0.37\linewidth}cccc@{}}
 \toprule
-Condition & Valid & Answered & Strict exact & Evidence exact & Relaxed numeric & Added tokens\\
+ & & \multicolumn{2}{c}{Qwen2.5-3B} & \multicolumn{2}{c}{Qwen2.5-7B}\\
+Version & Change (targeted error) & train & test & train & test\\
 \midrule
-Bare & 0 & 0 & 0 & 0 & 5 & 0\\
-Skill v1 & 7 & 6 & 3 & 1 & 4 & 198\\
-Skill v2 & 21 & 21 & 5 & 3 & 5 & 312\\
+Bare & no instruction & 0 (0) & 0 (2) & 1 (14) & 1 (14)\\
+Format only & raw JSON, line IDs, example & 4 (22) & 3 (22) & 5 (30) & 4 (22)\\
+Start & + find table, row, score & 3 (24) & 1 (21) & \textbf{8} (26) & 3 (17)\\
 \midrule
-Format only & 22 & 22 & 4 & 2 & 4 & 44\\
-Workflow only & 2 & 1 & 0 & 0 & 4 & 204\\
+Round 1 & drop $\pm$ std.\ and marks ($\pm$ copied into value) & 4 (23) & 2 (19) & 7 (25) & 3 (16)\\
+Round 2 & check row and column before answering (adjacent cell read) & 5 (24) & 3 (22) & 6 (23) & 4 (20)\\
+Round 3 & worked example of a grouped header (same) & 4 (25) & 1 (22) & 6 (29) & 4 (22)\\
+Round 4 & match Dev/Test and subset qualifiers (wrong split) & 4 (24) & 1 (20) & 7 (21) & 3 (18)\\
+Round 5 & one or two quoted line IDs, no ranges (malformed lines) & 4 (25) & 3 (22) & 7 (27) & 3 (20)\\
 \bottomrule
 \end{tabular}
+\vspace{4pt}
+\caption{Strictly correct answers (valid JSON in parentheses) for every skill version. Train = iteration set, 30 queries (22 answerable); test = 22 queries. Each round is Start plus one change. Round 5 is the final skill.}
+\label{tab:iter}
 \end{table}
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\linewidth]{fig_results.pdf}
-\caption{Output validity improves substantially; relaxed numeric matches do not improve from Bare to Skill v2. Each count uses the same 30 queries.}
-\label{fig:results}
+\includegraphics[width=0.8\linewidth]{fig_iteration.pdf}
+\caption{Strict accuracy across skill versions. The format instruction gives the only clear step; the five revisions stay flat for both models and both splits, far below the Claude models given the final skill.}
+\label{fig:iter}
 \end{figure}
 
-\subsection{Ablation and Sensitivity}
-\label{sec:ablation}
-\textbf{Workflow versus output format.} The bottom of Table~\ref{tab:main} shows two post-hoc controls on the same inputs. The 44-token Format only instruction produces 22 valid outputs and 4 exact matches, close to the 21 and 5 of the 312-token Skill v2. Workflow only produces 2 valid outputs and no strict exact match. Skill v2 minus Format only is +3.3 points with a 95\% interval of [$-7.4$, 14.8]. The short instruction therefore reproduces most of the format gain, and an accuracy advantage for the full workflow is not demonstrated. This is a content ablation, not a perfectly balanced factorial, because Skill v2's format section also includes a worked example. Sensitivity to decoding hyperparameters was not tested.
+Table~\ref{tab:iter} and Figure~\ref{fig:iter} give the iteration results. \textbf{Format is solved by one sentence.} Format only raises valid JSON from 14/30 to 30/30 for 7B and from 0/30 to 22/30 for 3B, and strict accuracy by +13.6 points on the test set for both models (95\% CI [+4.2, +22.7]). \textbf{Revisions do not raise accuracy.} Against Start, no 7B round improves strict accuracy on the iteration set; all five differences are between $-6.7$ and $-3.3$ points, with intervals spanning zero. Relaxed accuracy, which ignores formatting, stays at 6--8/30. Each round did remove the error it targeted, but the freed answers moved to a neighbouring wrong cell instead of the right one. Round~3 is an example: valid output rose to 29/30, but the model copied the example's number into several answers. Round~5 removed every malformed line list and did not reduce strict accuracy relative to the other rounds, so we kept it as the final skill. On the test set the final skill scores 3/22 for both models, the same as or below Format only (7B: $-4.5$ points, CI [$-27.3$, +16.7]).
 
-\textbf{Sensitivity to papers and page selection.} Table~\ref{tab:controls} separates two additional tests. On the extension's 22 queries, Format only and Skill v2 both recover the same three answers, while Format only has 22 valid outputs versus Skill v2's 17. This supports the original interpretation on six new papers; it does not establish equivalence for larger populations.
-
-In the oracle test, page selection is allowed to inspect the reference. This repairs the eight excerpts that lacked the value and leaves the other 22 unchanged. Strict exact rises to 8/30 for both Format only and Skill v2, and the relaxed count is also 8/30 for both and for Bare. The oracle is a diagnostic, not a deployable method: page selection explains some failures, but most errors remain even when the number is present.
-
+\subsection{Ablation and Sensitivity: Room to Reason}
+\label{sec:reason}
 \begin{table}[ht]
 \centering
-\caption{Separate post-hoc tests. Extension: 22 queries/six new papers. Oracle: the original 30 queries with reference-aware page selection.}
-\label{tab:controls}
 \small
-\begin{tabular}{lrrrr}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
- & \multicolumn{2}{c}{Extension} & \multicolumn{2}{c}{Oracle retrieval}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Condition & Valid & Strict exact & Strict exact & Relaxed numeric\\
+Model & Bare & Format only & Final skill & Format + reasoning & Final + reasoning\\
 \midrule
-Bare & 2/22 & 0/22 & 0/30 & 8/30\\
-Format only & 22/22 & 3/22 & 8/30 & 8/30\\
-Skill v1 & 8/22 & 0/22 & 4/30 & 7/30\\
-Skill v2 & 17/22 & 3/22 & 8/30 & 8/30\\
+Qwen2.5-3B & 0 / 0 & 4 / 3 & 4 / 3 & 6 / 1 & 9 / 5\\
+Qwen2.5-7B & 1 / 1 & 5 / 4 & 7 / 3 & \textbf{12} / \textbf{8} & 9 / \textbf{8}\\
+Claude Haiku & 0 / 0 & 20 / 19 & 19 / 20 & -- & --\\
+Claude Sonnet & 0 / 0 & 22 / 20 & 20 / 20 & -- & --\\
 \bottomrule
 \end{tabular}
+\vspace{4pt}
+\caption{Strictly correct answers, iteration set / test set (out of 30 / 22; 22 / 22 answerable). The Claude models reason on their own inside Claude Code, so they have no separate reasoning condition. Valid-output shares on the test set are in Figure~\ref{fig:models}.}
+\label{tab:models}
 \end{table}
 
-Without any page, the model returns 14 non-null answers and no correct value on the original queries, so we see no sign of successful recall from training; this does not rule out training exposure.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_models.pdf}
+\caption{Test-set outcomes per model and condition. Light blue is a usable answer with the wrong number; gray is an answer that cannot be parsed. The skill turns gray into blue for every model; only reasoning and model strength turn light blue into dark blue.}
+\label{fig:models}
+\end{figure}
+
+Our first attempt only added the sentence ``think step by step, then output the JSON''. 7B ignored it and still output bare JSON of about 40 characters, because the instruction to output raw JSON only took precedence. What worked was two changes together: a 600-token budget and a response that already begins with ``Reasoning:''. 7B then wrote 200--450 characters of reasoning before its JSON. Table~\ref{tab:models} shows the effect. For 7B, Format only rises from 5 to 12/30 on the iteration set (+23.3 points, CI [+7.4, +40.7]; 7 answers fixed, none broken) and from 4 to 8/22 on the test set (+18.2, CI [+7.1, +35.7]); the final skill rises from 3 to 8/22 on the test set (+22.7, CI [+3.8, +55.6]). Valid output stays at 21--22/22. Reasoning thus gives a larger gain than five rounds of revision. For 3B the effect is unreliable: the final skill gains (4 to 9/30, 3 to 5/22, intervals touching zero) but Format only falls on the test set (3 to 1/22), and on the iteration set 7 of its answers ended in reasoning with no JSON at all. Reasoning room is not something a skill can grant: it depends on the decoding budget set by the harness, and only a strong enough model can use it.
+
+\subsection{Bonus Condition: Claude Haiku and Sonnet}
+\label{sec:claude}
+With the same skill files in Claude Code, Haiku and Sonnet return 19--22 strictly correct answers out of 22 answerable queries on both splits (Table~\ref{tab:models}). The skill was loaded on every matched task. Without it, they state the reference number somewhere in their prose on 21--22 of 22 answerable queries in both splits, yet none of those answers is valid JSON, so none can enter the matrix without hand-copying. Again the skill fixes format, and Format only and the final skill do about equally well. The run records show what the stronger models do differently: Sonnet makes 1.4--2.8 tool calls per task (searching the page, then reading it) and writes about 400 output tokens; Haiku makes about 2 calls and writes about 900--1,100 tokens. Qwen answers in about 20 tokens. We cannot see the content of their reasoning, and we found no evidence of repeated self-checking; the visible difference is that they search, read and reason at length before answering. Both models miss the same two test queries. This run uses an agent harness with tools, so it is not a like-for-like comparison with the single-call Qwen runs.
 
 \subsection{Qualitative / Case Study}
-\begin{table}[ht]
-\centering
-\caption{Representative translation-score cases from the original held-out outputs. BLEU is the Bilingual Evaluation Understudy metric.}
-\label{tab:cases}
-\small
-\begin{tabular}{@{}p{0.22\linewidth}p{0.2\linewidth}p{0.52\linewidth}@{}}
-\toprule
-Case / reference & Model behavior & Interpretation\\
-\midrule
-arXiv:2002.03184, p.6 / 43.2 BLEU & Bare: invalid; Skill v2: 43.2 & Bare states the right number in an invalid response. Skill v2 preserves it in valid form with a cited line containing the value.\\
-\addlinespace
-arXiv:2008.07772, p.3 / 43.8 BLEU & Skill v2: 2.5 & A valid answer can be wrong; the cited lines do not contain the prediction. Format checking alone misses this error.\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The cases in Table~\ref{tab:cases} illustrate both output repair and incorrect extraction. Of Skill v2's 25 non-exact outcomes, nine are invalid and 16 contain incorrect scores. Fourteen of those incorrect scores lack the predicted number in their cited lines; two cite a line containing it.
-
-\subsection{Three-Member Group Human Review}
-The three authors jointly reviewed 60 responses item by item: 20 sampled queries under three conditions. On the rating sheets, condition labels were replaced by opaque item IDs. Final group scores follow the rubric: 2 for success or justified refusal, 1 for partial success, and 0 for failure; empty or truncated responses receive 0. Readability and unsupported evidence are separate binary judgments.
-
-\begin{table}[ht]
-\centering
-\caption{Supplementary final group-reviewed results; 20 responses per condition. Success on answerable queries uses 15 per condition. These are not the automatic 30-query counts.}
-\label{tab:human}
-\small
-\begin{tabular}{lrrrrr}
-\toprule
-Condition & Scores 0/1/2 & Full success & Answerable & Readable & Unsupported\\
-\midrule
-Bare & 9 / 4 / 7 & 7/20 & 6/15 & 6/20 & 16/20\\
-Skill v1 & 9 / 4 / 7 & 7/20 & 6/15 & 9/20 & 17/20\\
-Skill v2 & 12 / 4 / 4 & 4/20 & 4/15 & 17/20 & 18/20\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-This is not a blinded or independent rating: the record is one final group table, so no agreement coefficient is reported, and preliminary AI-suggested scores preceded the review (see the Generative-AI Use Statement). Skill v2 is the most readable condition but does not have higher full success.
-
-\subsection{Bonus Condition: The Skill in a Second Agent}
-\label{sec:agent}
-To test the skill as a folder that the host loads only when a task matches, we ran the same 30 held-out queries in the Claude Code command-line agent with its Read, Grep, Glob and Bash tools. \emph{Bare} installs no skill; \emph{Skill v1} and \emph{Skill v2} install the corresponding folder unchanged. Each task is one fresh workspace holding the frozen page excerpt.
-
-\begin{table}[ht]
-\centering
-\caption{Second-agent condition on the 30 held-out queries (Claude Code, \texttt{sonnet} alias, unpinned). Strict columns use the main study's validator; the last column counts answerable queries (22) whose response states the reference value in any form.}
-\label{tab:agent}
-\small
-\begin{tabular}{lrrrr}
-\toprule
-Condition & Skill loaded & Strictly valid & Strict exact & States reference (answerable)\\
-\midrule
-Bare & --- & 0/30 & 0/30 & 22/22\\
-Skill v1 & 30/30 & 0/30 & 0/30 & 22/22\\
-Skill v2 & 30/30 & 10/30 & 8/30 & 20/22\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:agent} reproduces the main finding in a different agent and model. A frontier agent with tools reads the right number with or without the skill; what Skill v2 adds is an answer a program can accept. Skill v1 loads on every query and still yields no valid output, so loading alone changes nothing a program can use; Skill v2's output-contract step does the work. Appendix~\ref{sec:app} reports when the skill loads and what it costs.
+Reading the 7B Start outputs on the iteration set gave six error types. (1) \emph{Answer not on the page}: on 8 queries the selected page lacks the reference, and some answers invent a number. (2) \emph{Same wrong cell in every condition}: on about 7 queries every version reads the neighbouring column or row, which no instruction changed. (3) \emph{Header rules mislead}: on some queries a more detailed header rule moved a correct answer to another column of the same row, for example 43.2 to 29.6. (4) \emph{The workflow helps}: on two SNIPS queries all skill versions are right and Bare and Format only are wrong. (5) \emph{The workflow hurts}: on one query Bare and Format only give the correct 86.44 and every skill version gives 91.73. (6) \emph{Copied deviations}: answers such as ``90.32 $\pm$ 0.26'' have the right number but invalid JSON. Rounds 1 and 5 target type 6 and the line-list problem; Rounds 2--4 target types 2 and 3. Type 1 is a page-selection error that a skill cannot fix.
 
 \subsection{Efficiency}
-Bare/Skill v1/Skill v2 consume 53,346/59,286/62,706 input tokens and 1,789/1,354/819 output tokens over the 30 queries, and take 7.88/10.80/8.23 seconds per query. The times are batched-run throughput, not single-request latency. Memory and FLOPs were not measured.
+On the test set the final skill costs 7B about 27 output tokens and 5.6\,s per query, and 3B about 22 tokens and 2.7\,s. Reasoning mode raises this to 112 tokens and 12.3\,s for 7B, and 100 tokens and 3.7\,s for 3B. A Claude Code task takes 10--13\,s.
 
 \section{Failures and Limitations}
-\textbf{Measurement.} Strict exact mixes number extraction with schema compliance; the relaxed score and the group review help separate them but are not interchangeable. Evidence presence cannot confirm the correct row and column. \textbf{Generalization.} The main study covers one checkpoint, one decoding configuration and one candidate page per query, and the reference occurs in only 22/30 excerpts. With 30 queries, small accuracy differences cannot be detected reliably. \textbf{Agent deployment.} The second-agent condition uses an unpinned model alias and one run per query, and its Bare condition has no output contract, so its columns are not comparable with Table~\ref{tab:main}.
+\textbf{Small samples.} With 30 and 22 queries, single greedy runs and one candidate page per query, only large differences are detectable; intervals for most iteration contrasts are wide. \textbf{Reused data.} The iteration set was read many times while writing revisions, and both splits were used in pilot runs before this study; no revision was written from test-set outputs, but the test set is not untouched. \textbf{Page selection.} The reference is absent from 8 of the 30 iteration-set pages, capping accuracy there at 22/30. \textbf{Reasoning mode.} It was added after seeing the Claude results, uses a prefilled ``Reasoning:'' and is one configuration of budget and wording. \textbf{Claude condition.} Unpinned model aliases, a tool-using agent harness and an unstated Bare output format make it a qualitative comparison, not a controlled one.
 
 \section{Conclusion}
-A reusable extraction skill makes a small model's answers easier to parse in this matched-budget study. It does not improve Bare-to-Skill v2 relaxed numeric accuracy, and a short output-format reminder reproduces most of the observed compliance gain. The same holds when a second agent loads the skill on demand. The study is limited to 30 queries and one small model. Next steps are a comparison across pinned models of different sizes, better page selection, and a skill that runs its answer checker.
+For filling a literature matrix, a skill does one job well: a single format instruction turns most answers into usable JSON, for every model we tried. Five rounds of targeted revisions did not raise accuracy for Qwen2.5-3B or 7B. Accuracy came from elsewhere: Claude Haiku and Sonnet, which search and reason before answering, reach about 90\% with the same skill, and giving 7B room to reason doubled its test accuracy, more than any revision did. A small model has to be given the budget and pushed to reason, not just told to, and the smallest model could not use it reliably. Next steps are better page selection, a larger query set, and a harness that pairs a short format skill with a reasoning budget.
 
 \section*{Ethics and Broader Impact}
-The documents are public research papers and the reference labels are public human annotations. We do not redistribute source PDFs; paper terms apply and the pinned annotation repository states no explicit dataset license. Unknown model training exposure and the small, selected corpus limit claims about unseen documents or research domains. Incorrect extracted values can misrepresent papers and distort comparisons, so automated results should carry inspectable evidence and undergo human verification. We report existing runs rather than adding unnecessary inference; energy use was not measured.
+The documents are public research papers and the reference labels are public human annotations. We do not redistribute source PDFs; paper terms apply and the pinned annotation repository states no explicit dataset license. Incorrect extracted values can misrepresent papers and distort comparisons, so automated results should carry the cited line IDs and be spot-checked by a person. The Claude runs used a consumer subscription; energy use was not measured.
 
 \section*{Reproducibility Checklist}
-All paths below are relative to the repository root. See the repository \texttt{README.md} for complete commands.
+All paths are relative to the repository root; see \texttt{README.md} for full commands.
 \begin{itemize}\raggedright
-\item \textbf{Data access and license:} MetaLead annotations, \url{https://github.com/RoelTim/metalead}, commit \texttt{bfe4720e}; no explicit dataset license is stated. Source PDFs are not redistributed; \texttt{experiment/restore\_frozen.py} downloads them again and checks their digests.
-\item \textbf{Preprocessing scripts and configs:} \texttt{experiment/build\_corpus.py}, \texttt{build\_extension.py} and \texttt{build\_oracle.py}; splits and hashes are in \texttt{source\_manifest.json}, \texttt{locked\_conditions.json}, \texttt{extension\_lock.json} and \texttt{oracle\_lock.json}.
-\item \textbf{Evaluation scripts and seeds:} \texttt{experiment/evaluate.py} runs the conditions with greedy decoding (no sampling seed); \texttt{analysis.py} replays the main, ablation, extension and oracle tables without model inference. Bootstrap: 12,000 resamples, seed 29. There is no training.
-\item \textbf{Environment:} Apple Silicon, no CUDA; Python 3.13; \texttt{experiment/requirements.txt} pins MLX 0.32.5, MLX-LM 0.32.2 and PyMuPDF 1.27.2.2. Original chip, RAM and OS details are unavailable.
-\item \textbf{Checkpoints and logs:} no new checkpoint is released; \texttt{evaluate.py} pins the public checkpoint revision, and \texttt{experiment/results/} stores every model response.
-\item \textbf{Human results:} \texttt{experiment/blind\_rating/group\_review/} stores final scores, reasons and \texttt{summarize.py}; no individual human sheets or agreement coefficient are reconstructed.
-\item \textbf{Second agent:} \texttt{experiment/agent\_loading/} stores per-task agent outputs, the driver and the scorer.
+\item \textbf{Data access and license:} MetaLead, \url{https://github.com/RoelTim/metalead}, commit \texttt{bfe4720e}; no explicit dataset license. PDFs are not redistributed; \texttt{experiment/restore\_frozen.py} downloads them again and checks their digests.
+\item \textbf{Preprocessing scripts and configs:} \texttt{experiment/build\_corpus.py} and \texttt{build\_extension.py}; splits and hashes in \texttt{source\_manifest.json}, \texttt{locked\_conditions.json} and \texttt{extension\_lock.json}.
+\item \textbf{Skill versions:} \texttt{experiment/modular/} (Start and Rounds 1--5); the Claude skill folders are in \texttt{experiment/skill/}.
+\item \textbf{Evaluation scripts and seeds:} \texttt{experiment/evaluate.py} (greedy, no sampling seed; \texttt{--reason} for reasoning mode); \texttt{make\_report\_tables.py} rebuilds both tables and figures from stored outputs. Bootstrap: 12,000 resamples, seed 29. There is no training.
+\item \textbf{Environment:} Apple M5, 16\,GB, no CUDA; MLX 0.32.5, MLX-LM 0.32.2; checkpoint revisions pinned in \texttt{evaluate.py}.
+\item \textbf{Logs:} \texttt{experiment/results/} stores every model response, run log and per-round comparison; \texttt{experiment/agent\_loading/results/} stores every Claude run.
 \item \textbf{Code:} \url{https://github.com/Doffy123-Maker/paper2matrix-skill}.
 \end{itemize}
 
@@ -239,7 +188,7 @@ All paths below are relative to the repository root. See the repository \texttt{
 We thank the MetaLead annotators, the maintainers of the research tools used in this project, and the CSC5051 course staff at The Chinese University of Hong Kong, Shenzhen.
 
 \section*{Generative-AI Use Statement}
-The authors selected the research question, task, comparison conditions, evaluation rules and interpretation. OpenAI Codex and Anthropic Claude Code assisted programming, experiment scaffolding, documentation and drafting; Qwen2.5 generated the responses being evaluated, and Claude Code also served as the second agent under test in Section~\ref{sec:agent}. MetaLead's public human annotations supply the reference values. Automated results use deterministic scoring scripts. Preliminary AI suggestions preceded the supplementary human review; all three group members subsequently performed the item-by-item review and established the final judgments. Only the final human-reviewed table is included here. The authors are responsible for the experiments, reported findings and final text.
+The authors selected the research question, task, comparison conditions, evaluation rules and interpretation. OpenAI Codex and Anthropic Claude Code assisted programming, experiment scaffolding, documentation and drafting. Qwen2.5-3B and 7B generated the responses being evaluated, and Claude Haiku and Sonnet were evaluated as agents in Section~\ref{sec:claude}. MetaLead's public human annotations supply the reference values, and all results are scored by deterministic scripts. The authors are responsible for the experiments, reported findings and final text.
 
 \section*{Contribution}
 \begin{table}[H]
@@ -249,17 +198,16 @@ The authors selected the research question, task, comparison conditions, evaluat
 \toprule
 Member & Details\\
 \midrule
-Zhou Li (225040345) & Final experimental design and matched-budget protocol; corpus construction; skill instructions; evaluator, scoring and analysis code; Bare and Skill v2 held-out runs.\\
-Zheng Rumin (225040354) & Research question, related-work survey and Track A9 proposal; Skill v1 held-out run; development-failure analysis; report, figures, poster and presentation.\\
-Lin Zihao (225040356) & Repository architecture and proposal-stage harness; test suite and reproducibility materials; frozen-input reconstruction; post-hoc experiment programme and second-agent condition; human-review rating-sheet protocol.\\
-All three members & Group human review, item by item, of the 60 supplementary responses; final group judgments.\\
+Zhou Li (225040345) & Experimental design and matched-budget protocol; corpus construction; skill instructions; evaluator, scoring and analysis code.\\
+Zheng Rumin (225040354) & Research question, related-work survey and Track A9 proposal; error analysis; report, figures, poster and presentation.\\
+Lin Zihao (225040356) & Repository architecture and harness; test suite and reproducibility materials; frozen-input reconstruction; model-comparison experiments and Claude Code condition.\\
 \bottomrule
 \end{tabular}
 \vspace{4pt}
-\caption{Task-level contributions and shared evaluation work. We retain the project's role-based account rather than assign retrospective percentages: the roles cover different work products and the final evaluation is shared.}
+\caption{Task-level contributions. We give a role-based account rather than retrospective percentages, since the roles cover different work products.}
 \end{table}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \bibitem{tdms} Yufang Hou, Charles Jochim, Martin Gleize, Francesca Bonin, and Debasis Ganguly. Identification of Tasks, Datasets, Evaluation Metrics, and Numeric Scores for Scientific Leaderboards Construction. ACL, 2019. \url{https://aclanthology.org/P19-1513/}.
 \bibitem{axcell} Marcin Kardas et al. AxCell: Automatic Extraction of Results from Machine Learning Papers. EMNLP, 2020. \url{https://aclanthology.org/2020.emnlp-main.692/}.
 \bibitem{scilead} Furkan \c{S}ahinu\c{c} et al. Efficient Performance Tracking: Leveraging Large Language Models for Automated Construction of Scientific Leaderboards. EMNLP, 2024. \url{https://aclanthology.org/2024.emnlp-main.453/}.
@@ -267,9 +215,11 @@ All three members & Group human review, item by item, of the 60 supplementary re
 \bibitem{skillsbench} Xiangyi Li et al. SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks. arXiv:2602.12670v4, 2026. \url{https://arxiv.org/abs/2602.12670}.
 \bibitem{formatspread} Melanie Sclar, Yejin Choi, Yulia Tsvetkov, and Alane Suhr. Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design. ICLR, 2024. \url{https://arxiv.org/abs/2310.11324}.
 \bibitem{speakfreely} Zhi Rui Tam et al. Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models. EMNLP Industry Track, 2024. \url{https://aclanthology.org/2024.emnlp-industry.91/}.
+\bibitem{cot} Jason Wei et al. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. NeurIPS, 2022. \url{https://arxiv.org/abs/2201.11903}.
 \bibitem{ifeval} Jeffrey Zhou et al. Instruction-Following Evaluation for Large Language Models. arXiv:2311.07911, 2023. \url{https://arxiv.org/abs/2311.07911}.
 \bibitem{qwen} Qwen Team. Qwen2.5: A Party of Foundation Models, 2024. \url{https://qwenlm.github.io/blog/qwen2.5/}.
 \end{thebibliography}
+
 \clearpage
 \appendix
 \section{Additional Details}
@@ -284,11 +234,19 @@ All three members & Group human review, item by item, of the 60 supplementary re
 1.\> \textbf{if} $q$ names a table whose caption is found in $P$ \textbf{then} $p\leftarrow$ the page with that caption\\
 2.\> \textbf{else} $p\leftarrow\arg\max_{p'\in P}s(p')$ \quad (Eq.~\ref{eq:page})\\
 3.\> $p\leftarrow$ \textsc{NumberLines}(\textsc{Truncate}($p$, 7{,}500 characters))\\
-4.\> $a\leftarrow$ \textsc{Generate}(base contract $+\,I_c$, $q$, $p$; temperature 0, at most 120 new tokens) \quad (one call, no retry)\\
-5.\> \textbf{return} $\bigl(\mathrm{Valid}(a),\ \mathrm{Strict}(a,v^{*}),\ \mathrm{Evidence}(a,v^{*}),\ \mathrm{Relaxed}(a,v^{*})\bigr)$ \quad (Section~\ref{sec:protocol})
+4.\> $a\leftarrow$ \textsc{Generate}(base specification $+\,I_c$, $q$, $p$; greedy, at most 120 new tokens, or 600 in reasoning mode)\\
+5.\> \textbf{if} reasoning mode \textbf{then} $a\leftarrow$ last JSON object in $a$\\
+6.\> \textbf{return} $\bigl(\mathrm{Valid}(a),\ \mathrm{Strict}(a,v^{*}),\ \mathrm{Relaxed}(a,v^{*})\bigr)$ \quad (Section~\ref{sec:protocol})
 \end{tabbing}
 \end{algorithm}
 
-\textbf{Skill loading in the second agent.} In a separate run of 20 tasks, the skill loaded on 10/10 matched tasks and 0/10 controls, five of them near-miss tasks on the same file. Measured with the study tokenizer, the skill's cost at load is 48 always-present tokens for its name and description plus 307 when a task matches, against the 312 the main harness adds to every query. The bundled answer checker was never executed (0/110 tasks), because \texttt{SKILL.md} never instructs the agent to run it. Mean time per task was 9.1/10.8/9.4\,s for Bare/Skill v1/Skill v2.
+\textbf{Skill text.} \emph{Format only}: ``Output raw JSON only, with no Markdown fences, no copied line text and no commentary. Put only line identifiers in the evidence array. Example: \texttt{\{"value":"83.0","lines":["L042"]\}}.'' \emph{Start} adds: (1) find the table or passage for the requested task, dataset and metric; (2) find the row of the authors' proposed method; (3) copy that score and cite its line. Each round then adds one sentence:
+\begin{itemize}\raggedright
+\item \textbf{Round 1:} ``Copy only the score itself: leave out a following $\pm$ standard deviation, a value in brackets after it, and marks such as * or $\dagger$.''
+\item \textbf{Round 2:} ``Before answering, check the number: it must be on the proposed method's row and in the column for the requested dataset and metric. If the table has several dataset groups, find the requested group first, then the metric column inside it.''
+\item \textbf{Round 3:} a fictional worked example: header ``Model | A: Acc F1 | B: Acc F1'', row ``L012 Ours | 80.1 75.2 | 82.3 77.9'', answer 77.9 with line L012 for dataset B, F1.
+\item \textbf{Round 4:} ``Match every qualifier in the dataset name, such as Dev or Test, or a subset such as OOV: a test-set column does not answer a query about the dev set.''
+\item \textbf{Round 5 (final):} ``In \texttt{lines}, give one or two line IDs, each copied exactly as printed and in quotes, such as "L042": the line with the number, plus its header line only if needed. Never list a range of lines.''
+\end{itemize}
 
 \end{document}

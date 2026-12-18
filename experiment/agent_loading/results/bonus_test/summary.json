@@ -1,0 +1,41 @@
+{
+  "host": "Claude Code CLI",
+  "model": "sonnet",
+  "effort": "medium",
+  "conditions": [
+    "bare",
+    "format_only",
+    "final"
+  ],
+  "n": 66,
+  "total_cost_usd": 5.0594,
+  "by_condition_and_kind": {
+    "bare": {
+      "matched": {
+        "n": 22,
+        "loaded": 0,
+        "ran_checker": 0,
+        "mean_seconds": 9.79781443958795,
+        "cost_usd": 1.5028
+      }
+    },
+    "format_only": {
+      "matched": {
+        "n": 22,
+        "loaded": 22,
+        "ran_checker": 0,
+        "mean_seconds": 10.930404342635567,
+        "cost_usd": 1.7419
+      }
+    },
+    "final": {
+      "matched": {
+        "n": 22,
+        "loaded": 22,
+        "ran_checker": 0,
+        "mean_seconds": 10.715287600317176,
+        "cost_usd": 1.8147
+      }
+    }
+  }
+}

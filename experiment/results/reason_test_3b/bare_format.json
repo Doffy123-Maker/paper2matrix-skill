@@ -1,0 +1,588 @@
+{
+  "summary": {
+    "n": 22,
+    "valid": 19,
+    "answered": 19,
+    "exact": 1,
+    "accuracy": 0.045454545454545456,
+    "precision": 0.05263157894736842,
+    "f1": 0.04878048780487805,
+    "evidence_backed_answers": 6,
+    "evidence_backed_exact": 0,
+    "gold_literal_in_excerpt": 22,
+    "seconds": 83.39063508305117,
+    "input_tokens": 42212,
+    "output_tokens": 2394,
+    "skill_delta_tokens": 2310,
+    "skill_sha256": "7ee1bc0065465940616dabded928833d8d39ef8327acbcbc0998f313dad3e3a6"
+  },
+  "records": [
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROGUE-L"
+      },
+      "valid": true,
+      "prediction": "35.75",
+      "gold": "40.51",
+      "correct": false,
+      "line_ids": [
+        "L010"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"35.75\",\"lines\":[\"L010\"]}",
+      "reasoning_text": "Reasoning: The task is to identify the value reported by the authors' proposed method in Table 3. The table compares various models on the CNN/DailyMail dataset using ROUGE-L metric. The value of interest is the ROUGE-L score for the authors' method.\n\nAnswer: {\"value\":\"35.75\",\"lines\":[\"L010\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1851,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 7,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Question Answering",
+        "Train-Dataset": "SQuAD 2.0 Dev",
+        "Test-Dataset": "SQuAD 2.0 Dev",
+        "Metric": "Exact Match (EM)"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "80.5",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "",
+      "reasoning_text": "Reasoning: The authors' proposed method is described in the context of generative question answering. The table showing the results of different models is labeled as Table 6. We need to find the value in Table 6 that corresponds to the proposed method, Seq2Seq [35].\n\nEvaluating the table:\nL028 CoQA is a conversational question answering dataset. Compared with SQuAD, CoQA has several\nL029 unique characteristics. First, the examples in CoQA are conversational, so we need to answer the\nL030 input question based on conversation histories. Second, the answers in CoQA can be free-form texts,\nL031 including a large portion is of yes/no answers.\nL032 We adapt UNILM to generative question answering as a sequence-to-sequence model. The ﬁrst\nL033 segment (i.e., the input sequence) is the concatenation of conversational histories, the input question\nL034 and the passage. The second segment (i.e., the output sequence) is the answer. We ﬁne-tune the\nL035 pre-trained UNILM on the CoQA training set for 10 epochs. We set the batch size to 32, the mask\nL036 probability to 0.5, and the maximum length to 512. We also use label smoothing with rate of 0.1.\nL037 The other hyper-parameters are kept the same as pre-training. During decoding, we use beam search\nL038 with beam size of 3. The maximum length of input question and passage is 470. For passages that\nL039 are longer than the maximum length, we split the passage into several chunks with a sliding window\nL040 approach, and select a chunk with the highest word overlap over the question.\nL041 We compare our method with the generative question answering models Seq2Seq and PGNet as\nL042 described in [35]. The Seq2Seq baseline is a sequence-to-sequence model with an attention mech-\nL043 anism. The PGNet model augments Seq2Seq with a copy mechanism. As shown in Table 7, our\nL044 generative question answering model outperforms previous generative methods by a wide margin,\nL045 which signiﬁcantly closes the gap between generative method and extractive method.\n\nL046 3.3  Question Generation\nL047 We conduct experiments for the answer-aware question generation task [52]. Given an input passage\nL048 and an answer span, our goal is to generate a question that asks for the answer. The SQuAD 1.1\nL049 dataset [33] is used for evaluation.",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1634,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 9,
+      "table": "11",
+      "locator": "caption",
+      "query": {
+        "Task": "Linguistic Acceptability",
+        "Train-Dataset": "CoLA",
+        "Test-Dataset": "CoLA",
+        "Metric": "Matthew's Correlation Coefficient (MCC)"
+      },
+      "valid": true,
+      "prediction": "0.56",
+      "gold": "61.1",
+      "correct": false,
+      "line_ids": [
+        "L007"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"0.56\",\"lines\":[\"L007\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is evaluated on the GLUE benchmark. The table showing the results is labeled as Table 11. The MCC (Matthew's Correlation Coefficient) metric is used for evaluation. The value for the CoLA dataset is extracted from Table 11.\n\n{\"value\":\"0.56\",\"lines\":[\"L007\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1587,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 9,
+      "table": "11",
+      "locator": "caption",
+      "query": {
+        "Task": "Natural Language Inference (NLI)",
+        "Train-Dataset": "RTE",
+        "Test-Dataset": "RTE",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "87.4",
+      "gold": "70.9",
+      "correct": false,
+      "line_ids": [
+        "L007"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"87.4\",\"lines\":[\"L007\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is evaluated on the GLUE benchmark. The table showing the results is labeled as Table 11. The value for the RTE dataset (Training dataset: RTE, Evaluation dataset: RTE) is extracted from this table.\n\n{\"value\":\"87.4\",\"lines\":[\"L007\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1580,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 9,
+      "table": "11",
+      "locator": "caption",
+      "query": {
+        "Task": "Natural Language Inference (NLI)",
+        "Train-Dataset": "QNLI",
+        "Test-Dataset": "QNLI",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "92.7",
+      "gold": "92.7",
+      "correct": true,
+      "line_ids": [
+        "L007"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"92.7\",\"lines\":[\"L007\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is evaluated on the GLUE benchmark. The table showing the results is labeled as Table 11. The value for the QNLI (Training dataset: QNLI, Evaluation dataset: QNLI) column in Table 11 is 92.7.\n\n{\"value\":\"92.7\",\"lines\":[\"L007\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1584,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1906.05012",
+      "url": "https://arxiv.org/pdf/1906.05012.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROGUE-L"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "36.87",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"36.87\",\n  \"lines\": [\"L018 Interaction method     ROUGE-1  ROUGE-2  ROUGE-L       DCN Attention            31.53       13.77        27.96\"]\n}",
+      "reasoning_text": "Reasoning: The authors' proposed method is reported in Table 2, under the Interaction Approaches section. The requested dataset and metric are ROUGE-L. The value is 36.87.\n\nJSON:\n{\n  \"value\": \"36.87\",\n  \"lines\": [\"L018 Interaction method     ROUGE-1  ROUGE-2  ROUGE-L       DCN Attention            31.53       13.77        27.96\"]\n}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1433,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1906.05012",
+      "url": "https://arxiv.org/pdf/1906.05012.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROGUE-1"
+      },
+      "valid": true,
+      "prediction": "31.53",
+      "gold": "39.11",
+      "correct": false,
+      "line_ids": [
+        "L022"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"31.53\",\"lines\":[\"L022\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is reported in Table 2. The requested dataset and metric are ROUGE-1. The value is 31.53.\n\n{\"value\":\"31.53\",\"lines\":[\"L022\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1434,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1906.05012",
+      "url": "https://arxiv.org/pdf/1906.05012.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROGUE-2"
+      },
+      "valid": true,
+      "prediction": "13.77",
+      "gold": "19.78",
+      "correct": false,
+      "line_ids": [
+        "L013"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"13.77\",\"lines\":[\"L013\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is reported in Table 2. The requested dataset and metric are ROUGE-2. The value is 13.77.\n\n{\"value\":\"13.77\",\"lines\":[\"L013\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1434,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "XSum",
+        "Test-Dataset": "XSum",
+        "Metric": "ROUGE-2"
+      },
+      "valid": true,
+      "prediction": "44.16",
+      "gold": "22.27",
+      "correct": false,
+      "line_ids": [
+        "L018"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"44.16\",\"lines\":[\"L018\"]}",
+      "reasoning_text": "Reasoning: Identify the table and the method used.\nAnswer: L018\n\nFinal Answer:\n{\"value\":\"44.16\",\"lines\":[\"L018\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2151,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 5,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Question Answering",
+        "Train-Dataset": "ELI5",
+        "Test-Dataset": "ELI5 Dev",
+        "Metric": "Perplexity"
+      },
+      "valid": true,
+      "prediction": "24.77",
+      "gold": "24.17",
+      "correct": false,
+      "line_ids": [
+        "L004"
+      ],
+      "grounded": true,
+      "generated_text": "{\n  \"value\": \"24.77\",\n  \"lines\": [\"L004\"]\n}",
+      "reasoning_text": "Reasoning: The authors' proposed method is reported in Table 1, which compares different pre-training objectives. The value reported for the Masked Language Model is 24.77.\n\nAnswer:\n```json\n{\n  \"value\": \"24.77\",\n  \"lines\": [\"L004\"]\n}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1890,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 7,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Question Answering",
+        "Train-Dataset": "ELI5",
+        "Test-Dataset": "ELI5",
+        "Metric": "ROUGE-1"
+      },
+      "valid": true,
+      "prediction": "37.96",
+      "gold": "30.6",
+      "correct": false,
+      "line_ids": [
+        "L055"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"37.96\",\n  \"lines\": [\"L055\"]\n}",
+      "reasoning_text": "Reasoning: The task is to identify the value reported by the authors' proposed method in Table 5. The table shows ROUGE-1 scores for various models on the ELI5 dataset. The value we are looking for is the highest ROUGE-1 score reported by the authors' method, BART.\n\nObservation: The table shows the ROUGE-1 scores for different models. The highest score is 37.96, which corresponds to the \"Tuned BART\" model.\n\nAnswer:\n```json\n{\n  \"value\": \"37.96\",\n  \"lines\": [\"L055\"]\n}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1824,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 5,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Question Answering",
+        "Train-Dataset": "SQuAD 1.1",
+        "Test-Dataset": "SQuAD 1.1 Dev",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "90.0",
+      "gold": "90.8",
+      "correct": false,
+      "line_ids": [
+        "L004"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"90.0\",\"lines\":[\"L004\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is reported in Table 1. The table compares various pre-training objectives and their performance on different datasets and metrics. The F1 score for the Masked Language Model is 90.0.\n\nAnswer:\n```json\n{\"value\":\"90.0\",\"lines\":[\"L004\"]}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1897,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROUGE-1"
+      },
+      "valid": true,
+      "prediction": "62.8",
+      "gold": "44.16",
+      "correct": false,
+      "line_ids": [
+        "L019"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"62.8\",\"lines\":[\"L019\"]}",
+      "reasoning_text": "Reasoning: We need to identify the value reported by the authors' proposed method in Table 3 for the CNN/DailyMail dataset.\n\n1. Locate the table in the text: The table is mentioned in the 18th line of the text.\n2. Identify the method: The method is described in the 17th line of the text.\n3. Locate the value: The value is in the 18th line of the text, in the 5th column (5th row) of the table.\n\nJSON Format:\n```json\n{\"value\":\"62.8\",\"lines\":[\"L019\"]}\n```\n\n{\"value\":\"62.8\",\"lines\":[\"L019\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2155,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1911.10390",
+      "url": "https://arxiv.org/pdf/1911.10390.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Newsroom",
+        "Test-Dataset": "Newsroom",
+        "Metric": "ROUGE-2"
+      },
+      "valid": true,
+      "prediction": "16.64",
+      "gold": "24.14",
+      "correct": false,
+      "line_ids": [
+        "L025"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"16.64\",\"lines\":[\"L025\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is evaluated in Table 3. The copy rate is calculated based on the percentage of summary n-grams appearing in the source text. The value of interest is the copy rate for the various summarization models.\n\nThe value reported for the method described as \"System                 R-1    R-2   R-L   BERT-S         tation that training the system to predict only seen summary tokens\" is 16.64.\n\nOutput:\n```json\n{\"value\":\"16.64\",\"lines\":[\"L025\"]}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2788,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1911.10390",
+      "url": "https://arxiv.org/pdf/1911.10390.pdf",
+      "page": 7,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Newsroom",
+        "Test-Dataset": "Newsroom",
+        "Metric": "ROGUE-2"
+      },
+      "valid": true,
+      "prediction": "43.21",
+      "gold": "21.81",
+      "correct": false,
+      "line_ids": [
+        "L004",
+        "L005"
+      ],
+      "grounded": true,
+      "generated_text": "{\n  \"value\": \"43.21\",\n  \"lines\": [\"L004\", \"L005\"]\n}",
+      "reasoning_text": "Reasoning: The authors' proposed method is reported in Table 5. The table shows the performance of different systems on the Newsroom test set. We need to identify the value reported by the authors' method.\n\nObservation: The authors' method is labeled as \"Ours (pure-ext)\" in the table. The value reported for this method in the ROUGE-2 column is 43.21.\n\nEvidences:\n- L004: The system \"Ours (pure-ext)\" is listed.\n- L005: The value 43.21 is shown for this system in the ROUGE-2 column.\n\nThus, the value reported by the authors' method is 43.21.\n\n```json\n{\n  \"value\": \"43.21\",\n  \"lines\": [\"L004\", \"L005\"]\n}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2207,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1911.10390",
+      "url": "https://arxiv.org/pdf/1911.10390.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROUGE-2"
+      },
+      "valid": true,
+      "prediction": "36.27",
+      "gold": "20.37",
+      "correct": false,
+      "line_ids": [
+        "L024"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"36.27\",\"lines\":[\"L024\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is described in Table 4, where the copy rate of various summarization models is reported. The metric used is ROUGE-2. The value for the method described in Table 3 is 36.27.\n\nOutput:\n```json\n{\"value\":\"36.27\",\"lines\":[\"L024\"]}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2790,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROUGE-1"
+      },
+      "valid": true,
+      "prediction": "41.11",
+      "gold": "44.2",
+      "correct": false,
+      "line_ids": [
+        "L015"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"41.11\",\"lines\":[\"L015\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is evaluated on the CNN/DailyMail dataset. The query asks for the value reported in Table 4 for the CNN/DailyMail dataset. The value is found in line L015.\n\nAnswer:\n```json\n{\"value\":\"41.11\",\"lines\":[\"L015\"]}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1941,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROUGE-1"
+      },
+      "valid": true,
+      "prediction": "52.26",
+      "gold": "39.55",
+      "correct": false,
+      "line_ids": [
+        "L042"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"52.26\",\"lines\":[\"L042\"]}",
+      "reasoning_text": "Reasoning: Identify the method and the relevant metric in the table.\n1. The method \"ProphetNet\" is mentioned in the table.\n2. The evaluation metric for this method is \"R-L\".\n3. The value for \"R-L\" in the table is 52.26.\n\nValue extraction: {\"value\":\"52.26\",\"lines\":[\"L042\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2136,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 6,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROUGE-L"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "40.72",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"52.26\",\n  \"lines\": [\"L042 ProphetNet                   23.91   26.60   52.26\"]\n}",
+      "reasoning_text": "Reasoning: The authors' proposed method is reported in Table 1. The value for the method \"ProphetNet\" under the metric \"ROUGE-L\" is 52.26.\n\nAnswer:\n```json\n{\n  \"value\": \"52.26\",\n  \"lines\": [\"L042 ProphetNet                   23.91   26.60   52.26\"]\n}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2137,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROUGE-2"
+      },
+      "valid": true,
+      "prediction": "41.11",
+      "gold": "21.17",
+      "correct": false,
+      "line_ids": [
+        "L008"
+      ],
+      "grounded": false,
+      "generated_text": "{\n  \"value\": \"41.11\",\n  \"lines\": [\"L008\"]\n}",
+      "reasoning_text": "Reasoning: The authors' proposed method is evaluated on the CNN/DailyMail and Gigaword test sets. The query asks for the value reported in Table 4, which is the performance on the CNN/DailyMail dataset.\n\nEvaluating the excerpt, the value for the CNN/DailyMail dataset in Table 4 is 41.11.\n\nAnswer:\n```json\n{\n  \"value\": \"41.11\",\n  \"lines\": [\"L008\"]\n}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1941,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROUGE-L"
+      },
+      "valid": true,
+      "prediction": "36.24",
+      "gold": "36.69",
+      "correct": false,
+      "line_ids": [
+        "L050"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"36.24\",\"lines\":[\"L050\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is described as \"ProphetNet\". We need to find the value reported by ProphetNet for the Gigaword dataset in the ROUGE-L metric.\n\nObservation: The table shows results for different datasets and methods. The last line of the table shows the results for ProphetNet on the Gigaword dataset.\n\nAnswer: {\"value\":\"36.24\",\"lines\":[\"L050\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1938,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "2203.16804",
+      "url": "https://arxiv.org/pdf/2203.16804.pdf",
+      "page": 7,
+      "table": "6",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "BERTScore"
+      },
+      "valid": true,
+      "prediction": "3.0",
+      "gold": "32.11",
+      "correct": false,
+      "line_ids": [
+        "L042"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"3.0\",\"lines\":[\"L042\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is reported in Table 6. The table shows the performance comparison of different evaluation metrics. The value reported for the BERTScore metric is 3.0.\n\nOutput:\n```json\n{\"value\":\"3.0\",\"lines\":[\"L042\"]}\n```",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1902,
+      "skill_delta_prompt_tokens": 105
+    }
+  ]
+}

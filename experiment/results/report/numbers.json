@@ -1,0 +1,360 @@
+{
+ "iteration": {
+  "3B train": {
+   "bare": {
+    "n": 30,
+    "valid": 0,
+    "strict": 0
+   },
+   "bare_format": {
+    "n": 30,
+    "valid": 22,
+    "strict": 4
+   },
+   "w1_format": {
+    "n": 30,
+    "valid": 24,
+    "strict": 3
+   },
+   "r1_format": {
+    "n": 30,
+    "valid": 23,
+    "strict": 4
+   },
+   "r2_format": {
+    "n": 30,
+    "valid": 24,
+    "strict": 5
+   },
+   "r3_format": {
+    "n": 30,
+    "valid": 25,
+    "strict": 4
+   },
+   "r4_format": {
+    "n": 30,
+    "valid": 24,
+    "strict": 4
+   },
+   "r5_format": {
+    "n": 30,
+    "valid": 25,
+    "strict": 4
+   }
+  },
+  "3B test": {
+   "bare": {
+    "n": 22,
+    "valid": 2,
+    "strict": 0
+   },
+   "bare_format": {
+    "n": 22,
+    "valid": 22,
+    "strict": 3
+   },
+   "w1_format": {
+    "n": 22,
+    "valid": 21,
+    "strict": 1
+   },
+   "r1_format": {
+    "n": 22,
+    "valid": 19,
+    "strict": 2
+   },
+   "r2_format": {
+    "n": 22,
+    "valid": 22,
+    "strict": 3
+   },
+   "r3_format": {
+    "n": 22,
+    "valid": 22,
+    "strict": 1
+   },
+   "r4_format": {
+    "n": 22,
+    "valid": 20,
+    "strict": 1
+   },
+   "r5_format": {
+    "n": 22,
+    "valid": 22,
+    "strict": 3
+   }
+  },
+  "7B train": {
+   "bare": {
+    "n": 30,
+    "valid": 14,
+    "strict": 1
+   },
+   "bare_format": {
+    "n": 30,
+    "valid": 30,
+    "strict": 5
+   },
+   "w1_format": {
+    "n": 30,
+    "valid": 26,
+    "strict": 8
+   },
+   "r1_format": {
+    "n": 30,
+    "valid": 25,
+    "strict": 7
+   },
+   "r2_format": {
+    "n": 30,
+    "valid": 23,
+    "strict": 6
+   },
+   "r3_format": {
+    "n": 30,
+    "valid": 29,
+    "strict": 6
+   },
+   "r4_format": {
+    "n": 30,
+    "valid": 21,
+    "strict": 7
+   },
+   "r5_format": {
+    "n": 30,
+    "valid": 27,
+    "strict": 7
+   }
+  },
+  "7B test": {
+   "bare": {
+    "n": 22,
+    "valid": 14,
+    "strict": 1
+   },
+   "bare_format": {
+    "n": 22,
+    "valid": 22,
+    "strict": 4
+   },
+   "w1_format": {
+    "n": 22,
+    "valid": 17,
+    "strict": 3
+   },
+   "r1_format": {
+    "n": 22,
+    "valid": 16,
+    "strict": 3
+   },
+   "r2_format": {
+    "n": 22,
+    "valid": 20,
+    "strict": 4
+   },
+   "r3_format": {
+    "n": 22,
+    "valid": 22,
+    "strict": 4
+   },
+   "r4_format": {
+    "n": 22,
+    "valid": 18,
+    "strict": 3
+   },
+   "r5_format": {
+    "n": 22,
+    "valid": 20,
+    "strict": 3
+   }
+  }
+ },
+ "models_test": {
+  "3B": {
+   "Bare": {
+    "n": 22,
+    "valid": 2,
+    "strict": 0
+   },
+   "Format only": {
+    "n": 22,
+    "valid": 22,
+    "strict": 3
+   },
+   "Final skill": {
+    "n": 22,
+    "valid": 22,
+    "strict": 3
+   },
+   "Format only + reasoning": {
+    "n": 22,
+    "valid": 19,
+    "strict": 1
+   },
+   "Final skill + reasoning": {
+    "n": 22,
+    "valid": 22,
+    "strict": 5
+   }
+  },
+  "7B": {
+   "Bare": {
+    "n": 22,
+    "valid": 14,
+    "strict": 1
+   },
+   "Format only": {
+    "n": 22,
+    "valid": 22,
+    "strict": 4
+   },
+   "Final skill": {
+    "n": 22,
+    "valid": 20,
+    "strict": 3
+   },
+   "Format only + reasoning": {
+    "n": 22,
+    "valid": 22,
+    "strict": 8
+   },
+   "Final skill + reasoning": {
+    "n": 22,
+    "valid": 21,
+    "strict": 8
+   }
+  },
+  "Haiku": {
+   "Bare": {
+    "n": 22,
+    "valid": 0,
+    "strict": 0
+   },
+   "Format only": {
+    "n": 22,
+    "valid": 22,
+    "strict": 19
+   },
+   "Final skill": {
+    "n": 22,
+    "valid": 22,
+    "strict": 20
+   },
+   "Format only + reasoning": null,
+   "Final skill + reasoning": null
+  },
+  "Sonnet": {
+   "Bare": {
+    "n": 22,
+    "valid": 0,
+    "strict": 0
+   },
+   "Format only": {
+    "n": 22,
+    "valid": 22,
+    "strict": 20
+   },
+   "Final skill": {
+    "n": 22,
+    "valid": 22,
+    "strict": 20
+   },
+   "Format only + reasoning": null,
+   "Final skill + reasoning": null
+  }
+ },
+ "models_train": {
+  "3B": {
+   "Bare": {
+    "n": 30,
+    "valid": 0,
+    "strict": 0
+   },
+   "Format only": {
+    "n": 30,
+    "valid": 22,
+    "strict": 4
+   },
+   "Final skill": {
+    "n": 30,
+    "valid": 25,
+    "strict": 4
+   },
+   "Format only + reasoning": {
+    "n": 30,
+    "valid": 20,
+    "strict": 6
+   },
+   "Final skill + reasoning": {
+    "n": 30,
+    "valid": 24,
+    "strict": 9
+   }
+  },
+  "7B": {
+   "Bare": {
+    "n": 30,
+    "valid": 14,
+    "strict": 1
+   },
+   "Format only": {
+    "n": 30,
+    "valid": 30,
+    "strict": 5
+   },
+   "Final skill": {
+    "n": 30,
+    "valid": 27,
+    "strict": 7
+   },
+   "Format only + reasoning": {
+    "n": 30,
+    "valid": 28,
+    "strict": 12
+   },
+   "Final skill + reasoning": {
+    "n": 30,
+    "valid": 26,
+    "strict": 9
+   }
+  },
+  "Haiku": {
+   "Bare": {
+    "n": 30,
+    "valid": 0,
+    "strict": 0
+   },
+   "Format only": {
+    "n": 30,
+    "valid": 28,
+    "strict": 20
+   },
+   "Final skill": {
+    "n": 30,
+    "valid": 24,
+    "strict": 19
+   },
+   "Format only + reasoning": null,
+   "Final skill + reasoning": null
+  },
+  "Sonnet": {
+   "Bare": {
+    "n": 30,
+    "valid": 0,
+    "strict": 0
+   },
+   "Format only": {
+    "n": 30,
+    "valid": 26,
+    "strict": 22
+   },
+   "Final skill": {
+    "n": 30,
+    "valid": 26,
+    "strict": 20
+   },
+   "Format only + reasoning": null,
+   "Final skill + reasoning": null
+  }
+ }
+}

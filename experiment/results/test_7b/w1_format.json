@@ -1,0 +1,558 @@
+{
+  "summary": {
+    "n": 22,
+    "valid": 17,
+    "answered": 15,
+    "exact": 3,
+    "accuracy": 0.13636363636363635,
+    "precision": 0.2,
+    "f1": 0.16216216216216217,
+    "evidence_backed_answers": 7,
+    "evidence_backed_exact": 2,
+    "gold_literal_in_excerpt": 22,
+    "seconds": 103.48515479097841,
+    "input_tokens": 43686,
+    "output_tokens": 705,
+    "skill_delta_tokens": 3850,
+    "skill_sha256": "d4f68e3a1ea8501ac9f149d206f32f90f9beca7c43242a2f4e5f902396ef3762"
+  },
+  "records": [
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROGUE-L"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "40.51",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\":\"35.75\",\"lines\":[\"L021\",\"L022\",\"L023\",\"L024\",\"L025\",\"L026\",\"L027\",\"L028\",\"L029\",\"L030\",\"L031\",\"L032\",\"L033\",\"L034\",\"L035\",\"L036\",\"L037\",\"L038\",\"L039\",\"L040\",\"L041\",\"L042",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1918,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 7,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Question Answering",
+        "Train-Dataset": "SQuAD 2.0 Dev",
+        "Test-Dataset": "SQuAD 2.0 Dev",
+        "Metric": "Exact Match (EM)"
+      },
+      "valid": true,
+      "prediction": "84.9",
+      "gold": "80.5",
+      "correct": false,
+      "line_ids": [
+        "L004"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"84.9\",\"lines\":[\"L004\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1701,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 9,
+      "table": "11",
+      "locator": "caption",
+      "query": {
+        "Task": "Linguistic Acceptability",
+        "Train-Dataset": "CoLA",
+        "Test-Dataset": "CoLA",
+        "Metric": "Matthew's Correlation Coefficient (MCC)"
+      },
+      "valid": true,
+      "prediction": "61.1",
+      "gold": "61.1",
+      "correct": true,
+      "line_ids": [
+        "L005"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"61.1\",\"lines\":[\"L005\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1654,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 9,
+      "table": "11",
+      "locator": "caption",
+      "query": {
+        "Task": "Natural Language Inference (NLI)",
+        "Train-Dataset": "RTE",
+        "Test-Dataset": "RTE",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": null,
+      "gold": "70.9",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\": null, \"lines\": []}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1647,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1905.03197",
+      "url": "https://arxiv.org/pdf/1905.03197.pdf",
+      "page": 9,
+      "table": "11",
+      "locator": "caption",
+      "query": {
+        "Task": "Natural Language Inference (NLI)",
+        "Train-Dataset": "QNLI",
+        "Test-Dataset": "QNLI",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "80.5",
+      "gold": "92.7",
+      "correct": false,
+      "line_ids": [
+        "L004"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"80.5\",\"lines\":[\"L004\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1651,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1906.05012",
+      "url": "https://arxiv.org/pdf/1906.05012.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROGUE-L"
+      },
+      "valid": true,
+      "prediction": "36.87",
+      "gold": "36.87",
+      "correct": true,
+      "line_ids": [
+        "L025"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"36.87\",\"lines\":[\"L025\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1500,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1906.05012",
+      "url": "https://arxiv.org/pdf/1906.05012.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROGUE-1"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "39.11",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\":\"40.49\", \"lines\":[28, 50]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1501,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1906.05012",
+      "url": "https://arxiv.org/pdf/1906.05012.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROGUE-2"
+      },
+      "valid": true,
+      "prediction": "38.92",
+      "gold": "19.78",
+      "correct": false,
+      "line_ids": [
+        "L028",
+        "L030"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"38.92\", \"lines\":[\"L028\", \"L030\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1501,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "XSum",
+        "Test-Dataset": "XSum",
+        "Metric": "ROUGE-2"
+      },
+      "valid": true,
+      "prediction": "44.16",
+      "gold": "22.27",
+      "correct": false,
+      "line_ids": [
+        "L026"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"44.16\",\"lines\":[\"L026\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2218,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 5,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Question Answering",
+        "Train-Dataset": "ELI5",
+        "Test-Dataset": "ELI5 Dev",
+        "Metric": "Perplexity"
+      },
+      "valid": true,
+      "prediction": "25.05",
+      "gold": "24.17",
+      "correct": false,
+      "line_ids": [
+        "L011"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"25.05\",\"lines\":[\"L011\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1957,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 7,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Question Answering",
+        "Train-Dataset": "ELI5",
+        "Test-Dataset": "ELI5",
+        "Metric": "ROUGE-1"
+      },
+      "valid": true,
+      "prediction": null,
+      "gold": "30.6",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\": null, \"lines\": []}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1891,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 5,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Question Answering",
+        "Train-Dataset": "SQuAD 1.1",
+        "Test-Dataset": "SQuAD 1.1 Dev",
+        "Metric": "F1"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "90.8",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\":\"90.8\",\"lines\":[\"L012 w/ Text Infilling\",\"L015 w/ Text Infilling + Sentence Shuflling\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1964,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1910.13461",
+      "url": "https://arxiv.org/pdf/1910.13461.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROUGE-1"
+      },
+      "valid": true,
+      "prediction": "44.16",
+      "gold": "44.16",
+      "correct": true,
+      "line_ids": [
+        "L026"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"44.16\",\"lines\":[\"L026\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2222,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1911.10390",
+      "url": "https://arxiv.org/pdf/1911.10390.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Newsroom",
+        "Test-Dataset": "Newsroom",
+        "Metric": "ROUGE-2"
+      },
+      "valid": true,
+      "prediction": "17.54",
+      "gold": "24.14",
+      "correct": false,
+      "line_ids": [
+        "L022"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"17.54\",\"lines\":[\"L022\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2855,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1911.10390",
+      "url": "https://arxiv.org/pdf/1911.10390.pdf",
+      "page": 7,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Newsroom",
+        "Test-Dataset": "Newsroom",
+        "Metric": "ROGUE-2"
+      },
+      "valid": true,
+      "prediction": "45.93",
+      "gold": "21.81",
+      "correct": false,
+      "line_ids": [
+        "L004"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"45.93\",\"lines\":[\"L004\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2274,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "1911.10390",
+      "url": "https://arxiv.org/pdf/1911.10390.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROUGE-2"
+      },
+      "valid": true,
+      "prediction": "17.54",
+      "gold": "20.37",
+      "correct": false,
+      "line_ids": [
+        "L021"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"17.54\",\"lines\":[\"L021\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2857,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROUGE-1"
+      },
+      "valid": true,
+      "prediction": "44.17",
+      "gold": "44.2",
+      "correct": false,
+      "line_ids": [
+        "L008"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"44.17\", \"lines\":[\"L008\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2008,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROUGE-1"
+      },
+      "valid": true,
+      "prediction": "42.13",
+      "gold": "39.55",
+      "correct": false,
+      "line_ids": [
+        "L008"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"42.13\", \"lines\":[\"L008\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2203,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 6,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROUGE-L"
+      },
+      "valid": true,
+      "prediction": "40.51",
+      "gold": "40.72",
+      "correct": false,
+      "line_ids": [
+        "L046"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"40.51\",\"lines\":[\"L046\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2204,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "ROUGE-2"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "21.17",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\":\"21.47\", \"lines\":[\"L009\", \"L010\", \"L011\", \"L012\", \"L013\", \"L014\", \"L015\", \"L016\", \"L017\", \"L018\", \"L019\", \"L020\", \"L021\", \"L022\", \"L023\", \"L024\", \"L025\", \"L026\", \"",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2008,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "2001.04063",
+      "url": "https://arxiv.org/pdf/2001.04063.pdf",
+      "page": 7,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "Gigaword",
+        "Test-Dataset": "Gigaword",
+        "Metric": "ROUGE-L"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "36.69",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\":\"39.12\", \"lines\":[\"L010\", \"L011\", \"L012\", \"L013\", \"L014\", \"L015\", \"L016\", \"L017\", \"L018\", \"L019\", \"L020\", \"L021\", \"L022\", \"L023\", \"L024\", \"L025\", \"L026\", \"L027\", \"",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2005,
+      "skill_delta_prompt_tokens": 175
+    },
+    {
+      "paper_id": "2203.16804",
+      "url": "https://arxiv.org/pdf/2203.16804.pdf",
+      "page": 7,
+      "table": "6",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail",
+        "Metric": "BERTScore"
+      },
+      "valid": true,
+      "prediction": "27.11",
+      "gold": "32.11",
+      "correct": false,
+      "line_ids": [
+        "L033"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\": \"27.11\", \"lines\": [\"L033\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1969,
+      "skill_delta_prompt_tokens": 175
+    }
+  ]
+}

@@ -1,0 +1,831 @@
+{
+  "summary": {
+    "n": 30,
+    "valid": 28,
+    "answered": 26,
+    "exact": 12,
+    "accuracy": 0.4,
+    "precision": 0.46153846153846156,
+    "f1": 0.42857142857142855,
+    "evidence_backed_answers": 8,
+    "evidence_backed_exact": 5,
+    "gold_literal_in_excerpt": 22,
+    "seconds": 280.8808284990373,
+    "input_tokens": 56586,
+    "output_tokens": 2560,
+    "skill_delta_tokens": 3150,
+    "skill_sha256": "7ee1bc0065465940616dabded928833d8d39ef8327acbcbc0998f313dad3e3a6"
+  },
+  "records": [
+    {
+      "paper_id": "1908.08345",
+      "url": "https://arxiv.org/pdf/1908.08345.pdf",
+      "page": 8,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Summarization",
+        "Train-Dataset": "CNN/DailyMail",
+        "Test-Dataset": "CNN/DailyMail Dev",
+        "Metric": "Perplexity"
+      },
+      "valid": true,
+      "prediction": "50.69",
+      "gold": "8.73",
+      "correct": false,
+      "line_ids": [
+        "L003",
+        "L004",
+        "L028"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"50.69\",\"lines\":[\"L003\",\"L004\",\"L028\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is the one that uses separate optimizers for the encoder and decoder, which is described in the third block of Table 5. The metric we are looking for is Perplexity, and the dataset is CNN/DailyMail. The line that matches these criteria is L028, which shows the model performs best with ˜lrE = 2e −3 and ˜lrD = 0.1. The corresponding perplexity value is 50.69.\n\n{\"value\":\"50.69\",\"lines\":[\"L003\",\"L004\",\"L028\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1673,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "2002.03184",
+      "url": "https://arxiv.org/pdf/2002.03184.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "IWSLT’14 EN-DE",
+        "Test-Dataset": "IWSLT’14 EN-DE",
+        "Metric": "BLEU"
+      },
+      "valid": true,
+      "prediction": "35.5",
+      "gold": "35.5",
+      "correct": true,
+      "line_ids": [
+        "L042"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"35.5\",\"lines\":[\"L042\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is \"TaLK Convolution (Ours)\" and the dataset and metric requested is IWSLT'14 EN-DE BLEU. Looking at the table, the relevant line is L042, which shows the BLEU score for \"TaLK Convolution (Ours)\" on IWSLT De-En is 35.5.\n\n{\"value\":\"35.5\",\"lines\":[\"L042\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1843,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1905.12598",
+      "url": "https://arxiv.org/pdf/1905.12598.pdf",
+      "page": 3,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Word Sense Induction",
+        "Train-Dataset": "SemEval 2010 Task 14",
+        "Test-Dataset": "SemEval 2010 Task 14",
+        "Metric": "F-Score (F-S)"
+      },
+      "valid": true,
+      "prediction": "71.3",
+      "gold": "71.3",
+      "correct": true,
+      "line_ids": [
+        "L018"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"71.3\",\"lines\":[\"L018\"]}",
+      "reasoning_text": "Reasoning: The line that reports the F-S score for the authors' proposed method (Ours) on the SemEval 2010 Task 14 dataset is L018. The value in the F-S column is 71.3 (0.1).\n\n{\"value\":\"71.3\",\"lines\":[\"L018\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2173,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1603.01354",
+      "url": "https://arxiv.org/pdf/1603.01354.pdf",
+      "page": 8,
+      "table": "9",
+      "locator": "caption",
+      "query": {
+        "Task": "Part-of-Speech (POS) Tagging",
+        "Train-Dataset": "Penn Treebank (PTB)",
+        "Test-Dataset": "Penn Treebank (PTB) OOBV",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "82.71",
+      "gold": "82.49",
+      "correct": false,
+      "line_ids": [
+        "L004"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"82.71\",\"lines\":[\"L004\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is not explicitly stated, but the LSTM-CNN-CRF method is used for comparison. The metric is accuracy, and the dataset is Penn Treebank (PTB) OOBV. The value in the corresponding cell is 82.71.\n\n{\"value\":\"82.71\",\"lines\":[\"L004\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1681,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1809.08370",
+      "url": "https://arxiv.org/pdf/1809.08370.pdf",
+      "page": 16,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "IWSLT’15 EN-VI",
+        "Test-Dataset": "IWSLT’15 EN-VI",
+        "Metric": "BLEU"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "29.6",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\":\"28.88 ± 0.12\",\"lines\":[\"L018\"]}",
+      "reasoning_text": "Reasoning: The line that reports the BLEU score for the IWSLT'15 EN-VI dataset is L018, which corresponds to the \"Supervised\" method. The BLEU score is listed as 28.88 ± 0.12.\n```json\n{\"value\":\"28.88 ± 0.12\",\"lines\":[\"L018\"]}\n```",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 2198,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "2105.03654",
+      "url": "https://arxiv.org/pdf/2105.03654.pdf",
+      "page": 5,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-03 - English",
+        "Test-Dataset": "CoNLL-03 - English",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": null,
+      "gold": "93.56",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\": null, \"lines\": []}",
+      "reasoning_text": "Reasoning: The authors' proposed method is not explicitly shown in the provided excerpt. The excerpt describes the datasets used for experiments but does not display the results of the method on these datasets. Therefore, no value can be extracted for the requested metric.\n```json\n{\"value\": null, \"lines\": []}\n```",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1818,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "N19-1373",
+      "url": "https://aclanthology.org/N19-1373.pdf",
+      "page": 3,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Test-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "83.0",
+      "gold": "82.9",
+      "correct": false,
+      "line_ids": [
+        "L052"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"83.0\",\"lines\":[\"L052\"]}",
+      "reasoning_text": "Reasoning: The line that reports the authors' proposed method's accuracy on the Switchboard Dialog Act Corpus (SWDA) is L052, which states the evaluation of the classification accuracy on the datasets. The metric is accuracy, and the dataset is Switchboard Dialog Act Corpus (SWDA).\n\n{\"value\":\"83.0\",\"lines\":[\"L052\"]}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1672,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "2020.emnlp-main.523",
+      "url": "https://aclanthology.org/2020.emnlp-main.523.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Relation Classification",
+        "Train-Dataset": "TA-CRED",
+        "Test-Dataset": "TA-CRED",
+        "Metric": "Precision"
+      },
+      "valid": true,
+      "prediction": "70.4",
+      "gold": "70.4",
+      "correct": true,
+      "line_ids": [
+        "L042",
+        "L044"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"70.4\",\"lines\":[\"L042\",\"L044\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is LUKE, as indicated by the line \"LUKE\" in the results table. The metric we are interested in is Precision, which is the first column of the table. The value for LUKE in the Precision column is 70.4.\n\n{\"value\":\"70.4\",\"lines\":[\"L042\",\"L044\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1962,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "D18-1105",
+      "url": "https://aclanthology.org/D18-1105.pdf",
+      "page": 4,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Test-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "89.0",
+      "gold": "83.1",
+      "correct": false,
+      "line_ids": [
+        "L042"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"89.0\",\"lines\":[\"L042\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method reports an accuracy value on the test set. The line that reports the accuracy on the test set for the Switchboard Dialog Act Corpus (SWDA) is L042, which shows an accuracy of 89.0.\n\n{\"value\":\"89.0\",\"lines\":[\"L042\"]}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1617,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1703.06345",
+      "url": "https://arxiv.org/pdf/1703.06345.pdf",
+      "page": 7,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-03 - English",
+        "Test-Dataset": "CoNLL-2002 - Spanish",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "83.65",
+      "gold": "60.43",
+      "correct": false,
+      "line_ids": [
+        "L017"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"83.65\",\"lines\":[\"L017\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is reported in Table 2. The dataset is CoNLL-2002 NER in Spanish, and the metric is F1. The value in the table for this entry is 83.65.\n\n{\"value\":\"83.65\",\"lines\":[\"L017\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1846,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1812.09471",
+      "url": "https://arxiv.org/pdf/1812.09471.pdf",
+      "page": 6,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Intent Detection and Slot Filling",
+        "Train-Dataset": "SNIPS",
+        "Test-Dataset": "SNIPS",
+        "Metric": "Overall-Accuracy"
+      },
+      "valid": true,
+      "prediction": "0.809",
+      "gold": "0.809",
+      "correct": true,
+      "line_ids": [
+        "L042"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"0.809\",\"lines\":[\"L042\"]}",
+      "reasoning_text": "Reasoning: The line that describes the authors' proposed method is \"L042 results on two datasets are reported in Table 3, where\". The metric we are interested in is \"Overall-Accuracy\" for the \"SNIPS\" dataset. Looking at Table 3, the \"Overall (Acc)\" column for the \"SNIPS\" dataset shows the value 0.809.\n\n{\"value\":\"0.809\",\"lines\":[\"L042\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1865,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1806.03489",
+      "url": "https://arxiv.org/pdf/1806.03489.pdf",
+      "page": 7,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "Ontonotes v5 - English",
+        "Test-Dataset": "Ontonotes v5 - English Dev",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "86.44",
+      "gold": "86.44",
+      "correct": true,
+      "line_ids": [
+        "L013"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"86.44\",\"lines\":[\"L013\"]}",
+      "reasoning_text": "Reasoning: The requested metric is F1, and the dataset is Ontonotes v5 - English. The relevant line is L013, where the authors' proposed method reports an F1 score of 86.44 for the Ontonotes dataset.\n{\"value\":\"86.44\",\"lines\":[\"L013\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1560,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "2008.07772",
+      "url": "https://arxiv.org/pdf/2008.07772.pdf",
+      "page": 3,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "WMT’14 EN-FR",
+        "Test-Dataset": "WMT’14 EN-FR",
+        "Metric": "BLEU"
+      },
+      "valid": true,
+      "prediction": "62.4",
+      "gold": "43.8",
+      "correct": false,
+      "line_ids": [
+        "L006"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"62.4\",\"lines\":[\"L006\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is the 60L-12L ADMIN model. The WMT'14 EN-FR dataset is in the first column, and the BLEU score is in the third column. The value for the 60L-12L ADMIN model on the WMT'14 EN-FR dataset is 62.4.\n{\"value\":\"62.4\",\"lines\":[\"L006\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1830,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1709.04109",
+      "url": "https://arxiv.org/pdf/1709.04109.pdf",
+      "page": 7,
+      "table": "9",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-2003 - English",
+        "Test-Dataset": "CoNLL-2003 - English",
+        "Metric": "Precision"
+      },
+      "valid": false,
+      "prediction": null,
+      "gold": "91.3",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\":\"91.71±0.10\",\"lines\":[\"L005\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is LM-LSTM-CRF. The dataset is CoNLL-2003 - English and the metric is Precision. Looking at Table 9, the row for LM-LSTM-CRF with State Size 300 shows the Precision value.\n\n{\"value\":\"91.71±0.10\",\"lines\":[\"L005\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2387,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1903.07785",
+      "url": "https://arxiv.org/pdf/1903.07785.pdf",
+      "page": 7,
+      "table": "5",
+      "locator": "caption",
+      "query": {
+        "Task": "Natural Language Inference (NLI)",
+        "Train-Dataset": "QNLI",
+        "Test-Dataset": "QNLI",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "86.5",
+      "gold": "86.5",
+      "correct": true,
+      "line_ids": [
+        "L005"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"86.5\",\"lines\":[\"L005\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is the cloze loss, as indicated by the context. The metric is accuracy, and the dataset is QNLI, as seen in Table 5. The value in the cell corresponding to cloze loss, QNLI, and accuracy is 86.5.\n\n{\"value\":\"86.5\",\"lines\":[\"L005\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1577,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1804.09849",
+      "url": "https://arxiv.org/pdf/1804.09849.pdf",
+      "page": 6,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "WMT’14 EN-FR",
+        "Test-Dataset": "WMT’14 EN-FR",
+        "Metric": "BLEU"
+      },
+      "valid": true,
+      "prediction": "41.00",
+      "gold": "41",
+      "correct": true,
+      "line_ids": [
+        "L046"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"41.00\",\"lines\":[\"L046\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is RNMT+. The WMT'14 EN-FR dataset and BLEU metric are mentioned. The relevant line is L058, which shows the BLEU score for RNMT+.\n\n{\"value\":\"41.00\",\"lines\":[\"L046\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1781,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "D18-1279",
+      "url": "https://aclanthology.org/D18-1279.pdf",
+      "page": 8,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-2003 - English",
+        "Test-Dataset": "CoNLL-2003 - English Test OOEV",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "89.09",
+      "gold": "1E+2",
+      "correct": false,
+      "line_ids": [
+        "L014",
+        "L042"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"89.09\",\"lines\":[\"L014\",\"L042\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is \"char-IntNet-9\" as it is mentioned in the excerpt. The metric we are looking for is F1, and the dataset is CoNLL-2003 - English Test OOEV. The value for \"char-IntNet-9\" in the \"OOEV\" column of the CoNLL-2003 - English Test dataset is 89.09.\n\n{\"value\":\"89.09\",\"lines\":[\"L014\",\"L042\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2667,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1811.09242",
+      "url": "https://arxiv.org/pdf/1811.09242.pdf",
+      "page": 5,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Word Sense Induction",
+        "Train-Dataset": "SemEval 2010 Task 14",
+        "Test-Dataset": "SemEval 2010 Task 14",
+        "Metric": "AVG"
+      },
+      "valid": true,
+      "prediction": "24.59",
+      "gold": "24.59",
+      "correct": true,
+      "line_ids": [
+        "L011"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"24.59\",\"lines\":[\"L011\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is AutoSense. The dataset is SemEval 2010 Task 14 and the metric is AVG. The value in the corresponding cell is 24.59.\n\n{\"value\":\"24.59\",\"lines\":[\"L011\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2514,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1702.02098",
+      "url": "https://arxiv.org/pdf/1702.02098.pdf",
+      "page": 7,
+      "table": "1",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-2003 - English",
+        "Test-Dataset": "CoNLL-2003 - English",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "90.65",
+      "gold": "90.32",
+      "correct": false,
+      "line_ids": [
+        "L042"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"90.65\",\"lines\":[\"L042\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is their ID-CNN-CRF model. The F1 score for the ID-CNN-CRF model is found in Table 1, which is mentioned in line L016. The relevant line is L042, which reports the F1 score of 90.65.\n\n{\"value\":\"90.65\",\"lines\":[\"L042\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1841,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1811.05021",
+      "url": "https://arxiv.org/pdf/1811.05021.pdf",
+      "page": 9,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Test-Dataset": "Switchboard Dialog Act Corpus (SWDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "61.3",
+      "gold": "81.5",
+      "correct": false,
+      "line_ids": [
+        "L016"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"61.3\",\"lines\":[\"L016\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method's accuracy on the Switchboard Dialog Act Corpus (SWDA) dataset is reported in the confusion matrix on line L016. The metric column (qw) shows an accuracy of 61.3%.\n\n{\"value\":\"61.3\",\"lines\":[\"L016\"]}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 2482,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "D18-1523",
+      "url": "https://aclanthology.org/D18-1523.pdf",
+      "page": 4,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Word Sense Induction",
+        "Train-Dataset": "SemEval 2013 Task 13",
+        "Test-Dataset": "SemEval 2013 Task 13",
+        "Metric": "Fuzzy B-Cubed (FBC)"
+      },
+      "valid": true,
+      "prediction": null,
+      "gold": "57.49",
+      "correct": false,
+      "line_ids": [],
+      "grounded": false,
+      "generated_text": "{\"value\": null, \"lines\": []}",
+      "reasoning_text": "Reasoning: The line that reports the authors' proposed method's result on the SemEval 2013 Task 13 dataset is L044, which mentions \"50 ambiguous words each with roughly 100 in-sentence instances, where each instance is soft-labeled with one or more WordNet senses.\" However, the specific metric (Fuzzy B-Cubed) and the exact score are not provided in the excerpt. Therefore, the value cannot be established.\n\n{\"value\": null, \"lines\": []}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1599,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1901.10430",
+      "url": "https://arxiv.org/pdf/1901.10430.pdf",
+      "page": 8,
+      "table": "4",
+      "locator": "caption",
+      "query": {
+        "Task": "Language Modeling",
+        "Train-Dataset": "Google Billion Word",
+        "Test-Dataset": "Google Billion Word",
+        "Metric": "Perplexity"
+      },
+      "valid": true,
+      "prediction": "28.0",
+      "gold": "26.67",
+      "correct": false,
+      "line_ids": [
+        "L014",
+        "L042"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"28.0\",\"lines\":[\"L014\",\"L042\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is DynamicConv, which is listed in line L014. The Google Billion Word dataset and the metric of Perplexity are not directly mentioned, but the context suggests that the last row of Table 4 would contain the results for the Google Billion Word test set. The value for DynamicConv in the Perplexity column is 28.0.\n{\"value\":\"28.0\",\"lines\":[\"L014\",\"L042\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1385,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "2002.03184",
+      "url": "https://arxiv.org/pdf/2002.03184.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Machine Translation",
+        "Train-Dataset": "WMT’14 EN-FR",
+        "Test-Dataset": "WMT’14 EN-FR",
+        "Metric": "BLEU"
+      },
+      "valid": true,
+      "prediction": "43.2",
+      "gold": "43.2",
+      "correct": true,
+      "line_ids": [
+        "L012"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"43.2\",\"lines\":[\"L012\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is \"TaLK Convolution (Ours)\" and the dataset and metric requested is WMT'14 EN-FR BLEU. Looking at the table, the value for \"TaLK Convolution (Ours)\" in the WMT'14 EN-FR column is 43.2.\n{\"value\":\"43.2\",\"lines\":[\"L012\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1841,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1905.12598",
+      "url": "https://arxiv.org/pdf/1905.12598.pdf",
+      "page": 3,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Word Sense Induction",
+        "Train-Dataset": "SemEval 2013 Task 13",
+        "Test-Dataset": "SemEval 2013 Task 13",
+        "Metric": "Fuzzy B-Cubed (FBC)"
+      },
+      "valid": true,
+      "prediction": "64.0",
+      "gold": "64",
+      "correct": true,
+      "line_ids": [
+        "L002"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"64.0\",\"lines\":[\"L002\"]}",
+      "reasoning_text": "Reasoning: The line that reports the authors' proposed method (Ours) for the Fuzzy B-Cubed (FBC) metric in the SemEval 2013 Task 13 dataset is L002. The value for FBC is 64.0 (0.5).\n\n{\"value\":\"64.0\",\"lines\":[\"L002\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 2176,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1603.01354",
+      "url": "https://arxiv.org/pdf/1603.01354.pdf",
+      "page": 6,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Part-of-Speech (POS) Tagging",
+        "Train-Dataset": "Penn Treebank (PTB)",
+        "Test-Dataset": "Penn Treebank (PTB) Dev",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "97.55",
+      "gold": "97.46",
+      "correct": false,
+      "line_ids": [
+        "L020",
+        "L021",
+        "L022",
+        "L023",
+        "L024",
+        "L025",
+        "L026",
+        "L027",
+        "L028",
+        "L029",
+        "L030",
+        "L031",
+        "L032",
+        "L033",
+        "L034",
+        "L035",
+        "L036",
+        "L037",
+        "L038",
+        "L039",
+        "L040",
+        "L041",
+        "L042",
+        "L043",
+        "L044",
+        "L045",
+        "L046",
+        "L047",
+        "L048",
+        "L049",
+        "L050",
+        "L051",
+        "L052"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"97.55\",\"lines\":[\"L020\",\"L021\",\"L022\",\"L023\",\"L024\",\"L025\",\"L026\",\"L027\",\"L028\",\"L029\",\"L030\",\"L031\",\"L032\",\"L033\",\"L034\",\"L035\",\"L036\",\"L037\",\"L038\",\"L039\",\"L040\",\"L041\",\"L042\",\"L043\",\"L044\",\"L045\",\"L046\",\"L047\",\"L048\",\"L049\",\"L050\",\"L051\",\"L052\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is listed as \"This paper\" in the table. The metric we are interested in is \"Accuracy\" for the \"Dev\" dataset. Looking at Table 3, the \"Dev\" column for \"Acc.\" under \"This paper\" shows 97.55.\n\n{\"value\":\"97.55\",\"lines\":[\"L020\",\"L021\",\"L022\",\"L023\",\"L024\",\"L025\",\"L026\",\"L027\",\"L028\",\"L029\",\"L030\",\"L031\",\"L032\",\"L033\",\"L034\",\"L035\",\"L036\",\"L037\",\"L038\",\"L039\",\"L040\",\"L041\",\"L042\",\"L043\",\"L044\",\"L045\",\"L046\",\"L047\",\"L048\",\"L049\",\"L050\",\"L051\",\"L052\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1792,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "N19-1373",
+      "url": "https://aclanthology.org/N19-1373.pdf",
+      "page": 3,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Test-Dataset": "Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "83.0",
+      "gold": "91.1",
+      "correct": false,
+      "line_ids": [
+        "L054"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"83.0\",\"lines\":[\"L054\"]}",
+      "reasoning_text": "Reasoning: The line that reports the metric of interest (accuracy) for the training and evaluation datasets is L054. The metric is stated directly after the line mentioning the datasets.\n\n{\"value\":\"83.0\",\"lines\":[\"L054\"]}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1672,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "2020.emnlp-main.523",
+      "url": "https://aclanthology.org/2020.emnlp-main.523.pdf",
+      "page": 6,
+      "table": "2",
+      "locator": "caption",
+      "query": {
+        "Task": "Relation Classification",
+        "Train-Dataset": "TA-CRED",
+        "Test-Dataset": "TA-CRED",
+        "Metric": "Recall"
+      },
+      "valid": true,
+      "prediction": "75.1",
+      "gold": "75.1",
+      "correct": true,
+      "line_ids": [
+        "L044",
+        "L045"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"75.1\",\"lines\":[\"L044\",\"L045\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is LUKE, as indicated by the line \"L044 Results  The experimental results are presented\" and \"L045 LUKE clearly outperforms our prior baseline, RoBERTa, by 1.4 F1 points\". The metric for relation classification is Recall, as stated in the query. Looking at Table 2, LUKE's Recall is 75.1.\n\n{\"value\":\"75.1\",\"lines\":[\"L044\",\"L045\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1962,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "D18-1105",
+      "url": "https://aclanthology.org/D18-1105.pdf",
+      "page": 4,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Dialogue Act Classification",
+        "Train-Dataset": "ICSI Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Test-Dataset": "ICSI Meeting Recorder Dialog Act Corpus (MRDA)",
+        "Metric": "Accuracy"
+      },
+      "valid": true,
+      "prediction": "89.0",
+      "gold": "86.7",
+      "correct": false,
+      "line_ids": [
+        "L042"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"89.0\",\"lines\":[\"L042\"]}",
+      "reasoning_text": "Reasoning: The line that reports the authors' proposed method's accuracy on the test set for the MRDA dataset is L042, which shows an accuracy of 89.0.\n\n{\"value\":\"89.0\",\"lines\":[\"L042\"]}",
+      "gold_present_in_excerpt": false,
+      "prompt_tokens": 1621,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1703.06345",
+      "url": "https://arxiv.org/pdf/1703.06345.pdf",
+      "page": 8,
+      "table": "3",
+      "locator": "caption",
+      "query": {
+        "Task": "Named Entity Recognition (NER)",
+        "Train-Dataset": "CoNLL-2002 - Dutch",
+        "Test-Dataset": "CoNLL-2002 - Dutch",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "85.19",
+      "gold": "85.19",
+      "correct": true,
+      "line_ids": [
+        "L013"
+      ],
+      "grounded": true,
+      "generated_text": "{\"value\":\"85.19\",\"lines\":[\"L013\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is reported in the \"Ours w/ transfer\" row. The dataset is \"Dutch\" and the metric is \"F1\". The corresponding value is 85.19.\n\n{\"value\":\"85.19\",\"lines\":[\"L013\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1718,
+      "skill_delta_prompt_tokens": 105
+    },
+    {
+      "paper_id": "1812.09471",
+      "url": "https://arxiv.org/pdf/1812.09471.pdf",
+      "page": 6,
+      "table": null,
+      "locator": "retrieval",
+      "query": {
+        "Task": "Intent Detection and Slot Filling",
+        "Train-Dataset": "SNIPS",
+        "Test-Dataset": "SNIPS",
+        "Metric": "F1"
+      },
+      "valid": true,
+      "prediction": "0.942",
+      "gold": "0.918",
+      "correct": false,
+      "line_ids": [
+        "L042"
+      ],
+      "grounded": false,
+      "generated_text": "{\"value\":\"0.942\",\"lines\":[\"L042\"]}",
+      "reasoning_text": "Reasoning: The authors' proposed method is CAPSULE-NLU. The SNIPS dataset is in the second column, and the metric is F1, which is in the third column. The value for CAPSULE-NLU in the SNIPS dataset and F1 metric is found in line L042.\n{\"value\":\"0.942\",\"lines\":[\"L042\"]}",
+      "gold_present_in_excerpt": true,
+      "prompt_tokens": 1863,
+      "skill_delta_prompt_tokens": 105
+    }
+  ]
+}

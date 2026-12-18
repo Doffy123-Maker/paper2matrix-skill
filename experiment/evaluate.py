@@ -37,6 +37,20 @@ def numbers_in(text):
     return {number(m[0]) for m in FIND.finditer(text)}
 
 
+REASON_CAP=600
+REASON_PREFILL="Reasoning:"
+REASON_HINT=("Reasoning step: this overrides the instruction to output JSON only. First think step by step in a few short "
+             "sentences: which line holds the authors' proposed method, which column matches the requested dataset and "
+             "metric, and which number sits there. Then write the final JSON object alone on the last line.")
+LAST_JSON=re.compile(r"\{[^{}]*\}(?=[^{}]*\Z)",re.S)
+
+
+def final_json(text):
+    """With --reason the answer is the last JSON object in the response; the reasoning before it is kept separately."""
+    m=LAST_JSON.search(text)
+    return m.group(0) if m else ""
+
+
 def decode(answer,source):
     try:
         item=json.loads(answer)
@@ -82,6 +96,10 @@ def condition_text(condition):
     if condition=="v2_workflow_only":
         # Post-hoc ablation: skill v2 with its output-contract step and worked example removed.
         text=(HERE/"ablations"/"v2_workflow_only"/"SKILL.md").read_text()
+        return BASE+"\n\nApplicable agent skill:\n"+text,hashlib.sha256(text.encode()).hexdigest()
+    if re.fullmatch(r"r\d+_format",condition):
+        # Iteration rounds on the training queries: modular/R<n>.md is W1_simple.md plus one change per round.
+        text=(HERE/"modular"/f"R{condition[1:].split('_')[0]}.md").read_text()+"\n"+FORMAT_HINT+"\n"
         return BASE+"\n\nApplicable agent skill:\n"+text,hashlib.sha256(text.encode()).hexdigest()
     if condition in MODULAR:
         # Rerun design: a 2x3 grid of format {off, on} x workflow {none, simple, header}.
@@ -131,12 +149,17 @@ def run(args):
     sampler=make_sampler(temp=0)
     def prompt(system,row):
         messages=[{"role":"system","content":system},{"role":"user","content":question(row)}]
-        return tokenizer.encode(tokenizer.apply_chat_template(messages,tokenize=False,
-                                add_generation_prompt=True),add_special_tokens=False)
+        text=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=True)
+        if args.reason:
+            # Start the answer for the model, so it has to reason before it can write the JSON.
+            text+=REASON_PREFILL
+        return tokenizer.encode(text,add_special_tokens=False)
     bare_prompts=[prompt(BASE,row) for row in data]
     summaries={}
     for condition in args.conditions:
         system,digest=condition_text(condition)
+        if args.reason:
+            system+="\n\n"+REASON_HINT
         prompts=[prompt(system,row) for row in data]
         records=[]
         timing=0.0
@@ -146,19 +169,22 @@ def run(args):
             block=data[offset:offset+args.batch]
             start=time.perf_counter()
             result=batch_generate(model,tokenizer,prompts[offset:offset+args.batch],
-                                  max_tokens=CAP,sampler=sampler,prefill_batch_size=args.batch,
+                                  max_tokens=REASON_CAP if args.reason else CAP,sampler=sampler,prefill_batch_size=args.batch,
                                   completion_batch_size=args.batch,verbose=False)
             timing+=time.perf_counter()-start
             reported_prompt+=result.stats.prompt_tokens
             reported_generation+=result.stats.generation_tokens
             for j,(row,answer) in enumerate(zip(block,result.texts,strict=True),offset):
+                reasoning=(REASON_PREFILL+answer) if args.reason else answer
+                if args.reason:
+                    answer=final_json(answer)
                 source_lines={line["id"]:line["text"] for line in row["lines"]}
                 valid,value,ids,grounded=decode(answer,source_lines)
                 gold=Decimal(row["gold"])
                 records.append({"paper_id":row["id"],"url":row["pdf_url"],"page":row["page"],
                     "table":row["table"],"locator":row["locator"],"query":row["query"],
                     "valid":valid,"prediction":value,"gold":str(gold),"correct":number(value)==gold,
-                    "line_ids":ids,"grounded":grounded,"generated_text":answer,
+                    "line_ids":ids,"grounded":grounded,"generated_text":answer,**({"reasoning_text":reasoning} if args.reason else {}),
                     "gold_present_in_excerpt":any(gold in numbers_in(t) for t in source_lines.values()),
                     "prompt_tokens":len(prompts[j]),"skill_delta_prompt_tokens":len(prompts[j])-len(bare_prompts[j])})
             print(condition,"completed",len(records),flush=True)
@@ -168,7 +194,7 @@ def run(args):
         summaries[condition]=s
         write(args.out/f"{condition}.json",{"summary":s,"records":records})
         print(condition,s,flush=True)
-    write(args.out/"summary.json",{"model":args.hf_model,"model_revision":args.revision,"split":args.split,
+    write(args.out/"summary.json",{"reason_mode":args.reason,"max_generated_tokens_used":REASON_CAP if args.reason else CAP,"model":args.hf_model,"model_revision":args.revision,"split":args.split,
           "call_budget":1,"max_generated_tokens":CAP,"batch_size":args.batch,"conditions":summaries})
 
 
@@ -177,12 +203,14 @@ def main():
     parser.add_argument("--corpus",required=True,type=Path)
     parser.add_argument("--out",required=True,type=Path)
     parser.add_argument("--split",choices=("dev","test"),required=True)
-    parser.add_argument("--conditions",choices=("bare","bare_format","v2_workflow_only","v1","v2",*MODULAR),nargs="+",required=True)
+    parser.add_argument("--conditions",choices=("bare","bare_format","v2_workflow_only","v1","v2",*MODULAR,*(f"r{i}_format" for i in range(1,6))),nargs="+",required=True)
     parser.add_argument("--batch",type=int,default=6)
     parser.add_argument("--model",help="local snapshot of the pinned model")
     parser.add_argument("--hf-model",default=MODEL,help="Hugging Face model id (default: the study's checkpoint)")
     parser.add_argument("--revision",default=VERSION,help="pinned revision of --hf-model")
     parser.add_argument("--lock",type=Path)
+    parser.add_argument("--reason",action="store_true",
+                        help="let the model reason before answering: 600-token cap, reasoning hint, score the last JSON object")
     parser.add_argument("--ablation",action="store_true",
                         help="allow conditions that are not in the lock file, as a declared post-hoc ablation")
     run(parser.parse_args())

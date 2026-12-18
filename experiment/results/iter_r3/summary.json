@@ -1,0 +1,27 @@
+{
+  "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+  "model_revision": "c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed",
+  "split": "test",
+  "call_budget": 1,
+  "max_generated_tokens": 120,
+  "batch_size": 6,
+  "conditions": {
+    "r3_format": {
+      "n": 30,
+      "valid": 29,
+      "answered": 25,
+      "exact": 6,
+      "accuracy": 0.2,
+      "precision": 0.24,
+      "f1": 0.21818181818181817,
+      "evidence_backed_answers": 12,
+      "evidence_backed_exact": 5,
+      "gold_literal_in_excerpt": 22,
+      "seconds": 244.98040774994297,
+      "input_tokens": 62286,
+      "output_tokens": 491,
+      "skill_delta_tokens": 8940,
+      "skill_sha256": "1e7bb956e2ef63869d2b86166c647d075a64adea2937ca9a000f5c091f6e3607"
+    }
+  }
+}

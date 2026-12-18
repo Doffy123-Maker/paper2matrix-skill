@@ -1,145 +1,149 @@
-# Does a reusable skill improve Paper-to-Matrix extraction?
+# Does a reusable skill help a language model fill a literature matrix?
 
-CSC5051 Natural Language Processing final project, CUHK-Shenzhen, Fall 2026 — Track A, brief A9.
+CSC5051 Natural Language Processing final project, CUHK-Shenzhen, Fall 2026 — Track A, brief A9, Team 26.
 
-**Question.** A literature matrix records which paper measured which task, on which dataset, with which metric. Does a portable Agent Skill folder — a short description, instructions and optional scripts — make a model more reliable at returning a specified proposed-method score from a paper page, and what does it cost in tokens? We compare Bare (the model with no skill), Skill v1, and Skill v2 revised from development failures only, at a matched budget.
+**Question.** A literature matrix records which method scored what, on which dataset and metric. Can a reusable instruction *skill* help a language model fill one cell? "Help" has two parts: the number must be right, and the answer must come back as machine-readable JSON, so it can go into the matrix without a person checking and retyping it. The headline metric, **strictly correct**, counts an answer only when it is valid JSON **and** the number is right.
 
-**Headline result.** On 30 held-out queries from 22 papers, Bare / Skill v1 / Skill v2 produced **0 / 7 / 21 valid responses** and **0 / 3 / 5 strict exact matches**, of which **0 / 1 / 3** also cited a line containing the value. Under a formatting-relaxed check the numeric counts were **5 / 4 / 5**. **The skill improved output parseability; it did not improve extraction accuracy.** Post-hoc ablations locate the effect precisely. A 2 x 2 over instruction content shows that **Format only** (Bare plus the format requirement as one sentence) — 44 tokens per query against Skill v2's 312 — reaches **22 valid responses and 4 strict exact**, while **Workflow only** (the skill's extraction workflow *without* the format requirement) reaches **2 valid and 0 exact**, a difference against Bare of exactly +0.000. **The measurable benefit of this skill is its output contract, not its extraction workflow.** On a separately frozen extension split of 22 queries from six new papers, Format only and Skill v2 solve **the identical three queries** (paired difference +0.000, CI [0, 0]) and Format only is valid 22/22 against Skill v2's 17/22. A third ablation withholds the page entirely: the model answers 14 of 30 times and is **never** correct, so nothing in the table is attributable to memorised training data. A fourth hands every query a page that provably contains the answer: strict exact rises from 4 to **8** for Format only and from 5 to **8** for Skill v2, so **about half of the apparent extraction error was retrieval error** — and under the formatting-relaxed check Bare, Format only and Skill v2 then recover **the same eight numbers**. Given the right page, the instruction text does not change which number this model reads; it changes only whether the answer comes back in a form a program can accept.
+**Headline result.** The skill fixes the format; accuracy comes from reasoning and model strength.
 
-Main table, 30 held-out queries from 22 papers (model `Qwen2.5-3B-Instruct-4bit`, local, revision `4f83f8f1`):
+- One format sentence (Format only) raises valid JSON from 14/30 to 30/30 for Qwen2.5-7B and from 0/30 to 22/30 for Qwen2.5-3B.
+- Five rounds of skill revisions, one change per round, did not raise strict accuracy: 7B stays at 6–8/30.
+- Claude Haiku and Sonnet with the same skill: about 20/22 strictly correct. Without it they state the right number in prose 21/22 times, but 0 answers are usable.
+- Giving 7B room to reason (600-token budget, response prefilled with `Reasoning:`) doubles its test accuracy, 4 → 8/22. Telling it to reason without that room did nothing. 3B cannot use reasoning reliably.
 
-Condition names: **Bare** adds nothing. **Format only** is Bare plus the format requirement of Skill v2, as one sentence. **Workflow only** is Bare plus the workflow of Skill v2, without the format requirement. **Skill v2** has both. **Skill v1** has the workflow and only a vague "return the JSON" line.
+Report: [`report/Paper_to_Matrix_Report.pdf`](report/Paper_to_Matrix_Report.pdf).
 
-| Condition | Valid | Answered | Strict exact | Exact with evidence | Relaxed numeric | Added tokens / query |
-|---|---:|---:|---:|---:|---:|---:|
-| Bare | 0/30 | 0/30 | 0/30 | 0/30 | 5/30 | 0 |
-| Format only *(post-hoc)* | 22/30 | 22/30 | 4/30 | 2/30 | 4/30 | 44 |
-| Workflow only *(post-hoc)* | 2/30 | 1/30 | 0/30 | 0/30 | 4/30 | 204 |
-| Skill v1 | 7/30 | 6/30 | 3/30 | 1/30 | 4/30 | 198 |
-| Skill v2 | 21/30 | 21/30 | 5/30 | 3/30 | 5/30 | 312 |
+## Data
 
-Replication on a separately frozen extension split, 22 queries from six papers recovered from the original build's download failures (same model `Qwen2.5-3B-Instruct-4bit`):
-
-| Condition | Valid | Strict exact |
-|---|---:|---:|
-| Bare | 2/22 | 0/22 |
-| Format only | **22/22** | 3/22 |
-| Workflow only | 1/22 | 0/22 |
-| Skill v1 | 8/22 | 0/22 |
-| Skill v2 | 17/22 | 3/22 |
-
-Oracle-retrieval ablation, the same 30 held-out queries with the page chosen by a retriever allowed to see the reference value (same model `Qwen2.5-3B-Instruct-4bit`; 22 excerpts copied verbatim, 8 repaired, 0 unrecoverable):
-
-| Condition | Valid | Strict exact | Relaxed numeric | Retrieval loss recovered |
+| Split | Queries | Papers | Reference on the selected page | Used for |
 |---|---:|---:|---:|---|
-| Bare | 0/30 | 0/30 | **8/30** | +0.000, CI [0.000, 0.000] |
-| Format only | **24/30** | **8/30** | **8/30** | +0.133, CI [+0.032, +0.259] |
-| Skill v1 | 8/30 | 4/30 | 7/30 | +0.033, CI [+0.000, +0.103] |
-| Skill v2 | 22/30 | **8/30** | **8/30** | +0.100, CI [+0.000, +0.212] |
+| Iteration set ("train") | 30 | 22 | 22/30 | reading errors and writing each revision |
+| Test set | 22 | 6 | 22/22 | scoring only; no revision was written from it |
 
-Agent-loading demo, the same skill folder in a host that implements the standard (Claude Code CLI, model alias `sonnet`, run 2026-12-04, 20 tasks, reported separately from the table above and never pooled with it):
+Both come from the human-curated [MetaLead](https://github.com/RoelTim/metalead) annotations (commit `bfe4720e`), papers disjoint. Each query gives one line-numbered page (≤ 7,500 characters); the model returns `{"value":"83.0","lines":["L042"]}`.
 
-| Observation | Result |
-|---|---|
-| Skill loaded on matched tasks | **10/10** |
-| Skill loaded on controls (5 near-miss on the same file, 5 unrelated) | **0/10** |
-| Token cost: always-on `description` / full `SKILL.md` at load | **48 / 307** (against +312 charged unconditionally in the table above) |
-| Bundled `scripts/check_answer.py` executed | **0/20** |
-| Strict output-contract compliance on the matched probes | 5/10 |
+## Skill iteration
 
-**Bonus condition — all three conditions in that second agent** (same host and model alias `sonnet`), on the full 30 held-out probes:
+Every round is **Start + one change**, scored against Start on the iteration set. A change is kept only if it raises strict accuracy; otherwise it is reverted, so rounds do not stack. Round 5 is the final skill.
 
-| | `bare` | `v1` | `v2` |
-|---|---:|---:|---:|
-| skill loaded | 0 (none installed) | **30/30** | **30/30** |
-| **strictly valid** | **0** | **0** | **10** |
-| strict exact | 0 | 0 | **8** |
-| states the correct number, answerable probes | **22/22** | **22/22** | 20/22 |
+| Version | Change | Error it targets | Outcome on 7B (iteration set) |
+|---|---|---|---|
+| Bare | nothing | – | 1/30 strict, 14/30 valid |
+| Format only | raw JSON, line IDs, one example | unparseable answers | valid 30/30 |
+| Start | + find table → row → copy score | – | 8/30 |
+| Round 1 | leave out `±` std. and `*`/`†` marks | `90.32 ± 0.26` makes the JSON invalid | ± gone; 7/30 |
+| Round 2 | check row and column before answering | neighbouring cell read | 6/30 |
+| Round 3 | fictional worked example of a grouped header | same | valid 29/30, but copies the example's number; 6/30 |
+| Round 4 | match Dev/Test and subset qualifiers | wrong split's column | 7/30 |
+| Round 5 (final) | one or two quoted line IDs, never a range | `[42]`, `L017`, long line lists | malformed lists 2 → 0; 7/30 |
 
-The main finding replicates in a different agent entirely. A frontier model that loads the skill on
-demand and has Grep, Read and Bash already finds the number without any skill — 22 of 22 answerable
-probes — and what the skill adds is that the answer comes back parseable: `bare` and `v1` are
-strictly valid **zero** times, `v2` ten times in thirty. `v1` loads on every probe and changes
-nothing a program can use, so it is the skill's step 4, not the loading mechanism, that does the
-work. `bare` here has no output contract at all, unlike the main table's `bare`, so that column is
-not comparable across the two tables.
+Strictly correct (valid JSON in parentheses):
 
-The description really is the trigger, and the skill's cost at load is about a quarter of what the
-main table charges on a workload where one task in ten matches. But the skill ships a validator its
-own `SKILL.md` never tells the agent to run, and the output contract is violated half the time even
-here — the one change a v3 should make.
+| Version | 3B train | 3B test | 7B train | 7B test |
+|---|---|---|---|---|
+| Bare | 0/30 (0) | 0/22 (2) | 1/30 (14) | 1/22 (14) |
+| Format only | 4/30 (22) | 3/22 (22) | 5/30 (30) | 4/22 (22) |
+| Start | 3/30 (24) | 1/22 (21) | 8/30 (26) | 3/22 (17) |
+| Round 1 | 4/30 (23) | 2/22 (19) | 7/30 (25) | 3/22 (16) |
+| Round 2 | 5/30 (24) | 3/22 (22) | 6/30 (23) | 4/22 (20) |
+| Round 3 | 4/30 (25) | 1/22 (22) | 6/30 (29) | 4/22 (22) |
+| Round 4 | 4/30 (24) | 1/22 (20) | 7/30 (21) | 3/22 (18) |
+| Round 5 (final) | 4/30 (25) | 3/22 (22) | 7/30 (27) | 3/22 (20) |
 
-**Models.** The three-condition table and all four ablations used the same frozen local checkpoint `mlx-community/Qwen2.5-3B-Instruct-4bit` (revision `4f83f8f1`), the same line-numbered page excerpt, the same JSON output contract, one generation call per query and a 120-new-token cap. Reference labels come from the public MetaLead release (EACL 2026), pinned at commit `bfe4720e`. The two second-agent runs instead used the Claude Code CLI at its `sonnet` alias, which the vendor resolves to a current version and we could not pin; those numbers are therefore a host-and-model observation, not a replication at a fixed checkpoint, and they are never pooled with the table above.
+## Four models
 
-## Deliverables
+Strictly correct, iteration set / test set (out of 30 / 22; 22 / 22 answerable):
 
-| Deliverable | Where |
-|---|---|
-| Research report | [report/Paper_to_Matrix_Report.pdf](report/Paper_to_Matrix_Report.pdf) (LaTeX source beside it; figures from [report/make_figures.py](report/make_figures.py)). Follows the course report template; the main text is kept within 6 pages, so the pseudocode and skill-loading details are in Appendix A |
-| Poster (A2) | [poster/Team26_Poster.pdf](poster/Team26_Poster.pdf), editable [poster/Team26_Poster.pptx](poster/Team26_Poster.pptx), built on the course template |
-| Four-minute talk | [poster/Four_Minute_Presentation.pdf](poster/Four_Minute_Presentation.pdf) |
-| Recorded demo run (30 s video) | [poster/demo_recording.mp4](poster/demo_recording.mp4) |
-| Live demo for the poster session | [poster/live_demo.py](poster/live_demo.py): `python3 poster/live_demo.py` (Apple Silicon), or `--replay` for the recorded responses on any machine |
-| Skill folders (SKILL.md, scripts, examples) | [experiment/skill/](experiment/skill/) |
-| Eval suite and all model outputs | [experiment/](experiment/) |
-| Three-condition table | [experiment/results/heldout_analysis.json](experiment/results/heldout_analysis.json) |
-| Post-hoc ablations (2 x 2, extension, contamination, oracle) | [experiment/README.md](experiment/README.md) |
-| Bonus: the skill in a second agent | [experiment/agent_loading/](experiment/agent_loading/README.md) |
-| Blinded rubric (group review of 60 responses; no inter-rater alpha) | [experiment/blind_rating/](experiment/blind_rating/README.md) |
-| "When not to use it" | [WHEN_TO_USE.md](experiment/skill/v2/paper-to-matrix/WHEN_TO_USE.md) |
+| Model | Bare | Format only | Final skill | Format + reasoning | Final + reasoning |
+|---|---|---|---|---|---|
+| Qwen2.5-3B | 0 / 0 | 4 / 3 | 4 / 3 | 6 / 1 | 9 / 5 |
+| Qwen2.5-7B | 1 / 1 | 5 / 4 | 7 / 3 | **12 / 8** | 9 / **8** |
+| Claude Haiku | 0 / 0 | 20 / 19 | 19 / 20 | – | – |
+| Claude Sonnet | 0 / 0 | 22 / 20 | 20 / 20 | – | – |
 
-## Repository layout
+- **Reasoning mode** was added *after* seeing the Claude results. 7B Format only + reasoning: +23.3 points on the iteration set (95% CI [+7.4, +40.7]) and +18.2 on the test set (CI [+7.1, +35.7]).
+- **Claude** runs in Claude Code (aliases `haiku`, `sonnet`, medium effort), with tools, so it is a qualitative comparison, not a controlled one. Their Bare condition states no output format. They make about 2 tool calls (search, then read) and write 400–1,100 tokens per task; Qwen answers in about 20 tokens.
+
+CIs: paired, paper-clustered bootstrap, 12,000 resamples, seed 29.
+
+## Repository structure
 
 ```
-experiment/             the study: data manifest, skills, evaluator, scorer, every model response
-  skill/v1, skill/v2    the two skill versions under test
-  build_corpus.py       builds the frozen corpus from the pinned MetaLead release
-  evaluate.py           runs the three conditions at a matched budget
-  analysis.py           scores recorded responses and writes the result tables
-  results/              every model response, per condition and split, plus the summaries
-  ablations/            instruction variants used only by the post-hoc conditions
-  agent_loading/        the same skill folder in a host that implements Agent Skills
-  source_manifest.json, locked_conditions.json   frozen inputs, split and instruction hashes
-poster/                 poster, four-minute talk (Chinese) and the demo
-report/                 the report and its LaTeX source
-proposal-scaffold/      proposal-stage Claude harness; NOT used for the reported results
+README.md                         this file
+report/
+  Paper_to_Matrix_Report.tex/.pdf the report (NeurIPS-style template, 6-page main text)
+  fig_pipeline.pdf, make_figures.py   Figure 1 and the script that draws it
+  fig_iteration.pdf, fig_models.pdf   Figures 2 and 3 (copied from experiment/results/report/)
+poster/                           poster, talk notes and demo (presented 2026-12-18)
+experiment/
+  evaluate.py                     runs one model on one split for chosen conditions (--reason = reasoning mode)
+  analysis.py                     scoring rules and the paired bootstrap
+  make_report_tables.py           rebuilds both tables, numbers.json and Figures 2–3 from stored outputs
+  iter_compare.py                 one round vs Start: counts, CI, every changed answer
+  case_table.py                   per-query right/wrong table across conditions (writes cases.md)
+  build_corpus.py, build_extension.py, restore_frozen.py   build / re-download the frozen inputs
+  source_manifest.json, locked_conditions.json, extension_lock.json   frozen splits and SHA-256 digests
+  requirements.txt                pinned environment
+  modular/                        skill texts
+    W1_simple.md                  Start workflow (Format only text is FORMAT_HINT in evaluate.py)
+    R1.md … R5.md                 Start + the change of each round; R5 = final skill
+  skill/
+    format_only/, final/          the same texts as skill folders, for the Claude runs
+  agent_loading/                  Claude Code runs
+    run_loading_demo.py           runs Haiku / Sonnet on each task in a fresh workspace
+    score_loading.py              scores those runs
+    results/bonus_train_haiku, bonus_train_sonnet   iteration set
+    results/bonus_test_haiku, bonus_test (Sonnet)   test set
+  results/                        every model response; each folder has run.log, summary.json, one JSON per condition
+    rerun_3b/, rerun_7b/          iteration set: Bare, Format only, Start (+ cases.md error table)
+    iter_r1/ … iter_r5/           7B rounds on the iteration set (+ skill_R<n>.md, compare_vs_w1_format.txt)
+    train_3b_rounds/              3B rounds 1–5 on the iteration set
+    test_7b/, test_7b_rounds/     7B test set: Bare, Format only, Start, final / rounds 1–4
+    test_3b/, test_3b_rest/       3B test set: Bare, Format only, Start, round 1 / rounds 2–5
+    reason_train_{3b,7b}/, reason_test_{3b,7b}/   reasoning mode, Format only and final skill
+    report/                       tables.md, numbers.json, fig_iteration.*, fig_models.*
+    _discarded/                   first reasoning attempt without the prefill (7B ignored it); kept, not used
+proposal-scaffold/                proposal-stage harness; not used for any reported result
 ```
 
-`proposal-scaffold/` holds an earlier agent harness and scoring suite written for the original proposal: a Claude-based agent tool loop that loads a skill through `read_skill_file` / `run_skill_script`, a matrix-level scorer, an annotator-agreement gate and a cost model. The reported experiment does not use it. It is kept because it records the design the proposal committed to and why each part changed; see [proposal-scaffold/README.md](proposal-scaffold/README.md).
+`rerun_3b/` and `rerun_7b/` also hold `w1`, `w2` and `w2_format` from an initial 2×3 grid that the report does not use.
 
-## Reproduce the main table
+**Earlier pilot material, not used in the report:** `experiment/skill/v1`, `skill/v2`, `ablations/`, `blind_rating/`, `DEV_REVISION.md`, the oracle files, `agent_loading/results/second_agent` and `trigger`, and the `results/` folders `heldout`, `extension`, `oracle`, `ablation_*`, `dev_*` with their `*_analysis.json`.
 
-From the recorded outputs, with no model inference and no network (Python 3.13):
+## Reproduce
+
+Rebuild every table and figure from the stored outputs (no inference; needs matplotlib):
 
 ```bash
-cd experiment && python3 analysis.py --runs results/heldout --out replay_analysis.json && cmp replay_analysis.json results/heldout_analysis.json
+cd experiment && python3 make_report_tables.py
 ```
 
-Fresh inference on Apple Silicon, which downloads the pinned checkpoint and restores the frozen inputs by hash:
-
-```bash
-cd experiment && python3 -m pip install -r requirements.txt
-```
+Re-download the frozen inputs (iteration set, then test set):
 
 ```bash
 cd experiment && python3 restore_frozen.py --manifest source_manifest.json --lock locked_conditions.json --out replay_corpus
 ```
 
 ```bash
-cd experiment && python3 evaluate.py --corpus replay_corpus --out new_holdout --split test --conditions bare v1 v2 --lock locked_conditions.json && python3 analysis.py --runs new_holdout --out new_analysis.json
+cd experiment && python3 build_extension.py --out extension_corpus
 ```
 
-## Reproducibility checklist
+Run one model (Apple Silicon; here 7B on the iteration set, all versions):
 
-| Required | Where |
-|---|---|
-| Public repository, README stating the question and the headline number | this file |
-| Environment file and exact model version | `experiment/requirements.txt`; checkpoint `mlx-community/Qwen2.5-3B-Instruct-4bit` revision `4f83f8f1`, pinned in `evaluate.py` and recorded in every `summary.json` |
-| Evaluation inputs, or a script that downloads them, plus the frozen held-out split | `source_manifest.json` records per-paper split membership, source URLs, SHA-256 digests and the reason each excluded paper was dropped; `restore_frozen.py` re-fetches them; `locked_conditions.json` pins the held-out inputs and both instruction versions |
-| Commands that reproduce the main table, and a replay script for trace-based metrics | above; `analysis.py` recomputes every reported number from the stored responses |
+```bash
+cd experiment && python3 evaluate.py --corpus replay_corpus --lock locked_conditions.json --split test --ablation --conditions bare bare_format w1_format r1_format r2_format r3_format r4_format r5_format --hf-model mlx-community/Qwen2.5-7B-Instruct-4bit --revision c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed --out results/my_run
+```
 
-Paper PDFs are not redistributed: the manifest records their source locations and digests, and `restore_frozen.py` fetches them at replay time. Upstream paper terms apply. The pinned MetaLead repository states no explicit dataset license, so the public annotations are retrieved at replay time rather than copied here.
+For the test set use `--corpus extension_corpus --lock extension_lock.json`; for 3B use `--hf-model mlx-community/Qwen2.5-3B-Instruct-4bit --revision 4f83f8f146fdf28b512a06562b671d7af4fab457`; add `--reason` for reasoning mode. Run one local model at a time: two at once ran out of memory on a 16 GB machine.
 
-## What this result does not show
+Claude runs (needs a logged-in Claude Code CLI):
 
-One proposed score per query, one candidate page per query, one model, one decoding configuration. Full-paper discovery and strongest-baseline extraction are not evaluated; the second agent is shown only at an unpinned `sonnet` alias, without a confidence interval. The reference value appeared somewhere in only 22 of the 30 supplied pages, so page selection bounds what any condition could have scored.
+```bash
+cd experiment/agent_loading && python3 run_loading_demo.py --corpus ../extension_corpus --out results/my_claude --matched 22 --conditions bare format_only final --model sonnet --effort medium --workers 3
+```
+
+## Limitations
+
+30 + 22 queries, one greedy run and one page per query, so only large differences are detectable. The iteration set was read many times, and both splits were used in pilot runs before this study. 8 of the 30 iteration-set pages lack the reference. Reasoning mode is one configuration added after the Claude results. Claude model aliases are unpinned.
+
+PDFs are not redistributed; `restore_frozen.py` fetches them and checks their digests. MetaLead states no explicit dataset license.
