@@ -9,5 +9,3 @@ Quick map:
 - `results/` holds one folder per run, each with `run.log`, `summary.json` and one JSON per condition; `results/report/` holds the report tables and figures.
 - `agent_loading/` holds the Claude Haiku / Sonnet runs.
 - `make_report_tables.py` rebuilds every reported number from `results/`.
-
-Files listed under "Earlier pilot material" in the repository README (`skill/v1`, `skill/v2`, `ablations/`, `blind_rating/`, the oracle files and the older `results/` folders) are not used in the report.

@@ -104,7 +104,7 @@ def main():
           "cost_usd":round(sum(s["cost_usd"] or 0 for s in subset),4),
           "mean_seconds":round(sum(s["seconds"] for s in subset)/max(1,len(subset)),2)}
 
-    order=sorted({r["condition"] for r in records},key=("bare","format_only","final","v1","v2").index)
+    order=sorted({r["condition"] for r in records},key=("bare","format_only","final").index)
     summary={
       "loading":{c:{k:{"n":len(v),"skill_loaded":sum(x["skill_loaded"] for x in v),
                        "ran_bundled_checker":sum(x["ran_bundled_checker"] for x in v)}

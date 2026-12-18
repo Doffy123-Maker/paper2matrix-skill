@@ -108,7 +108,6 @@ proposal-scaffold/                proposal-stage harness; not used for any repor
 
 `rerun_3b/` and `rerun_7b/` also hold `w1`, `w2` and `w2_format` from an initial 2×3 grid that the report does not use.
 
-**Earlier pilot material, not used in the report:** `experiment/skill/v1`, `skill/v2`, `ablations/`, `blind_rating/`, `DEV_REVISION.md`, the oracle files, `agent_loading/results/second_agent` and `trigger`, and the `results/` folders `heldout`, `extension`, `oracle`, `ablation_*`, `dev_*` with their `*_analysis.json`.
 
 ## Reproduce
 

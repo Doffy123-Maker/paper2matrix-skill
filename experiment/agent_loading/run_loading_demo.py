@@ -105,10 +105,8 @@ def main():
     cli.add_argument("--matched",type=int,default=10,help="how many held-out probes to send")
     cli.add_argument("--probe-ids",nargs="+",default=None,
                      help="run only these probe_ids, for completing a run a usage limit cut short")
-    cli.add_argument("--conditions",nargs="+",default=["v2"],choices=("bare","v1","v2","final","format_only"),
-                     help="bare installs no skill; v1 and v2 install that skill folder")
-    cli.add_argument("--controls",action="store_true",
-                     help="also send the near-miss and far control tasks (trigger test)")
+    cli.add_argument("--conditions",nargs="+",default=["final"],choices=("bare","format_only","final"),
+                     help="bare installs no skill; format_only and final install that skill folder from ../skill/")
     cli.add_argument("--model",default="sonnet")
     cli.add_argument("--effort",default=None,help="reasoning effort passed to the CLI (e.g. medium)")
     cli.add_argument("--budget",type=float,default=0.30,help="max USD per task")
@@ -125,12 +123,6 @@ def main():
     for condition in args.conditions:
         tasks+=[{"id":r["probe_id"],"kind":"matched","condition":condition,
                  "prompt":matched_prompt(r),"page":page(r),"gold":r["gold"]} for r in rows]
-        if args.controls:
-            # Near-miss controls share the first probe's page: the file and the domain are
-            # identical, so only the task differs. Far controls get the same page for the
-            # same reason.
-            tasks+=[{**c,"condition":condition,"page":page(rows[0]),"gold":None}
-                    for c in json.loads((HERE/"controls.json").read_text())]
 
     args.out.mkdir(parents=True)
     scratch=Path(tempfile.mkdtemp(prefix="p2m-loading-"))

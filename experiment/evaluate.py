@@ -91,12 +91,8 @@ def condition_text(condition):
     if condition=="bare":
         return BASE,None
     if condition=="bare_format":
-        # Post-hoc ablation: the output-contract half of skill v2 and nothing else.
+        # Format only: the output-format instruction and nothing else.
         return BASE+"\n\n"+FORMAT_HINT,hashlib.sha256(FORMAT_HINT.encode()).hexdigest()
-    if condition=="v2_workflow_only":
-        # Post-hoc ablation: skill v2 with its output-contract step and worked example removed.
-        text=(HERE/"ablations"/"v2_workflow_only"/"SKILL.md").read_text()
-        return BASE+"\n\nApplicable agent skill:\n"+text,hashlib.sha256(text.encode()).hexdigest()
     if re.fullmatch(r"r\d+_format",condition):
         # Iteration rounds on the training queries: modular/R<n>.md is W1_simple.md plus one change per round.
         text=(HERE/"modular"/f"R{condition[1:].split('_')[0]}.md").read_text()+"\n"+FORMAT_HINT+"\n"
@@ -203,7 +199,7 @@ def main():
     parser.add_argument("--corpus",required=True,type=Path)
     parser.add_argument("--out",required=True,type=Path)
     parser.add_argument("--split",choices=("dev","test"),required=True)
-    parser.add_argument("--conditions",choices=("bare","bare_format","v2_workflow_only","v1","v2",*MODULAR,*(f"r{i}_format" for i in range(1,6))),nargs="+",required=True)
+    parser.add_argument("--conditions",choices=("bare","bare_format",*MODULAR,*(f"r{i}_format" for i in range(1,6))),nargs="+",required=True)
     parser.add_argument("--batch",type=int,default=6)
     parser.add_argument("--model",help="local snapshot of the pinned model")
     parser.add_argument("--hf-model",default=MODEL,help="Hugging Face model id (default: the study's checkpoint)")
